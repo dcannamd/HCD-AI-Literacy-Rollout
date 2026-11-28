@@ -213,3 +213,29 @@ input[type=checkbox], input[type=radio] { width: 22px; height: 22px; flex: none;
 
 /* Anything marked hidden stays hidden, whatever its layout style */
 [hidden] { display: none !important; }
+
+/* Button states: hover, pressed and keyboard focus, so every press visibly lands */
+button, a.button { transition: background-color .15s ease, border-color .15s ease, transform .05s ease; }
+button:not(:disabled):hover, a.button:hover { background: #2448c4; border-color: #2448c4; }
+button.secondary:not(:disabled):hover, a.button.secondary:hover { background: #eef2fd; color: #2448c4; }
+button:not(:disabled):active, a.button:active { transform: translateY(1px); background: #1b3797; border-color: #1b3797; }
+button.secondary:not(:disabled):active, a.button.secondary:active { background: #dfe6fb; }
+button:focus-visible, a.button:focus-visible, .step-nav a:focus-visible, .card a:focus-visible { outline: 3px solid #9db3f5; outline-offset: 2px; }
+.tabs button[aria-pressed=true], .mode-tabs button[aria-pressed=true] { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+.sentence:not(:disabled):hover { background: #f6f7f9; color: var(--ink); border-color: #b9bec7; }
+.sentence[aria-pressed=true]:hover { background: #fadbd7; border-color: #c0392b; }
+button.done-flash, button.done-flash:hover { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+
+/* Done and visited */
+.done-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; margin: 12px 0; border-left: 4px solid #1e8e3e; background: #eef7f0; border-radius: 0 8px 8px 0; }
+.done-status button { padding: 4px 12px; font-size: 0.9rem; }
+.session-list li.done span { color: var(--muted); text-decoration: line-through; text-decoration-color: #9aa0a6; }
+.path-steps a:visited, .path-steps li.visited a { color: #5b3fb3; }
+.path-steps .visited-tag { margin-left: 8px; font-size: 0.8rem; font-weight: 600; color: #137333; }
+
+/* Practice sandbox: a subtly different space, so it's clear you're somewhere safe to experiment */
+body.sandbox { background: #f2f7f4; border-top: 6px solid #2e7d5b; }
+body.sandbox .eyebrow { color: #2e7d5b; }
+body.sandbox .notice { display: inline-block; background: #fff; border: 1px solid #cfe3d7; border-radius: 999px; padding: 6px 14px; }
+body.sandbox .option, body.sandbox .handoff, body.sandbox .step-nav a { background: #fff; }
+body.sandbox .notes { background: #fff; border: 1px solid #dfe9e3; }

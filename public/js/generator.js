@@ -41,6 +41,7 @@
       try {
         await navigator.clipboard.writeText(plainText(lastMarkdown));
         status.textContent = 'Copied. Paste it into an email, document or intranet page.';
+        if (root.HCDNav) root.HCDNav.flash(document.getElementById('copy'), 'Copied ✓');
       } catch (e) {
         status.textContent = 'Your browser blocked copying. Use Download instead.';
       }

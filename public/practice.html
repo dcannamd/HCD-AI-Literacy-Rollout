@@ -6,7 +6,7 @@
   <title>Practice sandbox · AI Literacy Rollout Planner</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="sandbox">
   <main class="wrap">
     <p><a href="/">&larr; Home</a></p>
     <header>
@@ -181,6 +181,7 @@
         try {
           await navigator.clipboard.writeText(text.value);
           $('copy-status').textContent = 'Copied. Open your approved AI tool and paste it in.';
+          HCDNav.flash($('copy-prompt'), 'Copied ✓');
         } catch (e) {
           $('copy-status').textContent = 'Your browser blocked copying. Select the text and copy it yourself.';
         }
