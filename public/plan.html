@@ -22,6 +22,7 @@
       <progress id="bar" max="100" value="0" aria-describedby="bar-text"></progress>
       <p id="bar-text" class="bar-text"></p>
 
+      <div id="done-status" class="done-status" role="status" hidden></div>
       <div id="up-next" class="up-next"></div>
 
       <div id="finished" class="finished" hidden>
@@ -222,6 +223,16 @@
         gen.update();
       }
 
+      function showDone(s, key) {
+        const box = $('done-status');
+        box.textContent = '';
+        const undo = el('button', 'Undo', 'secondary');
+        undo.type = 'button';
+        undo.addEventListener('click', () => { toggleDone(key, false); box.hidden = true; });
+        box.append(el('span', `✓ Done: ${s.title}. Nice work.`), undo);
+        box.hidden = false;
+      }
+
       function renderProgress() {
         if (!state.plan) return;
         const p = HCDProgress.load();
@@ -244,7 +255,11 @@
           const actions = el('div', undefined, 'actions');
           const btn = el('button', 'Mark as done');
           btn.type = 'button';
-          btn.addEventListener('click', () => toggleDone(HCDProgress.sessionKey(s), true));
+          btn.addEventListener('click', () => {
+            const key = HCDProgress.sessionKey(s);
+            toggleDone(key, true);
+            showDone(s, key);
+          });
           const practise = el('a', 'Practise in the sandbox', 'button secondary');
           practise.href = '/practice';
           actions.append(btn, practise);
@@ -262,6 +277,7 @@
           const box = el('input');
           box.type = 'checkbox';
           box.checked = !!p.done[HCDProgress.sessionKey(s)];
+          if (box.checked) li.classList.add('done');
           box.addEventListener('change', () => toggleDone(HCDProgress.sessionKey(s), box.checked));
           lab.append(box, el('span', `Week ${i + 1} · ${label(state.fw, s.area)}: ${s.title}`));
           li.append(lab);

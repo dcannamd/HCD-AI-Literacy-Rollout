@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <script src="/js/nav.js"></script>
   <main class="wrap">
     <header>
       <p class="eyebrow">Free and open source</p>
@@ -49,7 +50,7 @@
     </section>
 
     <footer>
-      <p>Built by <a href="https://www.danacannamdesign.com">Dana Cannam</a>. Nothing you enter is sent to our server.</p>
+      <p>Built by <a href="https://www.danacannamdesign.com">Dana Cannam</a>. Nothing you enter is sent to our server. No cookies or tracking: your progress is saved in this browser only, and clearing your browser data removes it.</p>
     </footer>
   </main>
 
@@ -96,6 +97,13 @@
             a.href = '/' + m.slug;
             a.textContent = m.title;
             li.append(a);
+            if (HCDNav.visited()[m.slug]) {
+              li.classList.add('visited');
+              const tag = document.createElement('span');
+              tag.className = 'visited-tag';
+              tag.textContent = '✓ Visited';
+              li.append(tag);
+            }
             list.append(li);
           });
         });
