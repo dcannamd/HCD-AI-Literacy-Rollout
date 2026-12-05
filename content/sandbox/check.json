@@ -1,0 +1,144 @@
+{
+  "note": "All made up. New situations, so learners apply the skill rather than recall the sandbox.",
+  "tasks": [
+    {
+      "id": "fit",
+      "type": "sort",
+      "title": "Pick the right tasks",
+      "situation": "You help run a community library. Where would you use an AI tool?",
+      "choices": [
+        [
+          "help",
+          "AI can help, then I check"
+        ],
+        [
+          "person",
+          "Keep with a person"
+        ]
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Draft three versions of a poster headline",
+          "answer": "help",
+          "why": "Low risk and easy to judge."
+        },
+        {
+          "id": "b",
+          "text": "Decide which applicant gets the part-time job",
+          "answer": "person",
+          "why": "A decision about a person needs someone accountable."
+        },
+        {
+          "id": "c",
+          "text": "Rewrite public opening-hours information in plain language",
+          "answer": "help",
+          "why": "Public text, and you can check it line by line."
+        },
+        {
+          "id": "d",
+          "text": "Tell a patron whether their late fees will be waived",
+          "answer": "person",
+          "why": "It is a judgment about a person under your own policy."
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "type": "write",
+      "title": "Give clear instructions",
+      "situation": "Ask an AI to draft a reminder that the library closes early on Friday for staff training. A colleague, Alex Moreau, is covering the book drop.",
+      "names": [
+        "Alex Moreau",
+        "Alex",
+        "Moreau"
+      ],
+      "model": "You are a library assistant. Write a friendly reminder for patrons that we close early on Friday for staff training. Under 60 words. Leave a blank for the closing time. Example of tone: 'See you Saturday!'"
+    },
+    {
+      "id": "evaluate",
+      "type": "sort",
+      "title": "Check an AI answer",
+      "situation": "An AI summarized the notice below. What would you check or fix before sharing?",
+      "source": "Notice: The library closes at 3 p.m. on Friday, March 6, for staff training. The outside book drop stays open. Regular hours resume Saturday.",
+      "choices": [
+        [
+          "check",
+          "Fix or check first"
+        ],
+        [
+          "rely",
+          "Matches the notice"
+        ]
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "The library closes at 3 p.m. on Friday, March 6.",
+          "answer": "rely",
+          "why": "Same time and date as the notice."
+        },
+        {
+          "id": "b",
+          "text": "The book drop is closed during training.",
+          "answer": "check",
+          "why": "The notice says it stays open."
+        },
+        {
+          "id": "c",
+          "text": "Late fees are paused that day.",
+          "answer": "check",
+          "why": "The notice says nothing about fees. This was invented."
+        },
+        {
+          "id": "d",
+          "text": "Regular hours resume Saturday.",
+          "answer": "rely",
+          "why": "Matches the notice."
+        }
+      ]
+    },
+    {
+      "id": "redlines",
+      "type": "sort",
+      "title": "Know what never goes in",
+      "situation": "Which of these could go into an approved AI tool?",
+      "choices": [
+        [
+          "fine",
+          "Fine to use"
+        ],
+        [
+          "never",
+          "Never"
+        ]
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "The public story-time schedule",
+          "answer": "fine",
+          "why": "Already public."
+        },
+        {
+          "id": "b",
+          "text": "A patron's borrowing history with their card number",
+          "answer": "never",
+          "why": "Personal information about a real person."
+        },
+        {
+          "id": "c",
+          "text": "An unannounced plan to cut opening hours",
+          "answer": "never",
+          "why": "Confidential until it is announced."
+        },
+        {
+          "id": "d",
+          "text": "A request for craft ideas for ages 5 to 7",
+          "answer": "fine",
+          "why": "No personal or private details."
+        }
+      ]
+    }
+  ]
+}

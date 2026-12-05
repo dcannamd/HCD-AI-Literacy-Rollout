@@ -119,6 +119,14 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .option pre { white-space: pre-wrap; font: inherit; background: #f6f6f4; padding: 10px; border-radius: 8px; }
 .prompt-text { font-family: ui-monospace, Menlo, monospace; font-size: 0.9rem; }
 
+/* Sorting activities and the private check */
+.sort-item { border-top: 1px solid var(--line); padding: 8px 0 4px; }
+.sort-item p { margin: 6px 0; }
+.sort-note:empty { display: none; }
+.doit-task textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 8px; width: 100%; }
+
+.sort-item .sentence[aria-pressed=true], .sort-item .sentence[aria-pressed=true]:hover { border: 2px solid var(--accent); background: #eef2fd; color: var(--ink); }
+
 /* Previous / next step links */
 .step-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .step-nav a { display: grid; gap: 2px; grid-row: 1; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }

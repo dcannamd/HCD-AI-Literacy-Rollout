@@ -35,7 +35,8 @@
           "title": "Spot the opportunities",
           "learn": "AI tends to help most with drafting, summarizing, sorting, brainstorming and reformatting. It helps least where accuracy, judgment or relationships matter most.",
           "try": "List the tasks you do in a typical week. Mark each one: could AI help, maybe, or no.",
-          "reflect": "Which task would save me the most time or stress if AI helped?"
+          "reflect": "Which task would save me the most time or stress if AI helped?",
+          "example": "Drafting a meeting reminder: could help, because it is low risk and quick to check. Summarizing public guidance: maybe, because I must verify it. Deciding who gets a shift: no, because it is a decision about people."
         },
         {
           "title": "Try one task from start to finish",
@@ -84,7 +85,8 @@
           "title": "Check before you trust",
           "learn": "Check the things AI most often gets wrong: facts, figures, names, quotes, dates and links. If it matters, confirm it in the original source.",
           "try": "Ask an AI tool to summarize a public document you know well. Find anything it got wrong, left out or added.",
-          "reflect": "What did I almost miss?"
+          "reflect": "What did I almost miss?",
+          "example": "An AI summary says expense claims are due within 60 days. I open the policy and search for 'days'. It says 30. I correct the summary, then check the other numbers the same way."
         },
         {
           "title": "Spot made-up details",
@@ -110,7 +112,8 @@
           "learn": "Never enter personal information about others, passwords or credentials, unreleased financials, trade secrets, or anything under a confidentiality agreement.",
           "learn_ca": "Never enter personal information about others, passwords or credentials, unreleased financials, trade secrets, or anything under a confidentiality agreement. In Canada, privacy laws such as PIPEDA and provincial laws apply to personal information, including what goes into AI tools.",
           "try": "Find your organization's AI policy and approved-tools list. Then sort six everyday items from your work into 'fine to use' and 'never'.",
-          "reflect": "Which item was hardest to decide, and who could I ask?"
+          "reflect": "Which item was hardest to decide, and who could I ask?",
+          "example": "A public event flyer: fine, it is already public. A client's phone number: never, it is personal information. Meeting notes that name a colleague's sick leave: never, even with the name removed if others could tell who it is."
         },
         {
           "title": "Safe ways to get the help",

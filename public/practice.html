@@ -12,7 +12,7 @@
     <header>
       <p class="eyebrow">Your skills · Step 2</p>
       <h1>Practice sandbox</h1>
-      <p class="lead">Three 10-minute exercises with instant feedback.</p>
+      <p class="lead">Four short exercises with instant feedback.</p>
     </header>
 
     <p class="notice">No AI, and nothing you type leaves your device.</p>
@@ -21,6 +21,7 @@
       <button type="button" data-tab="prompt" aria-pressed="true">1. Write a safe, clear prompt</button>
       <button type="button" data-tab="spot" aria-pressed="false" class="secondary">2. Spot the error</button>
       <button type="button" data-tab="compare" aria-pressed="false" class="secondary">3. Which prompt works better?</button>
+      <button type="button" data-tab="sort" aria-pressed="false" class="secondary">4. Fine or never?</button>
     </nav>
 
     <!-- Exercise 1 -->
@@ -61,13 +62,8 @@
         <p id="spot-source"></p>
       </div>
       <p><strong>Someone asked an AI:</strong> <span id="spot-prompt"></span></p>
-      <p class="hint">Tap anything you wouldn't trust without checking.</p>
-      <div id="spot-sentences" class="sentences"></div>
-      <div class="actions">
-        <button type="button" id="spot-check">Check my answers</button>
-        <button type="button" id="spot-reset" class="secondary">Start again</button>
-      </div>
-      <div id="spot-results" class="feedback" aria-live="polite"></div>
+      <p class="hint">For each sentence: check it first, or is it safe to rely on? Checking everything has a cost too.</p>
+      <div id="spot-sentences"></div>
     </section>
 
     <!-- Exercise 3 -->
@@ -84,11 +80,20 @@
       </div>
       <div id="compare-result" class="feedback" aria-live="polite"></div>
     </section>
+
+    <!-- Exercise 4 -->
+    <section id="tab-sort" class="exercise" aria-labelledby="h-sort" hidden>
+      <h2 id="h-sort">Fine or never?</h2>
+      <label class="field">Scenario <select id="sort-scenario"></select></label>
+      <p id="sort-situation"></p>
+      <div id="sort-items"></div>
+    </section>
   </main>
 
   <script src="/js/profile.js"></script>
   <script src="/js/country.js"></script>
   <script src="/js/sandbox.js"></script>
+  <script src="/js/sort.js"></script>
   <script>
     const S = HCDSandbox;
     const $ = (id) => document.getElementById(id);
@@ -188,51 +193,17 @@
       });
 
       // ---------- Exercise 2: spot the error ----------
-      let spot;
-      function renderSpot(s) {
-        spot = s;
-        $('spot-source-label').textContent = s.source_label;
-        $('spot-source').textContent = s.source;
-        $('spot-prompt').textContent = s.prompt;
-        $('spot-results').textContent = '';
-        $('spot-results').className = 'feedback';
-        const box = $('spot-sentences');
-        box.textContent = '';
-        s.sentences.forEach((sent) => {
-          const b = el('button', sent.text, 'sentence');
-          b.type = 'button';
-          b.dataset.id = sent.id;
-          b.setAttribute('aria-pressed', 'false');
-          b.addEventListener('click', () => {
-            b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-          });
-          box.append(b);
-        });
-      }
-      fillSelect($('spot-scenario'), data.spot, renderSpot);
-      $('spot-reset').addEventListener('click', () => renderSpot(spot));
-      $('spot-check').addEventListener('click', () => {
-        const flagged = [...document.querySelectorAll('.sentence[aria-pressed=true]')].map((b) => b.dataset.id);
-        const r = S.scoreFlags(spot.sentences, flagged);
-        const box = $('spot-results');
-        box.textContent = '';
-        box.className = r.missed.length ? 'feedback warn' : 'feedback ok';
-        box.append(el('p', `You caught ${r.caught.length} of ${r.total} errors.`, 'summary'));
-        const section = (title, items) => {
-          if (!items.length) return;
-          box.append(el('h3', title));
-          const ul = el('ul');
-          items.forEach((i) => {
-            const li = el('li');
-            li.append(el('em', `"${i.text}" `), el('span', i.why || 'This one checks out against the source.'));
-            ul.append(li);
-          });
-          box.append(ul);
-        };
-        section('Caught', r.caught);
-        section('Missed', r.missed);
-        section('Flagged but fine', r.falseAlarms);
-        box.append(el('p', 'Over-checking is fine. Checking is the habit we want.', 'hint'));
+      fillSelect($('spot-scenario'), data.spot, (sc) => {
+        $('spot-source-label').textContent = sc.source_label;
+        $('spot-source').textContent = sc.source;
+        $('spot-prompt').textContent = sc.prompt;
+        HCDSort.render($('spot-sentences'), S.toSortItems(sc.sentences), [['check', 'Check first'], ['rely', 'Safe to rely on']]);
+      });
+
+      // ---------- Exercise 4: fine or never ----------
+      fillSelect($('sort-scenario'), data.sort, (sc) => {
+        $('sort-situation').textContent = sc.situation;
+        HCDSort.render($('sort-items'), sc.items, [['fine', 'Fine to use'], ['never', 'Never']]);
       });
 
       // ---------- Exercise 3: compare ----------

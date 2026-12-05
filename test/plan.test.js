@@ -100,3 +100,17 @@ test('10 minutes a day: each session spans two workdays, and every role fits 90 
     assert.ok(buildPlan({ ...caBase, tierIds: [tier], minutes: 'daily' }).weeks.length <= 13, tier);
   }
 });
+
+test('default Canada plan: worked examples in weeks 3 to 5, and no two course parts alike', () => {
+  const plan = buildPlan({
+    tierIds: ['knowledge'], country: 'CA',
+    activities: require('../content/learning-plans/activities.json'),
+    roleTiers: require('../content/learning-plans/role-tiers.json'),
+    foundation: require('../content/frameworks/ca.json').foundation
+  });
+  const sessions = plan.weeks.flat();
+  assert.ok(sessions.slice(2, 5).every((s) => s.example));
+  const course = sessions.filter((s) => s.course);
+  assert.strictEqual(new Set(course.map((s) => s.try)).size, course.length);
+  assert.strictEqual(new Set(course.map((s) => s.reflect)).size, course.length);
+});

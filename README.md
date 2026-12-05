@@ -38,7 +38,7 @@ Built by [Dana Cannam](https://www.danacannamdesign.com).
 | Step | Page | What it does |
 | --- | --- | --- |
 | 1 | Your AI learning plan | Role-based sessions of about 20 minutes, mapped to the US DOL framework or Canada's Understand, Use, Build progression, with progress, calendar reminders, a 90-day check-in and a completion record |
-| 2 | Practice sandbox | Safe, browser-only practice: clear prompts, red lines, spotting errors |
+| 2 | Practice sandbox | Safe, browser-only practice: clear prompts, red lines, spotting errors, fine-or-never sorting |
 
 No logins: progress is saved in the browser only.
 

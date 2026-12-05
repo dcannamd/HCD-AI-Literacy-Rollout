@@ -65,8 +65,8 @@
           course: true,
           title: foundation.sitting_title.replace('{{n}}', i + 1).replace('{{of}}', of),
           learn: foundation.sitting_learn,
-          try: fill(foundation.sitting_try),
-          reflect: foundation.sitting_reflect
+          try: fill(foundation.sittings[i % foundation.sittings.length].try),
+          reflect: foundation.sittings[i % foundation.sittings.length].reflect
         }));
       }
       const count = depth[a] === 'deep' ? 3 : 1;
@@ -76,6 +76,7 @@
         of: count,
         title: s.title,
         learn: pickText(s, 'learn', ctx),
+        example: pickText(s, 'example', ctx) || '',
         try: fill(pickText(s, 'try', ctx)),
         reflect: pickText(s, 'reflect', ctx)
       }));

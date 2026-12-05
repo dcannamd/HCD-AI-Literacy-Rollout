@@ -77,8 +77,28 @@
     "where": "Free and self-paced, through Job Bank's Training Finder and community partners, from December 2026",
     "sitting_title": "Essentials for Canadians, part {{n}} of {{of}}",
     "sitting_learn": "Work through about 20 minutes of the free national course, AI for All: Essentials for Canadians (Job Bank's Training Finder). Pick up where you left off last time.",
-    "sitting_try": "Take one idea from today's part and test it on this task: {{task}}. Use made-up details.",
-    "sitting_reflect": "What surprised me in this part, and what will I do differently at work?",
+    "sittings": [
+      {
+        "try": "Explain one idea from today's part to a colleague, or write it down, in two sentences of your own.",
+        "reflect": "What did I think AI was before, and what has changed?"
+      },
+      {
+        "try": "Pick one limit or risk from today's part. Describe how it could show up in this task: {{task}}.",
+        "reflect": "How would I notice if it happened?"
+      },
+      {
+        "try": "List one use of AI you would try at work and one you would not, using an idea from today's part.",
+        "reflect": "What made the difference between the two?"
+      },
+      {
+        "try": "Test one idea from today's part on this task: {{task}}. Use made-up details, and note what you had to check.",
+        "reflect": "Did the checking cost more or less than I expected?"
+      },
+      {
+        "try": "Write three rules for yourself: when you will use AI, when you won't, and what you will always check.",
+        "reflect": "Which rule will be hardest to keep, and who could help?"
+      }
+    ],
     "fallback": "If the course isn't available to you yet, do the plan's own foundation session for now (What AI is, and what it isn't) and come back to the course when it opens."
   },
   "law_check": {
