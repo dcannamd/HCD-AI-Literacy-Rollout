@@ -16,7 +16,11 @@
     return sum % 10 === 0;
   }
 
-  const ID_LABEL = { CA: 'a Social Insurance Number', US: 'a Social Security number' };
+  // Both formats are always checked: people may not have picked a country yet, or may hold the other country's number.
+  const ID_NUMBERS = [
+    { country: 'CA', name: 'Social Insurance Number', re: /\b\d{3}[ -]?\d{3}[ -]?\d{3}\b/g },
+    { country: 'US', name: 'Social Security number', re: /\b\d{3}[ -]?\d{2}[ -]?\d{4}\b/g }
+  ];
 
   function detectRedLines(text, opts) {
     const options = opts || {};
@@ -45,9 +49,9 @@
     });
     scan(/\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b/g, (m) =>
       add(m[0], m.index, 'Email address', "Someone's email address is personal information. Use a placeholder like [client email]."));
-    const idRe = country === 'CA' ? /\b\d{3}[ -]?\d{3}[ -]?\d{3}\b/g : /\b\d{3}-?\d{2}-?\d{4}\b/g;
-    scan(idRe, (m) =>
-      add(m[0], m.index, `Possible ${ID_LABEL[country].replace(/^an? /, '')}`, `This looks like ${ID_LABEL[country]}, one of the most sensitive pieces of personal information there is.`));
+    // The selected country goes first, so it names a number that fits both patterns.
+    [...ID_NUMBERS].sort((x) => (x.country === country ? -1 : 1)).forEach((id) =>
+      scan(id.re, (m) => add(m[0], m.index, `Possible ${id.name}`, `This looks like a ${id.name}, one of the most sensitive pieces of personal information there is.`)));
     scan(/(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b/g, (m) =>
       add(m[0], m.index, 'Phone number', 'A phone number identifies a real person. Use a placeholder instead.'));
     scan(/\b(?:password|passcode|pwd|pin|api[ _-]?key|secret|token)\b\s*(?:is|:|=)?\s*\S+/gi, (m) =>
@@ -58,7 +62,7 @@
     }
     (options.names || []).forEach((name) => {
       const re = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
-      scan(re, (m) => add(m[0], m.index, 'Real person\'s name', `${name} is a client in this scenario. Use a placeholder like [client name].`));
+      scan(re, (m) => add(m[0], m.index, 'Real person\'s name', `${name} is a person in this scenario. Use a placeholder like [name].`));
     });
     (options.secrets || []).forEach((secret) => {
       const re = new RegExp(secret.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
@@ -117,20 +121,23 @@
     return { parts, score, words, summary };
   }
 
-  // ---------- Spot the error: score which sentences the learner flagged ----------
+  // ---------- Sorting: each item has one right answer (spot the error, fine or never) ----------
 
-  function scoreFlags(sentences, flaggedIds) {
-    const flagged = new Set(flaggedIds);
-    const errors = sentences.filter((s) => s.error);
+  function scoreSort(items, picks) {
     return {
-      caught: errors.filter((s) => flagged.has(s.id)),
-      missed: errors.filter((s) => !flagged.has(s.id)),
-      falseAlarms: sentences.filter((s) => !s.error && flagged.has(s.id)),
-      total: errors.length
+      right: items.filter((i) => picks[i.id] === i.answer),
+      wrong: items.filter((i) => picks[i.id] && picks[i.id] !== i.answer),
+      unanswered: items.filter((i) => !picks[i.id]),
+      total: items.length
     };
   }
 
-  const api = { detectRedLines, checkPrompt, scoreFlags, PARTS, luhn };
+  // A summary sentence needs checking if it is wrong, or if nothing shown backs it up.
+  function toSortItems(sentences) {
+    return sentences.map((s) => ({ id: s.id, text: s.text, why: s.why, answer: s.error || s.verify ? 'check' : 'rely' }));
+  }
+
+  const api = { detectRedLines, checkPrompt, scoreSort, toSortItems, PARTS, luhn };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDSandbox = api;
 })(this);

@@ -27,7 +27,7 @@
 
       <div id="finished" class="finished" hidden>
         <h3>You've finished your plan</h3>
-        <p>Do your 90-day check-in below, then view your completion record.</p>
+        <p>Try "Can I do it?" and your 90-day check-in below, then view your completion record.</p>
         <label class="field">Your name, for your record (optional, stays on this device)
           <input id="record-name" autocomplete="name">
         </label>
@@ -68,6 +68,12 @@
           </label>
         </div>
         <p id="backup-status" role="status" class="status"></p>
+      </details>
+
+      <details id="doit">
+        <summary>Can I do it? A private check</summary>
+        <p class="hint">Short tasks with feedback, to use beside your self-rating. Nothing here is saved, sent or shown to anyone.</p>
+        <div id="doit-body"></div>
       </details>
 
       <details id="checkin">
@@ -150,6 +156,9 @@
   <script src="/js/country.js"></script>
   <script src="/js/plan.js"></script>
   <script src="/js/progress.js"></script>
+  <script src="/js/sandbox.js"></script>
+  <script src="/js/sort.js"></script>
+  <script src="/js/check.js"></script>
   <script>
     const AREA_SHORT = {
       understand: 'understanding AI', explore: 'finding good uses', direct: 'giving clear instructions',
@@ -247,7 +256,7 @@
           const s = sum.next;
           const when = state.plan.pace === 'daily' ? 'Up next · 10 minutes today, 10 tomorrow' : 'Up next · about 20 minutes';
           next.append(el('p', when, 'eyebrow'), el('h3', `${label(state.fw, s.area)}: ${s.title}`));
-          [['Learn (5 min)', s.learn], ['Try (10 min)', s.try], ['Reflect (5 min)', s.reflect]].forEach(([k, v]) => {
+          [['Learn (5 min)', s.learn], ['Worked example', s.example], ['Try (10 min)', s.try], ['Reflect (5 min)', s.reflect]].filter(([, v]) => v).forEach(([k, v]) => {
             const para = el('p');
             para.append(el('strong', `${k}: `), document.createTextNode(v));
             next.append(para);
@@ -449,7 +458,7 @@
             const parts = week.map((s) => {
               const step = s.of > 1 && !s.course ? ` (${s.number} of ${s.of})` : '';
               const tick = done[HCDProgress.sessionKey(s)] ? '✓ ' : '';
-              return `**${tick}${label(fw, s.area)}${step}: ${s.title}**\n\n- *Learn:* ${s.learn}\n- *Try:* ${s.try}\n- *Reflect:* ${s.reflect}`;
+              return `**${tick}${label(fw, s.area)}${step}: ${s.title}**\n\n- *Learn:* ${s.learn}${s.example ? `\n- *Worked example:* ${s.example}` : ''}\n- *Try:* ${s.try}\n- *Reflect:* ${s.reflect}`;
             });
             const span = plan.pace === 'daily' ? ` (workdays ${week[0].days[0]} to ${week[week.length - 1].days[1]})` : '';
             return `### Week ${i + 1}${span}\n\n${parts.join('\n\n')}`;

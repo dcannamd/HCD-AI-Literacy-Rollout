@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { detectRedLines, checkPrompt, scoreFlags } = require('../public/js/sandbox.js');
+const { detectRedLines, checkPrompt, scoreSort, toSortItems } = require('../public/js/sandbox.js');
 const scenarios = require('../content/sandbox/scenarios.json');
 
 const kinds = (text, opts) => detectRedLines(text, opts).map((f) => f.kind);
@@ -43,12 +43,28 @@ test('a complete prompt scores all five parts', () => {
   assert.strictEqual(r.score, 5);
 });
 
-test('scores flagged sentences', () => {
-  const s = scenarios.spot[0].sentences;
-  const r = scoreFlags(s, ['b', 'a']);
-  assert.deepStrictEqual(r.caught.map((x) => x.id), ['b']);
-  assert.deepStrictEqual(r.missed.map((x) => x.id), ['d', 'e']);
-  assert.deepStrictEqual(r.falseAlarms.map((x) => x.id), ['a']);
+test('catches identity numbers with no country, or the other country, selected', () => {
+  [{}, { country: '' }, { country: 'US' }, { country: 'CA' }].forEach((opts) => {
+    assert.strictEqual(detectRedLines('Her SIN is 046 454 286.', opts).length, 1, JSON.stringify(opts));
+    assert.strictEqual(detectRedLines('SSN 123-45-6789', opts).length, 1, JSON.stringify(opts));
+  });
+});
+
+test('a summary sentence is safe to rely on only if it is right and backed up', () => {
+  const items = toSortItems(scenarios.spot[1].sentences);
+  assert.deepStrictEqual(items.map((i) => i.answer), ['check', 'check', 'check', 'rely']);
+});
+
+test('marking everything the same way does not get full marks', () => {
+  const lists = [...scenarios.spot.map((s) => toSortItems(s.sentences)), ...scenarios.sort.map((s) => s.items),
+    ...require('../content/sandbox/check.json').tasks.filter((t) => t.items).map((t) => t.items)];
+  lists.forEach((items) => {
+    assert.ok(items.every((i) => i.why));
+    [...new Set(items.map((i) => i.answer))].forEach((a) => {
+      const r = scoreSort(items, Object.fromEntries(items.map((i) => [i.id, a])));
+      assert.ok(r.wrong.length > 0);
+    });
+  });
 });
 
 test('every compare scenario names a valid better prompt', () => {
