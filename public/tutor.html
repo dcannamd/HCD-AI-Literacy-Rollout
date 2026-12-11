@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn with your AI tool · AI Literacy Rollout Planner</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="/">&larr; Home</a></p>
+    <header>
+      <p class="eyebrow">Your skills · Step 3 · Beta</p>
+      <h1>Learn with your AI tool</h1>
+      <p class="lead">Take a 20-minute lesson inside the AI tool your workplace approves. The lesson is written by a course designer; your AI tool tutors you through it, using examples from your own work.</p>
+    </header>
+
+    <p class="notice">Your answers stay in this browser. You copy the lesson into your AI tool yourself, and nothing is sent automatically.</p>
+
+    <section id="setup-summary" aria-live="polite"></section>
+    <p><button type="button" id="open-setup">Set up a lesson</button></p>
+
+    <section id="result" hidden>
+      <h2 id="r-title"></h2>
+      <ol class="tutor-steps">
+        <li><strong>Copy the lesson.</strong> <button type="button" id="copy-lesson">Copy lesson</button> <span id="copy-status" role="status"></span></li>
+        <li><strong>Open your AI tool</strong> in a new tab, and start a new chat. <a id="open-tool" class="button secondary" target="_blank" rel="noopener"></a></li>
+        <li><strong>Paste the lesson and send it.</strong> Your tutor takes it from there: about 20 minutes, one step at a time.</li>
+      </ol>
+      <details>
+        <summary>See the full lesson prompt</summary>
+        <label class="field">Lesson prompt (read only)
+          <textarea id="prompt-out" rows="14" readonly></textarea>
+        </label>
+      </details>
+
+      <section id="check" class="exercise" aria-labelledby="h-check">
+        <h2 id="h-check">When you're done: check question</h2>
+        <p>Answer this here, not in the AI chat. It counts toward your certificate.</p>
+        <p id="check-situation"></p>
+        <fieldset id="check-options"><legend class="visually-hidden">Options</legend></fieldset>
+        <p><button type="button" id="check-btn">Check my answer</button></p>
+        <div id="check-result" role="status"></div>
+        <p><button type="button" id="done-btn" class="secondary">Mark this session done</button> <span id="done-status" role="status"></span></p>
+      </section>
+    </section>
+
+    <dialog id="setup" aria-labelledby="setup-title">
+      <form method="dialog" id="setup-form" class="form">
+        <p class="eyebrow" id="setup-step"></p>
+        <h2 id="setup-title">Set up your lesson</h2>
+
+        <div data-step="1">
+          <fieldset>
+            <legend>Which AI tool does your workplace approve?</legend>
+            <div id="tool-options"></div>
+          </fieldset>
+          <p class="field-hint ok">Not sure? Check your workplace's AI use guide, or ask your manager. Use a work account, not a personal one.</p>
+        </div>
+
+        <div data-step="2" hidden>
+          <fieldset>
+            <legend>Where do you work?</legend>
+            <label><input type="radio" name="country" value="CA"> Canada</label>
+            <label><input type="radio" name="country" value="US"> United States</label>
+          </fieldset>
+          <label class="field">Your industry <select id="track"></select></label>
+          <label class="field">Your role <span class="field-hint ok">Optional, e.g. "member services" or "policy service"</span>
+            <input type="text" id="role" maxlength="80" autocomplete="off">
+          </label>
+          <label class="field">One task you do at work <span class="field-hint ok">Use made-up details. Never include names, customer information or ID numbers.</span>
+            <textarea id="task" rows="3" maxlength="300"></textarea>
+          </label>
+          <p id="task-warning" class="field-hint" role="status"></p>
+        </div>
+
+        <div data-step="3" hidden>
+          <fieldset>
+            <legend>Which session?</legend>
+            <div id="session-options"></div>
+          </fieldset>
+        </div>
+
+        <p id="setup-error" class="field-hint" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" id="setup-back">Back</button>
+          <button type="button" id="setup-next">Next</button>
+          <button type="button" class="secondary" id="setup-cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="/js/profile.js"></script>
+  <script src="/js/country.js"></script>
+  <script src="/js/sandbox.js"></script>
+  <script src="/js/lesson-prompt.js"></script>
+  <script src="/js/nav.js"></script>
+  <script>
+    (async function () {
+      const $ = (id) => document.getElementById(id);
+      const L = HCDLessonPrompt;
+      const KEY = 'hcd-tutor-v1';
+      const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+      const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
+      let state = Object.assign({ country: HCDCountry.get() || '', track: 'general', done: {} }, load());
+      const sessions = await fetch('/lesson-specs/core/index.json').then((r) => r.json());
+      let spec = null;
+
+      // Build the choices.
+      $('tool-options').innerHTML = Object.entries(L.TOOLS)
+        .map(([k, t]) => `<label><input type="radio" name="tool" value="${k}"> ${t.label}</label>`).join('');
+      $('track').innerHTML = Object.entries(L.TRACKS)
+        .map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
+      $('session-options').innerHTML = sessions
+        .map((s, i) => `<label><input type="radio" name="session" value="${i}"> ${s.label}${state.done[s.file] ? ' <span class="visited-tag">✓ Done</span>' : ''}</label>`).join('');
+
+      // Setup window, one step at a time.
+      const dlg = $('setup');
+      let step = 1;
+      function show(n) {
+        step = n;
+        document.querySelectorAll('[data-step]').forEach((d) => { d.hidden = Number(d.dataset.step) !== n; });
+        $('setup-step').textContent = `Step ${n} of 3`;
+        $('setup-back').hidden = n === 1;
+        $('setup-next').textContent = n === 3 ? 'Create my lesson' : 'Next';
+        $('setup-error').textContent = '';
+      }
+      function fill() {
+        const pick = (name, v) => { const r = dlg.querySelector(`input[name=${name}][value="${v}"]`); if (r) r.checked = true; };
+        pick('tool', state.tool); pick('country', state.country);
+        $('track').value = state.track || 'general';
+        $('role').value = state.role || '';
+        $('task').value = state.task || '';
+        pick('session', state.session != null ? state.session : 0);
+      }
+      const val = (name) => (dlg.querySelector(`input[name=${name}]:checked`) || {}).value;
+
+      $('task').addEventListener('input', () => {
+        const lines = HCDSandbox.detectRedLines($('task').value, { country: val('country') || 'US' });
+        $('task-warning').textContent = lines.length
+          ? `This looks like real information (${lines.map((l) => l.kind).join(', ')}). Replace it with made-up details.`
+          : '';
+      });
+
+      $('open-setup').addEventListener('click', () => { fill(); show(1); dlg.showModal(); });
+      $('setup-cancel').addEventListener('click', () => dlg.close());
+      $('setup-back').addEventListener('click', () => show(step - 1));
+      $('setup-next').addEventListener('click', async () => {
+        if (step === 1) {
+          if (!val('tool')) { $('setup-error').textContent = 'Choose your approved AI tool.'; return; }
+          return show(2);
+        }
+        if (step === 2) {
+          if (!val('country')) { $('setup-error').textContent = 'Choose Canada or the United States.'; return; }
+          if ($('task-warning').textContent) { $('setup-error').textContent = 'Replace the real details in your task first.'; return; }
+          return show(3);
+        }
+        state = Object.assign(state, {
+          tool: val('tool'), country: val('country'), track: $('track').value,
+          role: $('role').value, task: $('task').value, session: Number(val('session') || 0),
+        });
+        save(state);
+        dlg.close();
+        await makeLesson(true);
+      });
+
+      function summary() {
+        const box = $('setup-summary');
+        if (!state.tool) { box.textContent = ''; return; }
+        box.innerHTML = '';
+        const p = document.createElement('p');
+        p.textContent = `Your setup: ${L.TOOLS[state.tool].label} · ${state.country === 'CA' ? 'Canada' : 'United States'} · ${L.TRACKS[state.track]}`;
+        box.append(p);
+        $('open-setup').textContent = 'Change setup or session';
+      }
+
+      async function makeLesson(scroll) {
+        const s = sessions[state.session] || sessions[0];
+        const md = await fetch(`/lesson-specs/core/${s.file}`).then((r) => r.text());
+        spec = L.parse(md);
+        const tool = L.TOOLS[state.tool];
+        $('r-title').textContent = s.label;
+        $('prompt-out').value = L.buildPrompt(spec, state);
+        $('open-tool').href = tool.url;
+        $('open-tool').textContent = `Open ${tool.label}`;
+        renderCheck(s);
+        $('result').hidden = false;
+        summary();
+        if (scroll) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      $('copy-lesson').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($('prompt-out').value);
+          $('copy-status').textContent = 'Copied. Now open your AI tool and paste it into a new chat.';
+          HCDNav.flash($('copy-lesson'), 'Copied ✓');
+        } catch (e) {
+          $('copy-status').textContent = 'Copy didn\'t work here. Open "See the full lesson prompt" and copy it from there.';
+        }
+      });
+
+      function renderCheck(s) {
+        const c = spec.check;
+        $('check-situation').textContent = c.situation;
+        const fs = $('check-options');
+        fs.querySelectorAll('label').forEach((l) => l.remove());
+        c.options.forEach((o) => {
+          const label = document.createElement('label');
+          label.className = 'option';
+          const input = document.createElement('input');
+          input.type = 'radio'; input.name = 'check'; input.value = o.key;
+          label.append(input, ` ${o.key}. ${o.text}`);
+          fs.append(label);
+        });
+        $('check-result').textContent = '';
+        $('check-result').className = '';
+        $('done-status').textContent = state.done[s.file] ? '✓ Done' : '';
+        $('done-btn').onclick = () => {
+          state.done[s.file] = true; save(state);
+          $('done-status').textContent = '✓ Done. Nice work.';
+        };
+      }
+
+      $('check-btn').addEventListener('click', () => {
+        const pick = (document.querySelector('input[name=check]:checked') || {}).value;
+        const box = $('check-result');
+        if (!pick) { box.className = 'feedback warn'; box.textContent = 'Choose an answer first.'; return; }
+        const right = pick === spec.check.answer;
+        box.className = right ? 'feedback ok' : 'feedback warn';
+        box.innerHTML = '';
+        const head = document.createElement('p'); head.className = 'summary';
+        head.textContent = right ? 'Right.' : `Not quite. The best answer is ${spec.check.answer}.`;
+        const why = document.createElement('p'); why.textContent = spec.check.feedback[pick];
+        box.append(head, why);
+      });
+
+      summary();
+      if (state.tool) await makeLesson();
+    })();
+  </script>
+  <script src="/js/feedback.js"></script>
+</body>
+</html>

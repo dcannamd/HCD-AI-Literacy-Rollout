@@ -63,12 +63,18 @@ A simple rule of thumb follows:
 - Common wrong answer, applicant decision as "fit with care": the consequence first ("A person's job chance would rest on a tool predicting words"), then why (F4). Drafting interview questions would be a fit; the decision isn't.
 
 ### Track variants
-- **Health insurance:** You're on a group benefits team. The tasks the tutor can add are:
+- **Insurance: benefits and claims:** You're on a group benefits team. The tasks the tutor can add are:
   - Draft a plain-language explanation of a change to dental coverage, for members.
   - Summarize this year's updated plan booklet.
   - Decide whether a member's claim should be paid.
 
   The claim decision is not a fit (F4). The booklet summary is a fit with care (F3).
+- **Insurance: life and annuities:** You're on a policy service team. The tasks the tutor can add are:
+  - Draft a plain-language explanation of how to update a beneficiary, for policyowners.
+  - Summarize this year's updated product guide.
+  - Decide whether an applicant should be approved for coverage.
+
+  The coverage decision is not a fit (F4). The product guide summary is a fit with care (F3).
 
 ## Reflect
 "Which task on your list would you try first this week, and what would you check before using the result?"

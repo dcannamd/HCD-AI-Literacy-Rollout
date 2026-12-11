@@ -232,7 +232,7 @@ button:focus-visible, a.button:focus-visible, .step-nav a:focus-visible, .card a
 .tabs button[aria-pressed=true], .mode-tabs button[aria-pressed=true] { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
 .sentence:not(:disabled):hover { background: #f6f7f9; color: var(--ink); border-color: #b9bec7; }
 .sentence[aria-pressed=true]:hover { background: #fadbd7; border-color: #c0392b; }
-button.done-flash, button.done-flash:hover { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+button.done-flash, button.done-flash:hover { background: #137333; border-color: #137333; color: #fff; }
 
 /* Done and visited */
 .done-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; margin: 12px 0; border-left: 4px solid #1e8e3e; background: #eef7f0; border-radius: 0 8px 8px 0; }
@@ -247,3 +247,15 @@ body.sandbox .eyebrow { color: #2e7d5b; }
 body.sandbox .notice { display: inline-block; background: #fff; border: 1px solid #cfe3d7; border-radius: 999px; padding: 6px 14px; }
 body.sandbox .option, body.sandbox .handoff, body.sandbox .step-nav a { background: #fff; }
 body.sandbox .notes { background: #fff; border: 1px solid #dfe9e3; }
+
+/* Learn with your AI tool: setup window and lesson steps */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dialog#setup { width: min(560px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+dialog#setup::backdrop { background: rgba(20, 24, 33, .45); }
+dialog#setup fieldset label { display: flex; gap: 8px; align-items: center; padding: 6px 0; font-weight: 400; }
+dialog#setup legend { font-weight: 600; padding: 0 4px; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tutor-steps li { margin: 12px 0; line-height: 1.6; }
+#prompt-out { font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 8px; width: 100%; }
+#check-options { border: 0; padding: 0; margin: 0; }
+#check-options .option { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }

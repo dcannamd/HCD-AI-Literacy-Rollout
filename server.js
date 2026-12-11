@@ -22,6 +22,7 @@ app.use('/templates', express.static(path.join(__dirname, 'content', 'templates'
 app.use('/frameworks', express.static(path.join(__dirname, 'content', 'frameworks')));
 app.use('/learning-plans', express.static(path.join(__dirname, 'content', 'learning-plans')));
 app.use('/sandbox', express.static(path.join(__dirname, 'content', 'sandbox')));
+app.use('/lesson-specs', express.static(path.join(__dirname, 'content', 'lessons')));
 
 // Render uses this to check the app is up.
 app.get('/health', (req, res) => {
