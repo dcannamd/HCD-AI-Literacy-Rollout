@@ -37,3 +37,14 @@ Draft: core-m1-s1 and core-m1-s2, version 1 | Trace run: Dec. 10, 2026 | Flags d
 
 ## Decision
 Trace run on Dec. 10, 2026, version 1. Dana Cannam decides the open flags; changed passages are traced again after each decision.
+
+## Addendum: leader session (core-m0-leaders), Dec. 11, 2026
+
+| No. | Claim as written | Place | Supporting quote | Source and place | Status |
+|---|---|---|---|---|---|
+| L1 | Generative AI can confidently present wrong or false content | m0 F1 | As C5 | S2, section 2.2, p. 7 | Traced |
+| L2 | Answers can include made-up reasons or citations | m0 F2 | As C7 | S2, section 2.2, p. 7 | Traced |
+| L3 | Accuracy matters most for decisions about people, high-risk uses, or public release | m0 F3 | As C4 | S3, Principle 8 | Traced (paraphrase) |
+| L4 | Insurers are expected to maintain a written AI program | m0 F4 | Insurers "are expected to develop, implement, and maintain a written program (an "AIS Program")" | S4, section 3, Regulatory Guidance and Expectations | Traced. Applies where a state has adopted the bulletin |
+| L5 | The program includes ongoing training and supervision of staff, with senior management accountable to the board | m0 F5 | "Development and implementation of ongoing training and supervision of personnel." "with senior management accountable to the board or an appropriate committee of the board" | S4, AIS Program Guidelines 2.3(e) and 1.3 | Traced |
+| L6 | Never let AI-assisted work drive a decision about a person without a named person accountable | m0 red lines | No direct quote | S3, Principles 4 and 8; S4, 1.3 (accountability) | **Program rule**, as C10. Expert to confirm |

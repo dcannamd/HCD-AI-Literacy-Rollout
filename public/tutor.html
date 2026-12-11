@@ -34,6 +34,29 @@
         </label>
       </details>
 
+      <section id="agent" class="exercise" aria-labelledby="h-agent" hidden>
+        <h2 id="h-agent">Or set it up once as a Copilot agent</h2>
+        <p>For your Copilot admin or AI champion. Instead of copying a lesson each time, your organization gets an "AI Literacy Tutor" agent inside Microsoft 365 Copilot that runs every session.</p>
+        <label class="field">Your organization's red lines <span class="field-hint ok">Optional. Copy them from your one-page AI use guide, for example "Never paste customer or policy data."</span>
+          <textarea id="agent-redlines" rows="3" maxlength="2000"></textarea>
+        </label>
+        <ol class="tutor-steps">
+          <li>In Microsoft 365 Copilot, choose <strong>New agent</strong> (or <strong>Create agent</strong>), then go to <strong>Configure</strong>.</li>
+          <li><strong>Name:</strong> <code id="agent-name"></code> <button type="button" class="secondary" data-copy="agent-name">Copy</button></li>
+          <li><strong>Description:</strong> <button type="button" class="secondary" data-copy="agent-desc">Copy description</button>
+            <p id="agent-desc" class="agent-text"></p></li>
+          <li><strong>Instructions:</strong> <button type="button" class="secondary" data-copy="agent-instr">Copy instructions</button> <span id="agent-count" class="field-hint ok"></span>
+            <details><summary>See the instructions</summary><pre id="agent-instr" class="agent-text"></pre></details></li>
+          <li><strong>Knowledge:</strong> download these lesson files and upload them to the agent.
+            <ul id="agent-files"></ul></li>
+          <li><strong>Starter prompts:</strong> add one for each session.
+            <ul id="agent-starters"></ul></li>
+          <li>Try it in the test pane, then share it with your pilot group.</li>
+        </ol>
+        <p class="field-hint ok">Agent options depend on your organization's Microsoft 365 licences and settings.</p>
+        <span id="agent-status" role="status"></span>
+      </section>
+
       <section id="check" class="exercise" aria-labelledby="h-check">
         <h2 id="h-check">When you're done: check question</h2>
         <p>Answer this here, not in the AI chat. It counts toward your certificate.</p>
@@ -178,13 +201,14 @@
       async function makeLesson(scroll) {
         const s = sessions[state.session] || sessions[0];
         const md = await fetch(`/lesson-specs/core/${s.file}`).then((r) => r.text());
-        spec = L.parse(md);
+        spec = L.parse(md, state.track);
         const tool = L.TOOLS[state.tool];
         $('r-title').textContent = s.label;
         $('prompt-out').value = L.buildPrompt(spec, state);
         $('open-tool').href = tool.url;
         $('open-tool').textContent = `Open ${tool.label}`;
         renderCheck(s);
+        renderAgent();
         $('result').hidden = false;
         summary();
         if (scroll) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -221,6 +245,45 @@
           $('done-status').textContent = '✓ Done. Nice work.';
         };
       }
+
+      function renderAgent() {
+        const box = $('agent');
+        box.hidden = state.tool !== 'copilot';
+        if (box.hidden) return;
+        $('agent-redlines').value = state.redLines || '';
+        const a = L.buildAgent(state, sessions);
+        $('agent-name').textContent = a.name;
+        $('agent-desc').textContent = a.description;
+        $('agent-instr').textContent = a.instructions;
+        $('agent-count').textContent = `${a.instructions.length.toLocaleString('en-US')} of ${L.AGENT_LIMITS.instructions.toLocaleString('en-US')} characters`;
+        $('agent-files').innerHTML = '';
+        sessions.forEach((x) => {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `/lesson-specs/core/${x.file}`; link.download = x.file; link.textContent = x.file;
+          li.append(link); $('agent-files').append(li);
+        });
+        $('agent-starters').innerHTML = '';
+        a.starters.forEach((st) => {
+          const li = document.createElement('li');
+          li.textContent = `${st.title}: "${st.prompt}"`;
+          $('agent-starters').append(li);
+        });
+      }
+      $('agent-redlines').addEventListener('input', () => {
+        state.redLines = $('agent-redlines').value; save(state);
+        const a = L.buildAgent(state, sessions);
+        $('agent-instr').textContent = a.instructions;
+        $('agent-count').textContent = `${a.instructions.length.toLocaleString('en-US')} of ${L.AGENT_LIMITS.instructions.toLocaleString('en-US')} characters`;
+      });
+      document.querySelectorAll('[data-copy]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText($(b.dataset.copy).textContent);
+            HCDNav.flash(b, 'Copied ✓');
+          } catch (e) { $('agent-status').textContent = 'Copy didn\'t work here. Select the text and copy it instead.'; }
+        });
+      });
 
       $('check-btn').addEventListener('click', () => {
         const pick = (document.querySelector('input[name=check]:checked') || {}).value;

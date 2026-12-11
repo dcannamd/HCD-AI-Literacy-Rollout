@@ -107,3 +107,18 @@ Ask the learner to pick one claim the tutor made today, such as "AI can invent c
 - A. A citation can be made up, just like the rest of the answer. Members would expect full coverage and skip receipts.
 - B. Two errors are still in it: the invented section, and the claim that no receipts are needed.
 - C. Right. Every number, name and condition now matches the source.
+
+## Check question (insurance-life)
+**Situation:** An AI-drafted policyowner email says: "You can withdraw 15% of your annuity's value each year with no charge, as set out in Section 8." The contract excerpt you were given says 10% a year can be withdrawn without a surrender charge, under Section 6, after the first contract year.
+
+**Options:**
+- A. Send it. The AI cited a section, so it must have checked.
+- B. Fix the percentage and send it.
+- C. Fix the percentage, the section and the first-year condition, then send it.
+
+**Answer:** C
+
+**Feedback for each option:**
+- A. A citation can be made up, just like the rest of the answer. The policyowner could withdraw too much and pay a charge they didn't expect.
+- B. Two errors are still in it: the invented section, and the missing first-year condition.
+- C. Right. Every number, name and condition now matches the source.

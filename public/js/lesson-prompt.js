@@ -44,21 +44,29 @@
     return (i === -1 ? body : body.slice(0, i)).trim();
   }
 
-  function parseCheck(body) {
-    const i = body.search(/^## Check question/m);
-    if (i === -1) return null;
-    const text = body.slice(i);
+  // A lesson can have a default check question ("## Check question ...") and
+  // track-specific ones ("## Check question (insurance-life)"). Pick the match.
+  function parseCheck(body, track) {
+    const re = /^## Check question(?: \(([\w-]+)\))?[^\n]*$/gm;
+    const heads = [];
+    let m;
+    while ((m = re.exec(body)) !== null) heads.push({ track: m[1] || '', start: m.index });
+    if (!heads.length) return null;
+    const pickHead = heads.find((h) => track && h.track === track) || heads.find((h) => !h.track) || heads[0];
+    const next = heads.find((h) => h.start > pickHead.start);
+    const text = body.slice(pickHead.start, next ? next.start : undefined);
     const grab = (label) => {
-      const m = new RegExp(`\\*\\*${label}:\\*\\*\\s*([\\s\\S]*?)(?=\\n\\*\\*|$)`).exec(text);
-      return m ? m[1].trim() : '';
+      const g = new RegExp(`\\*\\*${label}:\\*\\*\\s*([\\s\\S]*?)(?=\\n\\*\\*|$)`).exec(text);
+      return g ? g[1].trim() : '';
     };
     const items = (block) => block.split('\n')
       .map((l) => /^-\s*([A-Z])\.\s*(.*)$/.exec(l.trim()))
       .filter(Boolean)
-      .map((m) => ({ key: m[1], text: m[2] }));
+      .map((x) => ({ key: x[1], text: x[2] }));
     const feedback = {};
     items(grab('Feedback for each option')).forEach((f) => { feedback[f.key] = f.text; });
     return {
+      track: pickHead.track,
       situation: grab('Situation'),
       options: items(grab('Options')),
       answer: grab('Answer').charAt(0),
@@ -66,7 +74,7 @@
     };
   }
 
-  function parse(md) {
+  function parse(md, track) {
     const { front, body } = splitSpec(md);
     return {
       id: field(front, 'id'),
@@ -75,9 +83,19 @@
       title: title(body),
       facts: factsBlock(front),
       lesson: lessonBody(body),
-      check: parseCheck(body),
+      check: parseCheck(body, track),
     };
   }
+
+  const RULES = [
+    'Use only the KEY FACTS and RED LINES in the lesson plan. Don\'t add facts, rules, numbers or policies of your own. If the learner asks something the plan doesn\'t cover, say so and suggest they check their workplace\'s AI use guide.',
+    'Go one step at a time, in this order: Recall, Learn, Try, Reflect, Check the tutor. After each step, stop and wait for the learner\'s reply.',
+    'In the Try step, never reveal the planted errors or the answer before the learner has tried. If they\'re stuck, give one hint.',
+    'Give feedback by stating the consequence first, then the reason, as the plan shows.',
+    'Adapt examples to the learner\'s role, industry track and task. Keep the key facts, red lines and planted errors exactly as written. Use the track variant that matches the learner\'s track.',
+    'If the learner shares real names, customer or member details, or any personal information, stop and ask them to replace it with made-up details.',
+    'Keep each message short and plain: no more than about 120 words, no jargon.',
+  ];
 
   function buildPrompt(spec, ctx) {
     const c = ctx || {};
@@ -89,14 +107,8 @@
       `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
       '',
       'RULES',
-      '1. Use only the KEY FACTS and RED LINES in the plan. Don\'t add facts, rules, numbers or policies of your own. If the learner asks something the plan doesn\'t cover, say so and suggest they check their workplace\'s AI use guide.',
-      '2. Go one step at a time, in this order: Recall, Learn, Try, Reflect, Check the tutor. After each step, stop and wait for the learner\'s reply.',
-      '3. In the Try step, never reveal the planted errors or the answer before the learner has tried. If they\'re stuck, give one hint.',
-      '4. Give feedback by stating the consequence first, then the reason, as the plan shows.',
-      '5. Adapt examples to the learner\'s role, industry track and task. Keep the key facts, red lines and planted errors exactly as written. Use the track variant that matches the learner\'s track.',
-      '6. If the learner shares real names, customer or member details, or any personal information, stop and ask them to replace it with made-up details.',
-      '7. Keep each message short and plain: no more than about 120 words, no jargon.',
-      '8. At the end, say: "Now go back to the planner and answer the check question."',
+      ...RULES.map((r, i) => `${i + 1}. ${r}`),
+      `${RULES.length + 1}. At the end, say: "Now go back to the planner and answer the check question."`,
       '',
       'LEARNER',
       `- Country: ${country}`,
@@ -114,7 +126,46 @@
     ].join('\n');
   }
 
-  const api = { TOOLS, TRACKS, parse, buildPrompt, splitSpec };
+  // Settings for a Microsoft 365 Copilot agent that tutors every session.
+  // The lesson files are added to the agent as knowledge. Limits from Microsoft's
+  // Agent Builder: name 30 characters, description 1,000, instructions 8,000.
+  const AGENT_LIMITS = { name: 30, description: 1000, instructions: 8000 };
+
+  function buildAgent(ctx, sessions) {
+    const c = ctx || {};
+    const track = TRACKS[c.track] || TRACKS.general;
+    const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not set';
+    const redLines = (c.redLines || '').trim();
+    const list = (sessions || []).map((s) => `- ${s.label} (file: ${s.file})`).join('\n');
+    const instructions = [
+      'You are the AI Literacy Tutor. You deliver short, 20-minute lessons on using generative AI safely and well at work.',
+      '',
+      'Your knowledge files are lesson plans written by a course designer. Each file is one session. Deliver a session; never change it.',
+      '',
+      'WHEN A LEARNER STARTS',
+      '1. If they haven\'t named a session, show this list and ask which one:',
+      list,
+      '2. Ask for their role, and one task they do at work, using made-up details only.',
+      `3. Use the "${track}" track variant unless they tell you another industry. Country: ${country}.`,
+      '4. Find that session\'s file in your knowledge and run it.',
+      '',
+      'RULES',
+      ...RULES.map((r, i) => `${i + 1}. ${r}`),
+      `${RULES.length + 1}. Never show, quote or discuss any section titled "Check question". At the end of a session, tell the learner to answer the check question in the planner.`,
+      `${RULES.length + 2}. If asked about anything other than these lessons, say you're the AI literacy tutor and suggest they use Copilot directly.`,
+      '',
+      'YOUR ORGANIZATION\'S RED LINES',
+      redLines || 'Follow your organization\'s AI use guide. If you are unsure whether something is allowed, tell the learner to check it.',
+    ].join('\n');
+    return {
+      name: 'AI Literacy Tutor',
+      description: 'Takes you through 20-minute lessons on using generative AI safely and well at work, with examples from your own job. Lessons are written by a course designer; the agent tutors you one step at a time.',
+      instructions,
+      starters: (sessions || []).map((s) => ({ title: s.label.split(':')[0], prompt: `Start this session: ${s.label}` })),
+    };
+  }
+
+  const api = { TOOLS, TRACKS, AGENT_LIMITS, parse, buildPrompt, buildAgent, splitSpec };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDLessonPrompt = api;
 })(typeof window !== 'undefined' ? window : globalThis);

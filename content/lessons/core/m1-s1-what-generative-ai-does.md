@@ -102,3 +102,18 @@ Ask the learner to check one thing the tutor said today, such as how generative 
 - A. A decision about a person rests on predicted words, and a spot-check won't catch every wrong one. Claim decisions stay with people.
 - B. Right. It's a first draft on a topic she knows, and she reviews it before it goes out.
 - C. The tool may not have this month's rules, so it could describe old ones confidently. Give it the document, then check the answer against it.
+
+## Check question (insurance-life)
+**Situation:** Marcus works on a policy service team at a life insurer (fictional). He wants to use the company's approved AI tool to save time this week.
+
+**Options:**
+- A. Ask it to decide which pending applications to approve, then review the ones it flags.
+- B. Ask it to draft a reply to a policyowner's general question about how to update a beneficiary, then review it before sending.
+- C. Ask it to explain this year's new product rules from memory, without giving it the product guide.
+
+**Answer:** B
+
+**Feedback for each option:**
+- A. A coverage decision about a person would rest on predicted words, and reviewing only the flagged ones misses the rest. Those decisions stay with people.
+- B. Right. It's a first draft on a process he knows, and he reviews it before it goes out.
+- C. The tool may not have this year's rules, so it could describe old ones confidently. Give it the guide, then check the answer against it.
