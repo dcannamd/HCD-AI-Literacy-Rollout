@@ -61,5 +61,12 @@
     "step": "Your skills · Step 2",
     "title": "Practice sandbox",
     "summary": "Practise writing safe, clear prompts and catching AI errors. No AI needed, and nothing leaves your device."
+  },
+  {
+    "slug": "tutor",
+    "path": "employee",
+    "step": "Your skills · Step 3 · Beta",
+    "title": "Learn with your AI tool",
+    "summary": "A 20-minute lesson you take inside your workplace's approved AI tool, tutored with examples from your own work."
   }
 ]
