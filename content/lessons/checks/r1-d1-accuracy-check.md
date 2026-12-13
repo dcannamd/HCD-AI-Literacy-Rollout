@@ -26,13 +26,13 @@ Fictional: every name, account number, phone number, member ID, policy number, I
 | D1-C1 | F1 | S9, support article | "Prompts can include four parts:" goal, context, source, expectations | Traced |
 | D1-C2 | F2 | S9, support article | "all that's required is a clear goal" | Traced |
 | D1-C3 | F2 | S9, Learn "Write an effective prompt" | "adding context, expectations, and sources can make Copilot's responses more accurate" | Traced |
-| D1-C4 | F3 | S10, prompting guide PDF | "Persona Task Context Format"; "You don't need to use all four components" | Traced |
+| D1-C4 | F3 | S10, prompting guide PDF; S12, OpenAI Academy; S13, Anthropic docs | "Persona Task Context Format" (S10); "Outline what you want, who it's for, and why it matters" (S12); "Provide context upfront" (S13) | Traced |
 | D1-C5 | F3 | S10, prompting guide PDF | the verb or command "is the most important part of a prompt" | Traced |
 | D1-C6 | F4 | S9, Learn "Use effective prompts" | "Iterate based on previous prompts and responses to refine the result." | Traced |
 | D1-C7 | F5 | S2 | Same as m1-s2 F1, traced Dec. 10, 2026 | Traced |
 | D1-C8 | F6 | S8 | Same as R1-C1 | Traced |
 | D1-C9 | Learn: "Without one, the AI fills gaps with confident guesses" | S2 (F5) | Inferred from F5; the example (a date, a phone number) is the program's | Traced in principle: flag |
-| D1-C10 | "This works in any tool" | S9, S10 | Two vendors name overlapping parts; ChatGPT and Claude guidance not yet traced | Partly traced: flag |
+| D1-C10 | "This works in any tool" | S9, S10, S12, S13 | All four vendors give the same advice in their own words | Traced |
 
 Fictional: the office hours, dates, claims-line hours, statement timing, meeting and plan details.
 
@@ -40,18 +40,18 @@ Fictional: the office hours, dates, claims-line hours, statement timing, meeting
 
 | Flag | Why | Decision (confirm / correct / remove) | Decided on |
 |---|---|---|---|
-| R1-C6 | Passwords rule is a program rule with no quote in S1 to S10 | | |
-| R1-C7 | The examples of non-public business information are the program's | | |
-| R1-C10 | Partial identifiers guidance is the program's | | |
-| D1-C9 | Example of invented details is inferred from S2, not quoted | | |
-| D1-C10 | "Works in any tool": only Microsoft and Google sources traced so far | | |
+| R1-C6 | Passwords rule is a program rule with no quote in S1 to S10 | Confirm: keep as program rule | Dec. 13, 2026 |
+| R1-C7 | The examples of non-public business information are the program's | Confirm: keep as the program's examples | Dec. 13, 2026 |
+| R1-C10 | Partial identifiers guidance is the program's | Confirm: keep as program rule | Dec. 13, 2026 |
+| D1-C9 | Example of invented details is inferred from S2, not quoted | Confirm: traced in principle to S2; example is the program's | Dec. 13, 2026 |
+| D1-C10 | "Works in any tool": only Microsoft and Google sources traced so far | Correct: OpenAI (S12) and Anthropic (S13) traced and added | Dec. 13, 2026 |
 
 ## High-stakes passages to read in full
 - r1 Learn step and all three check questions: they set what learners will and won't paste at work.
 - r1 track variants: health and government ID examples.
 
 ## Decision
-Dana Cannam decides the flags. Changed passages are traced again after each decision.
+All flags decided by Dana Cannam on Dec. 13, 2026. Changed passages (d1 F3 and Learn, n1 F2) traced again the same day. No open flags.
 
 ## n1: Agree on how your team uses AI
 
@@ -61,7 +61,7 @@ Trace run on Dec. 13, 2026, draft version 1. Practice built from Dana Cannam's e
 |---|---|---|---|---|
 | N1-C1 | F1 | S11, main release | "78% of AI users are bringing their own tools to work" | Traced |
 | N1-C2 | F1 | S11, main release | "putting company data at risk" | Traced |
-| N1-C3 | F2 | S11, regional release (en-xm) | "more than 50% of AI users say that they don't want to admit to using the technology" | Traced to a regional news release: flag |
+| N1-C3 | F2 | S11, as reported by CNBC and Fox Business | 52% "reluctant to admit they use them for their most important tasks"; 53% worried it makes them "look replaceable" | Traced; corrected from the regional release, which overstated it |
 | N1-C4 | F3 | S8 | Same as R1-C1 | Traced |
 | N1-C5 | F4 | S2 | Same as m1-s2 F1 | Traced |
 | N1-C6 | F5 | S3, Principle 5 | Same as m1-s1 F5 | Traced |
@@ -72,6 +72,6 @@ The 2024 figures are dated in the lesson as 2024 research. Fictional: the team, 
 
 | Flag | Why | Decision | Decided on |
 |---|---|---|---|
-| N1-C3 | Figure comes from a regional release; confirm against the full Work Trend Index report | | |
-| N1-C7 | Program rule from expert input, no published source | | |
-| N1-C8 | Program rule from expert input, no published source | | |
+| N1-C3 | Figure comes from a regional release; confirm against the full Work Trend Index report | Correct: figure fixed to 52% (important tasks) and 53% (look replaceable) | Dec. 13, 2026 |
+| N1-C7 | Program rule from expert input, no published source | Confirm: keep as Dana Cannam's expert guidance | Dec. 13, 2026 |
+| N1-C8 | Program rule from expert input, no published source | Confirm: keep as Dana Cannam's expert guidance | Dec. 13, 2026 |

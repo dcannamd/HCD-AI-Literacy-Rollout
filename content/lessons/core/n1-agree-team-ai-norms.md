@@ -17,9 +17,9 @@ key_facts:
     source: S11
     status: traced
   - id: F2
-    fact: "In the same 2024 research, more than half of AI users didn't want to admit using AI at work, for fear of looking lazy or replaceable."
+    fact: "In the same 2024 research, 52% of AI users were reluctant to admit using it for their most important tasks, and 53% worried that using it made them look replaceable."
     source: S11
-    status: traced to a Microsoft news release; confirm the figure against the full report
+    status: traced (corrected Dec. 13, 2026: the regional release had overstated it as "using AI at work")
   - id: F3
     fact: "Never put protected, classified or personal information into public generative AI tools."
     source: S8

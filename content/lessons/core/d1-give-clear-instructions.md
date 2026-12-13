@@ -21,8 +21,8 @@ key_facts:
     source: S9
     status: traced
   - id: F3
-    fact: "Google's guide for Gemini names a similar set (persona, task, context, format), says you don't need all of them, and calls the verb in the task the most important part."
-    source: S10
+    fact: "Google's guide for Gemini names a similar set (persona, task, context, format) and calls the verb in the task the most important part. OpenAI's guide for ChatGPT says to outline what you want, who it's for and why it matters, starting with an action verb. Anthropic's guide for Claude says to give context up front and say how the output should be formatted."
+    source: S10, S12, S13
     status: traced
   - id: F4
     fact: "Refine the result by following up on earlier prompts and responses."
@@ -52,7 +52,7 @@ A vague prompt gets a vague answer. A clear prompt has up to four parts (F1):
 3. **Source:** what the AI should use, such as notes or a document you paste in. Only what's allowed (F6).
 4. **Expectations:** how it should respond: length, format, tone.
 
-Only the goal is required; each part you add makes the answer more accurate (F2). Gemini's guide uses different names for the same idea (F3), so this works in any tool.
+Only the goal is required; each part you add makes the answer more accurate (F2). Google, OpenAI and Anthropic give the same advice in their own words (F3), so this works in Copilot, Gemini, ChatGPT and Claude.
 
 The source matters most. Without one, the AI fills gaps with confident guesses, like a date or a phone number that isn't real (F5). And the first answer is a draft: follow up to improve it (F4).
 
