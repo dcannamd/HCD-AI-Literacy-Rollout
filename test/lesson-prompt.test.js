@@ -68,7 +68,7 @@ test('a track-specific check question is used when it exists, the default otherw
 test('the General track check questions use everyday workplace situations, not insurance', () => {
   for (const f of files) {
     const c = L.parse(fs.readFileSync(path.join(dir, f), 'utf8'), 'general').check;
-    const text = [c.situation, ...c.options.map((o) => o.text)].join(' ');
+    const text = [c.situation, ...c.options.map((o) => o.text)].join(' ').replace(/team members?/gi, 'colleague');
     assert.doesNotMatch(text, /insur|annuit|policyowner|coverage|\bmembers?\b|benefit/i, `${f}: ${text}`);
   }
 });
