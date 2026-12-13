@@ -46,26 +46,9 @@
       <p class="row"><button type="button" id="copy-link">Copy link</button> <a id="try-link" class="button secondary" target="_blank" rel="noopener">Try it</a></p>
     </div>
     <p class="privacy">The link only carries these settings. There are no accounts and no tracking.</p>
+    <footer class="foot"><a href="/privacy">Privacy</a> · <a href="/terms">Terms of use</a></footer>
   </main>
   <script src="/js/paths.js"></script>
-  <script>
-    (function () {
-      const $ = (id) => document.getElementById(id);
-      function update() {
-        const link = HCDPaths.makeOrgLink(`${location.origin}/`, {
-          tool: $('tool').value, country: $('country').value,
-          industry: $('industry').value === 'general' ? '' : $('industry').value, name: $('org').value,
-        });
-        $('link').value = link; $('try-link').href = link;
-      }
-      $('org-form').addEventListener('input', update);
-      $('copy-link').addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText($('link').value); $('copy-link').textContent = 'Copied ✓'; }
-        catch (e) { $('link').select(); }
-        setTimeout(() => { $('copy-link').textContent = 'Copy link'; }, 1800);
-      });
-      update();
-    })();
-  </script>
+  <script src="/js/admin.js"></script>
 </body>
 </html>

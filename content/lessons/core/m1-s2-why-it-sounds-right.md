@@ -94,6 +94,21 @@ Ask the learner to pick one claim the tutor made today, such as "AI can invent c
 - Don't give the answers before the learner tries. If they're stuck, give one hint: "Check every number and every section name against the source."
 
 ## Check question (planner only, not shown to the AI)
+**Situation:** An AI-drafted staff email says: "Under Section 5.2 of the expense policy, all client meals are reimbursed in full, and no receipts are needed." The policy excerpt you were given says client meals are reimbursed up to $75 a person under Section 3, with receipts required.
+
+**Options:**
+- A. Send it. The AI cited a section, so it must have checked.
+- B. Fix the amount and send it.
+- C. Fix the amount, the section and the receipts claim, then send it.
+
+**Answer:** C
+
+**Feedback for each option:**
+- A. A citation can be made up, just like the rest of the answer. Staff would overspend and skip receipts.
+- B. Two errors are still in it: the invented section, and the claim that no receipts are needed.
+- C. Right. Every number, name and condition now matches the source.
+
+## Check question (insurance-benefits)
 **Situation:** An AI-drafted member email says: "Physiotherapy is covered at 100% under Section 2.4, so no receipts are needed." The plan excerpt you were given says physiotherapy is covered at 80% under Section 2, with receipts required.
 
 **Options:**

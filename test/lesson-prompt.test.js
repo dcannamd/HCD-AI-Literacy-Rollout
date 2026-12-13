@@ -60,7 +60,15 @@ test('a track-specific check question is used when it exists, the default otherw
   const md = fs.readFileSync(path.join(dir, 'm1-s2-why-it-sounds-right.md'), 'utf8');
   assert.match(L.parse(md, 'insurance-life').check.situation, /annuity/);
   assert.match(L.parse(md, 'insurance-benefits').check.situation, /Physiotherapy/);
-  assert.match(L.parse(md).check.situation, /Physiotherapy/);
+  assert.match(L.parse(md).check.situation, /expense policy/);
   const prompt = L.buildPrompt(L.parse(md, 'insurance-life'), { track: 'insurance-life' });
   assert.ok(!prompt.includes('withdraw 15%'), 'track check question leaked into the prompt');
+});
+
+test('the General track check questions use everyday workplace situations, not insurance', () => {
+  for (const f of files) {
+    const c = L.parse(fs.readFileSync(path.join(dir, f), 'utf8'), 'general').check;
+    const text = [c.situation, ...c.options.map((o) => o.text)].join(' ');
+    assert.doesNotMatch(text, /insur|annuit|policyowner|coverage|\bmembers?\b|benefit/i, `${f}: ${text}`);
+  }
 });

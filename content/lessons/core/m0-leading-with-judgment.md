@@ -85,6 +85,21 @@ Ask the leader to check one thing the tutor said today against the source:
 - Speak to the leader as a peer. Keep it practical, not technical.
 
 ## Check question (planner only, not shown to the AI)
+**Situation:** A manager receives an AI-assisted analysis recommending a change to how customer requests are prioritized. It's well written, cites an internal report, and the analyst is experienced.
+
+**Options:**
+- A. Approve it. The analyst is experienced and the report is cited.
+- B. Ask what AI did and what was checked, confirm the cited report says what the analysis claims, and name who owns the final decision.
+- C. Reject it, and tell the team not to use AI for analysis.
+
+**Answer:** B
+
+**Feedback for each option:**
+- A. Experience doesn't stop a confident AI error from slipping through, and a citation can be made up. Customers would feel the result.
+- B. Right. You've checked the source, made AI use open, and kept a person accountable.
+- C. Banning AI pushes its use out of sight. Asking good questions keeps it safe and visible.
+
+## Check question (insurance-benefits)
 **Situation:** A manager receives an AI-assisted analysis recommending a change to how claims are prioritized. It's well written, cites an internal report, and the analyst is experienced.
 
 **Options:**

@@ -110,3 +110,8 @@ dialog#setup h2 { margin-top: 0; }
   dialog#setup { padding: 20px; }
   .choices.two { grid-template-columns: 1fr; }
 }
+
+.foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+.foot a { color: var(--muted); }
+.doc h2 { margin-top: 32px; }
+.doc li { margin-bottom: 6px; }

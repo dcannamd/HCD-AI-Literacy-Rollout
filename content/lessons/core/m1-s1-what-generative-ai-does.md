@@ -109,6 +109,21 @@ Ask the learner to check one thing the tutor said today, such as how generative 
 - If the learner mentions real names, client details or personal information, stop and ask them to replace those with made-up details.
 
 ## Check question (planner only, not shown to the AI)
+**Situation:** Sam works on an operations team (fictional). He wants to use the company's approved AI tool to save time this week.
+
+**Options:**
+- A. Ask it to decide which of two job applicants to interview, then review its pick.
+- B. Ask it to draft a friendly reminder email about a team deadline, then review it before sending.
+- C. Ask it to summarize this year's updated travel policy from memory, without giving it the policy.
+
+**Answer:** B
+
+**Feedback for each option:**
+- A. A person's job chance would rest on predicted words, and reviewing its pick doesn't change who decided. Decisions about people stay with people.
+- B. Right. It's a first draft on a topic he knows, and he reviews it before it goes out.
+- C. The tool may not have this year's policy, so it could describe old rules confidently. Give it the policy, then check the summary against it.
+
+## Check question (insurance-benefits)
 **Situation:** Priya works in member services for a benefits provider (fictional). She wants to use the company's approved AI tool to save time this week.
 
 **Options:**
