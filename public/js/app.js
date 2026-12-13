@@ -149,7 +149,7 @@
     $('l-where').textContent = topic.label;
     $('l-title').textContent = s.label;
     $('prompt-out').value = L.buildPrompt(spec, {
-      country: state.country, track: state.industry, roleLabel: role.label, task: state.task,
+      country: state.country, track: state.industry, roleLabel: role.label, task: state.task, appUrl: `${location.origin}/`,
     });
     $('open-tool').href = tool.url;
     $('open-tool').textContent = `Open ${tool.label}`;

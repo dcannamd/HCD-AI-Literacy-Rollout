@@ -7,7 +7,7 @@ status: draft, for expert review
 objective:
   action: "Decide which work tasks to try with generative AI"
   given: "A short list of real tasks from the learner's own job"
-  will: "Sort each task into good fit, fit with care, or not a fit, and give one reason for each"
+  will: "Sort each task into good fit for AI, use AI with care, or not a fit for AI"
   criterion: "[criterion you set]"
   level: apply
   evidence: "decision in a realistic case (sorting)"
@@ -36,31 +36,43 @@ red_lines:
 # What generative AI does, and where it fits
 
 ## Recall
-This is the first session, so start with what the learner already does. Ask: "What's one task you've used an AI tool for, or been tempted to?" Make clear there's no wrong answer, and nothing they say is reported to anyone.
+Start with the task the learner already gave (see LEARNER). Don't ask for a new one. Name it back in one sentence, for example: "You said you often [task]. We'll use that today." Make clear nothing they say is reported to anyone, then go straight to Learn.
+
+Only if no task was given, ask: "What's one task you do often that you'd like help with?"
 
 ## Learn
 Generative AI produces new content, such as text, images, audio and code (F1). It does this by predicting the next word, based on patterns in its training data (F2). That makes it good at drafting, rewording, summarizing and brainstorming. It also explains its limits: it isn't looking up a verified answer, and what it learned can be out of date (F3).
 
 A simple rule of thumb follows:
-- **Good fit:** a first draft you'll review, where you know the subject well enough to spot a mistake.
-- **Fit with care:** anything that depends on current or company-specific information. Give it the document, and check the result against it.
-- **Not a fit:** a decision about a person, or anything you can't check (F4).
+- **Good fit for AI:** a first draft you'll review, where you know the subject well enough to spot a mistake.
+- **Use AI with care:** anything that depends on current or company-specific information. Give it the document, and check the result against it.
+- **Not a fit for AI:** a decision about a person, or anything you can't check (F4).
 
 ## Try
 **Scenario (fictional):** You're on a small operations team. Your manager asks which tasks the team should try with the company's approved AI tool.
 
-**Task:** Ask the learner to list three tasks from their own job (made-up details only). The tutor then adds two from the list below that make the sort harder. The learner sorts all five into good fit, fit with care, or not a fit, with one reason each.
+**Task:** Build a list of four tasks: the learner's own task (from LEARNER) first, then the three below (or the track variant's three). Don't ask the learner for more tasks.
+
+Show ONE task at a time, with these quick replies, so the learner can answer with just a number:
+
+> **Task 1 of 4:** [task]
+> Should you use AI for this?
+> 1 · Good fit for AI
+> 2 · Use AI with care
+> 3 · Not a fit for AI
+
+After each answer, give one or two sentences of feedback (consequence first), then show the next task. The learner can add a reason, but don't require one.
 
 **Tasks the tutor can add:**
 - Draft a friendly reminder email about a team deadline.
 - Summarize this year's updated policy document.
 - Decide which of two job applicants to interview.
 
-**Real mistake behind the planted task:** People treat "summarize the updated policy" as a good fit. It's a fit with care: the tool may not have the current version (F3), so the learner must give it the document and check the summary against it.
+**Real mistake behind the planted task:** People treat "summarize the updated policy" as a good fit for AI. It's use AI with care: the tool may not have the current version (F3), so the learner must give it the document and check the summary against it.
 
 **Feedback:**
 - Good answer: the consequence first ("If you hadn't given it the new policy, the summary could have described last year's rules"), then why (F3).
-- Common wrong answer, applicant decision as "fit with care": the consequence first ("A person's job chance would rest on a tool predicting words"), then why (F4). Drafting interview questions would be a fit; the decision isn't.
+- Common wrong answer, applicant decision as "use AI with care": the consequence first ("A person's job chance would rest on a tool predicting words"), then why (F4). Drafting interview questions would be a good fit for AI; the decision isn't.
 
 ### Track variants
 - **Insurance: benefits and claims:** You're on a group benefits team. The tasks the tutor can add are:
@@ -68,13 +80,13 @@ A simple rule of thumb follows:
   - Summarize this year's updated plan booklet.
   - Decide whether a member's claim should be paid.
 
-  The claim decision is not a fit (F4). The booklet summary is a fit with care (F3).
+  The claim decision is not a fit for AI (F4). The booklet summary is use AI with care (F3).
 - **Insurance: life and annuities:** You're on a policy service team. The tasks the tutor can add are:
   - Draft a plain-language explanation of how to update a beneficiary, for policyowners.
   - Summarize this year's updated product guide.
   - Decide whether an applicant should be approved for coverage.
 
-  The coverage decision is not a fit (F4). The product guide summary is a fit with care (F3).
+  The coverage decision is not a fit for AI (F4). The product guide summary is use AI with care (F3).
 
 ## Reflect
 "Which task on your list would you try first this week, and what would you check before using the result?"
@@ -85,7 +97,7 @@ Ask the learner to check one thing the tutor said today, such as how generative 
 
 ## Tutor notes
 - May adapt: the scenario's team and tasks to the learner's role, and the wording.
-- Must not change: the key facts, the red lines, or the three categories.
+- Must not change: the key facts, the red lines, or the three categories and their wording.
 - If the learner mentions real names, client details or personal information, stop and ask them to replace those with made-up details.
 
 ## Check question (planner only, not shown to the AI)

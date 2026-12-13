@@ -95,6 +95,8 @@
     'Adapt examples to the learner\'s role, industry track and task. Keep the key facts, red lines and planted errors exactly as written. Use the track variant that matches the learner\'s track.',
     'If the learner shares real names, customer or member details, or any personal information, stop and ask them to replace it with made-up details.',
     'Keep each message short and plain: no more than about 120 words, no jargon.',
+    'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
+    'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
   ];
 
   function buildPrompt(spec, ctx) {
@@ -102,13 +104,14 @@
     const track = TRACKS[c.track] || TRACKS.general;
     const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not given';
     const role = (c.roleLabel || c.role || '').trim() || 'not given';
-    const task = (c.task || '').trim() || 'not given (ask for one made-up example in the Try step)';
+    const task = (c.task || '').trim() || 'not given';
+    const back = c.appUrl || 'the AI Literacy app';
     return [
       `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. At the end, say: "Now go back to the AI Literacy app and answer the check question."`,
+      `${RULES.length + 1}. End the session with exactly this line: "You're done. Go back to the AI Literacy app to answer one check question: ${back}"`,
       '',
       'LEARNER',
       `- Country: ${country}`,

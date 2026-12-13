@@ -44,7 +44,16 @@ test('missing learner details fall back to safe wording', () => {
   const spec = L.parse(fs.readFileSync(path.join(dir, files[0]), 'utf8'));
   const prompt = L.buildPrompt(spec, {});
   assert.match(prompt, /General \(any workplace\)/);
-  assert.match(prompt, /ask for one made-up example/);
+  assert.match(prompt, /A task they do \(made-up details\): not given/);
+  assert.match(prompt, /Go back to the AI Literacy app to answer one check question: the AI Literacy app/);
+});
+
+test('the prompt reuses the learner\'s task, uses numbered quick replies, and links back to the app', () => {
+  const spec = L.parse(fs.readFileSync(path.join(dir, 'm1-s1-what-generative-ai-does.md'), 'utf8'));
+  const prompt = L.buildPrompt(spec, { task: 'Indexing data', appUrl: 'https://app.test/' });
+  assert.match(prompt, /Don't ask them for a new task/);
+  assert.match(prompt, /1 · Good fit for AI/);
+  assert.match(prompt, /answer one check question: https:\/\/app\.test\//);
 });
 
 test('a track-specific check question is used when it exists, the default otherwise', () => {
