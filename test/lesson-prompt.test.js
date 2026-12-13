@@ -72,3 +72,23 @@ test('the General track check questions use everyday workplace situations, not i
     assert.doesNotMatch(text, /insur|annuit|policyowner|coverage|\bmembers?\b|benefit/i, `${f}: ${text}`);
   }
 });
+
+test('every session has a complete check question on every track', () => {
+  for (const f of files) {
+    for (const track of Object.keys(L.TRACKS)) {
+      const c = L.parse(fs.readFileSync(path.join(dir, f), 'utf8'), track).check;
+      assert.ok(c.situation, `${f} ${track}: no situation`);
+      assert.strictEqual(c.options.length, 3, `${f} ${track}: options`);
+      assert.ok(c.options.some((o) => o.key === c.answer), `${f} ${track}: answer`);
+      c.options.forEach((o) => assert.ok(c.feedback[o.key], `${f} ${track}: feedback ${o.key}`));
+    }
+  }
+});
+
+test('the lesson text sent to the AI never contains the check question', () => {
+  for (const f of files) {
+    const spec = L.parse(fs.readFileSync(path.join(dir, f), 'utf8'), 'insurance-life');
+    const prompt = L.buildPrompt(spec, { task: 'x', appUrl: 'https://a.test/' });
+    assert.ok(!prompt.includes(spec.check.situation.slice(0, 40)), f);
+  }
+});

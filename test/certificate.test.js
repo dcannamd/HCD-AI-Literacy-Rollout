@@ -15,7 +15,7 @@ test('the certificate lists finished sessions with dates and check results', () 
   assert.strictEqual(d.org, 'North Co');
   assert.strictEqual(d.role, 'Frontline');
   assert.strictEqual(d.completedCount, 2);
-  assert.strictEqual(d.availableCount, 2);
+  assert.strictEqual(d.availableCount, 3);
   assert.match(d.rows[0].completed, /December 10, 2026/);
   assert.strictEqual(d.rows[0].check, 'Correct, first try');
   assert.strictEqual(d.rows[1].completed, 'Date not recorded');
