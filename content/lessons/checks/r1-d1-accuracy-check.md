@@ -52,3 +52,26 @@ Fictional: the office hours, dates, claims-line hours, statement timing, meeting
 
 ## Decision
 Dana Cannam decides the flags. Changed passages are traced again after each decision.
+
+## n1: Agree on how your team uses AI
+
+Trace run on Dec. 13, 2026, draft version 1. Practice built from Dana Cannam's expert input on real mistakes: tool rules that arrive after people already use their own tools, and checks skipped because they feel too slow.
+
+| Claim | Fact | Source and place | Quote | Status |
+|---|---|---|---|---|
+| N1-C1 | F1 | S11, main release | "78% of AI users are bringing their own tools to work" | Traced |
+| N1-C2 | F1 | S11, main release | "putting company data at risk" | Traced |
+| N1-C3 | F2 | S11, regional release (en-xm) | "more than 50% of AI users say that they don't want to admit to using the technology" | Traced to a regional news release: flag |
+| N1-C4 | F3 | S8 | Same as R1-C1 | Traced |
+| N1-C5 | F4 | S2 | Same as m1-s2 F1 | Traced |
+| N1-C6 | F5 | S3, Principle 5 | Same as m1-s1 F5 | Traced |
+| N1-C7 | F6 | None | Match the check to the stakes | Expert guidance (Dana): flag |
+| N1-C8 | Learn: "People follow rules they helped make" | None | Expert guidance (Dana) | Expert guidance: flag |
+
+The 2024 figures are dated in the lesson as 2024 research. Fictional: the team, its tasks and the draft agreements.
+
+| Flag | Why | Decision | Decided on |
+|---|---|---|---|
+| N1-C3 | Figure comes from a regional release; confirm against the full Work Trend Index report | | |
+| N1-C7 | Program rule from expert input, no published source | | |
+| N1-C8 | Program rule from expert input, no published source | | |
