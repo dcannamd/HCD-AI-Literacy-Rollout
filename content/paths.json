@@ -94,11 +94,11 @@
       ]
     },
     "coach": {
-      "label": "Coach people through fear",
+      "label": "Talk openly about AI",
       "sessions": [
         {
-          "label": "Talk about AI and jobs honestly",
-          "file": null
+          "label": "Talk openly about AI with your team",
+          "file": "c1-talk-openly-about-ai.md"
         }
       ]
     },

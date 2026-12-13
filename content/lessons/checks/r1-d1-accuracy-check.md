@@ -75,3 +75,22 @@ The 2024 figures are dated in the lesson as 2024 research. Fictional: the team, 
 | N1-C3 | Figure comes from a regional release; confirm against the full Work Trend Index report | Correct: figure fixed to 52% (important tasks) and 53% (look replaceable) | Dec. 13, 2026 |
 | N1-C7 | Program rule from expert input, no published source | Confirm: keep as Dana Cannam's expert guidance | Dec. 13, 2026 |
 | N1-C8 | Program rule from expert input, no published source | Confirm: keep as Dana Cannam's expert guidance | Dec. 13, 2026 |
+
+## c1: Talk openly about AI with your team
+
+Trace run on Dec. 13, 2026, draft version 1. Built from Dana Cannam's expert input: the productivity paradox, and an open team dialogue that weighs business impact against technical and cultural feasibility. Wrong options confirmed by Dana the same day.
+
+| Claim | Fact | Source and place | Quote | Status |
+|---|---|---|---|---|
+| C1-C1 | F1 | S11 | Same as N1-C3 (52% and 53%) | Traced |
+| C1-C2 | F2 | S2 | Same as m1-s2 F1 | Traced |
+| C1-C3 | F3 | S3, Principle 5 | Same as m1-s1 F5 | Traced |
+| C1-C4 | F4 | None | The productivity paradox, in Dana's words | Expert guidance: confirmed by Dana, Dec. 13, 2026 |
+| C1-C5 | F5 | None | Open dialogue weighing impact against feasibility, in Dana's words | Expert guidance: confirmed by Dana, Dec. 13, 2026 |
+| C1-C6 | F6 | None | Say only what's known; find out rather than guess | Program rule: flag |
+
+The lesson never states what any organization has said about AI and jobs; the tutor uses only what the learner reports, or "nothing official yet". Fictional: Sam, the team and the letters.
+
+| Flag | Why | Decision | Decided on |
+|---|---|---|---|
+| C1-C6 | Program rule with no published source | | |
