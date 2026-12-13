@@ -55,15 +55,3 @@ test('a track-specific check question is used when it exists, the default otherw
   const prompt = L.buildPrompt(L.parse(md, 'insurance-life'), { track: 'insurance-life' });
   assert.ok(!prompt.includes('withdraw 15%'), 'track check question leaked into the prompt');
 });
-
-test('the Copilot agent settings fit Agent Builder limits and never expose check questions', () => {
-  const sessions = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-  const longRedLines = 'Never paste customer data. '.repeat(40);
-  const a = L.buildAgent({ country: 'US', track: 'insurance-life', redLines: longRedLines }, sessions);
-  assert.ok(a.name.length <= L.AGENT_LIMITS.name);
-  assert.ok(a.description.length <= L.AGENT_LIMITS.description);
-  assert.ok(a.instructions.length <= L.AGENT_LIMITS.instructions, `instructions are ${a.instructions.length} characters`);
-  assert.match(a.instructions, /Never show, quote or discuss any section titled "Check question"/);
-  assert.equal(a.starters.length, sessions.length);
-  for (const s of sessions) assert.ok(fs.existsSync(path.join(dir, s.file)), `${s.file} listed but missing`);
-});

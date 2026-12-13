@@ -1,6 +1,6 @@
-// Practice sandbox engine. No AI: feedback comes from rules that run in the browser,
-// so nothing the learner types ever leaves their device.
-// Works in the browser (window.HCDSandbox) and in Node for tests.
+// Red-line checker: warns when text looks like real personal or confidential
+// information. Runs in the browser, so nothing typed ever leaves the device.
+// Works in the browser (window.HCDRedLines) and in Node for tests.
 (function (root) {
   // ---------- Red lines: things that should never go into an AI tool ----------
 
@@ -76,68 +76,7 @@
 
   // ---------- Clear instructions: the five parts of a good prompt ----------
 
-  const PARTS = [
-    {
-      id: 'role',
-      label: 'Role',
-      tip: 'Who should the AI act as?',
-      test: /\b(you are|you're|act as|acting as|as an? [a-z]+|take the role|pretend)\b/i
-    },
-    {
-      id: 'task',
-      label: 'Task',
-      tip: 'What exactly should it do?',
-      test: /\b(write|draft|summari[sz]e|create|list|explain|rewrite|translate|compare|suggest|outline|edit|review|plan|reply|respond|turn|make|give me|help me)\b/i
-    },
-    {
-      id: 'context',
-      label: 'Context',
-      tip: "Who is it for, and what's the situation?",
-      test: /\b(because|audience|reader|readers|background|context|situation|for (?:a|an|our|my|the|new|busy)\b|they are|they're|who (?:is|are|has|have)|we are|we're|our (?:team|clients|customers|organization))/i
-    },
-    {
-      id: 'format',
-      label: 'Format',
-      tip: 'How long, what tone, what shape?',
-      test: /\b(bullet|bullets|list|table|paragraph|paragraphs|words|sentences|email|tone|format|short|brief|headings|steps|plain language|friendly|formal|under \d+|no more than)\b/i
-    },
-    {
-      id: 'example',
-      label: 'Example',
-      tip: 'Show what good looks like.',
-      test: /\b(example|e\.g\.|for instance|like this|such as|sample|here's one|here is one)\b|"[^"]{12,}"/i
-    }
-  ];
-
-  function checkPrompt(text) {
-    const words = (text.trim().match(/\S+/g) || []).length;
-    const parts = PARTS.map((p) => ({ id: p.id, label: p.label, tip: p.tip, present: p.test.test(text) }));
-    const score = parts.filter((p) => p.present).length;
-    let summary;
-    if (words < 8) summary = 'Keep going: add a few more details.';
-    else if (score >= 4) summary = 'Strong. The AI has what it needs.';
-    else if (score >= 2) summary = 'Good start. Add the missing parts.';
-    else summary = 'Too vague. Add a role, context and format.';
-    return { parts, score, words, summary };
-  }
-
-  // ---------- Sorting: each item has one right answer (spot the error, fine or never) ----------
-
-  function scoreSort(items, picks) {
-    return {
-      right: items.filter((i) => picks[i.id] === i.answer),
-      wrong: items.filter((i) => picks[i.id] && picks[i.id] !== i.answer),
-      unanswered: items.filter((i) => !picks[i.id]),
-      total: items.length
-    };
-  }
-
-  // A summary sentence needs checking if it is wrong, or if nothing shown backs it up.
-  function toSortItems(sentences) {
-    return sentences.map((s) => ({ id: s.id, text: s.text, why: s.why, answer: s.error || s.verify ? 'check' : 'rely' }));
-  }
-
-  const api = { detectRedLines, checkPrompt, scoreSort, toSortItems, PARTS, luhn };
+  const api = { detectRedLines, luhn };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.HCDSandbox = api;
-})(this);
+  else root.HCDRedLines = api;
+})(typeof window !== 'undefined' ? window : globalThis);

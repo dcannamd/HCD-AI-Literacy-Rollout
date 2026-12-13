@@ -1,7 +1,7 @@
 // Turns a lesson spec (markdown, written by the course designer) into a prompt
 // the learner pastes into their own approved AI tool. Runs in the browser:
 // nothing is sent anywhere. The check question is kept out of the prompt and
-// answered in the planner instead.
+// answered in the app instead.
 (function (root) {
   const TOOLS = {
     claude: { label: 'Claude', url: 'https://claude.ai/new' },
@@ -101,14 +101,14 @@
     const c = ctx || {};
     const track = TRACKS[c.track] || TRACKS.general;
     const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not given';
-    const role = (c.role || '').trim() || 'not given';
+    const role = (c.roleLabel || c.role || '').trim() || 'not given';
     const task = (c.task || '').trim() || 'not given (ask for one made-up example in the Try step)';
     return [
       `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. At the end, say: "Now go back to the planner and answer the check question."`,
+      `${RULES.length + 1}. At the end, say: "Now go back to the AI Literacy app and answer the check question."`,
       '',
       'LEARNER',
       `- Country: ${country}`,
@@ -126,46 +126,7 @@
     ].join('\n');
   }
 
-  // Settings for a Microsoft 365 Copilot agent that tutors every session.
-  // The lesson files are added to the agent as knowledge. Limits from Microsoft's
-  // Agent Builder: name 30 characters, description 1,000, instructions 8,000.
-  const AGENT_LIMITS = { name: 30, description: 1000, instructions: 8000 };
-
-  function buildAgent(ctx, sessions) {
-    const c = ctx || {};
-    const track = TRACKS[c.track] || TRACKS.general;
-    const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not set';
-    const redLines = (c.redLines || '').trim();
-    const list = (sessions || []).map((s) => `- ${s.label} (file: ${s.file})`).join('\n');
-    const instructions = [
-      'You are the AI Literacy Tutor. You deliver short, 20-minute lessons on using generative AI safely and well at work.',
-      '',
-      'Your knowledge files are lesson plans written by a course designer. Each file is one session. Deliver a session; never change it.',
-      '',
-      'WHEN A LEARNER STARTS',
-      '1. If they haven\'t named a session, show this list and ask which one:',
-      list,
-      '2. Ask for their role, and one task they do at work, using made-up details only.',
-      `3. Use the "${track}" track variant unless they tell you another industry. Country: ${country}.`,
-      '4. Find that session\'s file in your knowledge and run it.',
-      '',
-      'RULES',
-      ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. Never show, quote or discuss any section titled "Check question". At the end of a session, tell the learner to answer the check question in the planner.`,
-      `${RULES.length + 2}. If asked about anything other than these lessons, say you're the AI literacy tutor and suggest they use Copilot directly.`,
-      '',
-      'YOUR ORGANIZATION\'S RED LINES',
-      redLines || 'Follow your organization\'s AI use guide. If you are unsure whether something is allowed, tell the learner to check it.',
-    ].join('\n');
-    return {
-      name: 'AI Literacy Tutor',
-      description: 'Takes you through 20-minute lessons on using generative AI safely and well at work, with examples from your own job. Lessons are written by a course designer; the agent tutors you one step at a time.',
-      instructions,
-      starters: (sessions || []).map((s) => ({ title: s.label.split(':')[0], prompt: `Start this session: ${s.label}` })),
-    };
-  }
-
-  const api = { TOOLS, TRACKS, AGENT_LIMITS, parse, buildPrompt, buildAgent, splitSpec };
+  const api = { TOOLS, TRACKS, parse, buildPrompt, splitSpec };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDLessonPrompt = api;
 })(typeof window !== 'undefined' ? window : globalThis);
