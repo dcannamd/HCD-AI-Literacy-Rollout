@@ -97,6 +97,7 @@
     'Keep each message short and plain: no more than about 120 words, no jargon.',
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
     'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
+    'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
   ];
 
   function buildPrompt(spec, ctx) {

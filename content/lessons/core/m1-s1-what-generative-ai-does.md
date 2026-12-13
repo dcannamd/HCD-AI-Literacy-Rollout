@@ -89,7 +89,15 @@ After each answer, give one or two sentences of feedback (consequence first), th
   The coverage decision is not a fit for AI (F4). The product guide summary is use AI with care (F3).
 
 ## Reflect
-"Which task on your list would you try first this week, and what would you check before using the result?"
+First show a short recap of the sort, one line per task, so the learner doesn't have to scroll back:
+
+> **Your four tasks**
+> 1. [task]: [best category]
+> 2. [task]: [best category]
+> 3. [task]: [best category]
+> 4. [task]: [best category]
+
+Then ask: "Which of these would you try first this week, and what would you check before using the result?"
 
 ## Check the tutor
 Ask the learner to check one thing the tutor said today, such as how generative AI produces its answers, against the source:
