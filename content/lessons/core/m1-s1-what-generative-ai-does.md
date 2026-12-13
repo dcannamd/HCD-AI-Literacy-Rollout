@@ -27,10 +27,22 @@ key_facts:
   - id: F4
     fact: "Where an AI output is used to make or help make a decision about a person, accuracy matters most."
     source: S3
-    status: traced (paraphrase of the principle on accuracy)
+    status: traced (matches S3, Principle 8, checked Dec. 12, 2026)
+  - id: F5
+    fact: "Accountability for decisions rests with the organization, not with any automated system. People affected should be able to ask for a human review."
+    source: S3
+    status: traced (S3, Principle 5)
+  - id: F6
+    fact: "US, insurance: benefits and claims track only. Health plans, including health, dental and vision insurers and employer group health plans, must protect members' health information under the HIPAA Privacy Rule, and limit its use to the minimum necessary for the task."
+    source: S5
+    status: traced
+  - id: F7
+    fact: "US, insurance: life and annuities track only. Insurers count as financial institutions under the Gramm-Leach-Bliley Act and must protect customers' nonpublic personal information. State insurance regulators enforce this, and many states also require insurers to keep a written information security program."
+    source: S6, S7
+    status: traced
 red_lines:
   - "Don't put personal information into a generative AI tool your workplace hasn't approved for it."
-  - "Don't let generative AI make a decision about a person, such as approving or denying a claim."
+  - "A person, not the AI, makes and stays accountable for any decision about a person, such as approving or denying a claim."
 ---
 
 # What generative AI does, and where it fits
@@ -107,6 +119,8 @@ Ask the learner to check one thing the tutor said today, such as how generative 
 - May adapt: the scenario's team and tasks to the learner's role, and the wording.
 - Must not change: the key facts, the red lines, or the three categories and their wording.
 - If the learner mentions real names, client details or personal information, stop and ask them to replace those with made-up details.
+- For a learner in the United States on an insurance track, explain the personal-information red line with F6 (benefits and claims) or F7 (life and annuities). Don't use F6 or F7 for anyone else.
+- When explaining why a decision about a person is not a fit for AI, use F4 and F5.
 
 ## Check question (planner only, not shown to the AI)
 **Situation:** Sam works on an operations team (fictional). He wants to use the company's approved AI tool to save time this week.

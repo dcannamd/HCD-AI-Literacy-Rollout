@@ -33,7 +33,7 @@ key_facts:
     source: S4
     status: traced
 red_lines:
-  - "Never let AI-assisted work drive a decision about a person without a named person accountable for the final call."
+  - "A named person, not the AI, makes and stays accountable for any decision about a person, including decisions that use AI-assisted work."
   - "Never ask your team to hide AI use. Ask them to say what AI did and what they checked."
 ---
 

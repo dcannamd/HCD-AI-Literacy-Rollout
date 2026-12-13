@@ -8,7 +8,8 @@
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ } };
-  let state = Object.assign({ done: {} }, load());
+  let state = Object.assign({ done: {}, checks: {} }, load());
+  state.checks = state.checks || {};
 
   // A company link sets the organization's choices and locks them.
   const fromLink = P.readOrgLink(location.search);
@@ -156,6 +157,7 @@
     $('copy-status').textContent = '';
     renderCheck();
     renderPath();
+    renderCert();
 
     showIntro(false);
     $('how-btn').hidden = false;
@@ -212,14 +214,39 @@
   }
 
   function updateDone() {
-    const isDone = !!state.done[state.session.file];
+    const f = state.session.file;
+    const isDone = !!state.done[f];
+    const answered = !!state.checks[f];
     $('done-btn').textContent = isDone ? 'Undo' : 'Mark done';
+    $('done-btn').disabled = !isDone && !answered;
+    $('done-hint').hidden = isDone || answered;
     $('done-status').textContent = isDone ? '✓ Done' : '';
   }
   $('done-btn').addEventListener('click', () => {
     const f = state.session.file;
-    if (state.done[f]) delete state.done[f]; else state.done[f] = true;
-    save(); updateDone(); renderPath();
+    if (state.done[f]) delete state.done[f]; else state.done[f] = new Date().toISOString();
+    save(); updateDone(); renderPath(); renderCert();
+  });
+
+  // ---------- Certificate ----------
+  function certData() {
+    return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin });
+  }
+  function renderCert() {
+    const d = certData();
+    $('cert-count').textContent = d.completedCount
+      ? `${d.completedCount} of ${d.availableCount} sessions done in your path. Download it any time; it lists what you've finished.`
+      : 'Finish at least one session to get your certificate.';
+    $('cert-btn').disabled = !d.completedCount;
+    $('cert-name').value = state.name || '';
+  }
+  $('cert-name').addEventListener('input', () => { state.name = $('cert-name').value; save(); });
+  $('cert-btn').addEventListener('click', () => {
+    if (!$('cert-name').value.trim()) { $('cert-status').textContent = 'Add your name first.'; $('cert-name').focus(); return; }
+    if (!window.jspdf) { $('cert-status').textContent = 'The certificate couldn\'t load. Refresh the page and try again.'; return; }
+    const d = certData();
+    HCDCertificate.drawCertificate(window.jspdf.jsPDF, d).save(HCDCertificate.fileName(d.name));
+    $('cert-status').textContent = 'Downloaded.';
   });
 
   $('check-btn').addEventListener('click', () => {
@@ -227,6 +254,10 @@
     const box = $('check-result');
     if (!chosen) { box.className = 'feedback warn'; box.textContent = 'Choose an answer first.'; return; }
     const right = chosen === spec.check.answer;
+    const f = state.session.file;
+    if (!state.checks[f]) state.checks[f] = { first: right, right };
+    else if (right) state.checks[f].right = true;
+    save(); updateDone();
     const best = spec.check.options.find((o) => o.key === spec.check.answer);
     box.className = right ? 'feedback ok' : 'feedback warn';
     box.innerHTML = '';

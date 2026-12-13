@@ -31,12 +31,12 @@ Draft: core-m1-s1 and core-m1-s2, version 1 | Trace run: Dec. 10, 2026 | Flags d
 
 | Flag | Why | Decision (confirm / correct / remove) | Decided on |
 |---|---|---|---|
-| C4 | Paraphrase of S3. Confirm the wording on the page | | |
-| C10 | A program rule, not a sourced fact | | |
-| Health insurance in the US | S1 and S3 are Canadian. The US track needs its own privacy source (for example, HIPAA guidance) before launch | | |
+| C4 | Paraphrase of S3. Confirm the wording on the page | Confirm. Checked against S3, Principle 8: decisions about individuals, high-risk contexts, public release | Dec. 12, 2026 |
+| C10 | A program rule, not a sourced fact | Correct. Reworded to "A person, not the AI, makes and stays accountable for any decision about a person", traced to S3, Principle 5 (accountability rests with the organization, not an automated system) and Principle 8. New fact F5. Same change to m0 L6 | Dec. 12, 2026 |
+| Health insurance in the US | S1 and S3 are Canadian. The US track needs its own privacy source (for example, HIPAA guidance) before launch | Correct. Sources by track: S5 (HIPAA) for benefits and claims, S6 (GLBA) and S7 (NAIC #668) for life and annuities. New facts F6 and F7, US learners only | Dec. 12, 2026 |
 
 ## Decision
-Trace run on Dec. 10, 2026, version 1. Dana Cannam decides the open flags; changed passages are traced again after each decision.
+Trace run on Dec. 10, 2026, version 1. All three flags decided by Dana Cannam on Dec. 12, 2026. Changed passages (m1-s1 F4 to F7 and red lines, m0 red lines) traced again the same day. No open flags.
 
 ## Addendum: leader session (core-m0-leaders), Dec. 11, 2026
 

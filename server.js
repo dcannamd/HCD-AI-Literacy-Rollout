@@ -31,6 +31,8 @@ app.use(helmet({
 }));
 
 app.use(express.static(PUBLIC_DIR));
+// PDF library for the certificate, served from the installed package (no outside CDN).
+app.get('/vendor/jspdf.umd.min.js', (req, res) => res.sendFile(require.resolve('jspdf/dist/jspdf.umd.min.js')));
 // Lesson specs and role paths are read-only content, written by the course designer.
 app.use('/lesson-specs', express.static(path.join(__dirname, 'content', 'lessons')));
 app.get('/paths.json', (req, res) => res.sendFile(path.join(__dirname, 'content', 'paths.json')));
