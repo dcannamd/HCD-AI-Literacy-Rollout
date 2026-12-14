@@ -57,6 +57,34 @@
     return t ? { topic: t.id, file } : null;
   }
 
+  // The industries learners pick from. 'track' names the reviewed lesson versions;
+  // the rest use the general version, which the tutor adapts to the industry's name.
+  const INDUSTRY_LIST = [
+    { id: 'insurance-benefits', label: 'Insurance: benefits and claims', track: 'insurance-benefits' },
+    { id: 'insurance-life', label: 'Insurance: life and annuities', track: 'insurance-life' },
+    { id: 'banking', label: 'Banking and financial services' },
+    { id: 'health', label: 'Health care' },
+    { id: 'government', label: 'Government and public sector' },
+    { id: 'education', label: 'Education' },
+    { id: 'retail', label: 'Retail and e-commerce' },
+    { id: 'hospitality', label: 'Restaurants and hospitality' },
+    { id: 'legal', label: 'Legal services' },
+    { id: 'accounting', label: 'Accounting and bookkeeping' },
+    { id: 'construction', label: 'Construction and trades' },
+    { id: 'manufacturing', label: 'Manufacturing' },
+    { id: 'technology', label: 'Technology and software' },
+    { id: 'nonprofit', label: 'Non-profit' },
+    { id: 'other', label: 'Other' },
+  ];
+
+  // What the tutor is told, and which lesson version to use, for a pick (and the typed text for Other).
+  function industryInfo(choice, otherText) {
+    const item = INDUSTRY_LIST.find((i) => i.id === choice);
+    if (!item) return { name: '', track: 'general' };
+    if (item.id === 'other') { const t = (otherText || '').trim(); return { name: t, track: trackFromIndustry(t) }; }
+    return { name: item.label, track: item.track || 'general' };
+  }
+
   // The industry a learner types picks the closest lesson track. Anything else gets
   // the general track, and the tutor adapts examples to the words they typed.
   function trackFromIndustry(text) {
@@ -80,7 +108,7 @@
     return out;
   }
 
-  const api = { trackFromIndustry, sessionStates, TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
+  const api = { INDUSTRY_LIST, industryInfo, trackFromIndustry, sessionStates, TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDPaths = api;
 })(typeof window !== 'undefined' ? window : globalThis);

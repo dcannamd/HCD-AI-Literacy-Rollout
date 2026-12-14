@@ -17,7 +17,8 @@
   if (org.tool) state.tool = org.tool;
   if (org.country) state.country = org.country;
   if (org.name) $('org-name').textContent = `· ${org.name}`;
-  const trackNow = () => org.industry || P.trackFromIndustry(state.industryText);
+  const industryNow = () => P.industryInfo(state.industry, state.industryText);
+  const trackNow = () => org.industry || industryNow().track;
 
   const paths = await fetch('/paths.json').then((r) => r.json());
   const roleOf = (id) => paths.roles.find((r) => r.id === id);
@@ -74,6 +75,9 @@
   $('country-pick').hidden = !!org.country;
   lockedLine($('industry-locked'), org.industry && org.industry !== 'general' && L.TRACKS[org.industry]);
   $('industry-pick').hidden = !!(org.industry && org.industry !== 'general');
+  $('industry-select').insertAdjacentHTML('beforeend', P.INDUSTRY_LIST.map((i) => `<option value="${i.id}">${i.label}</option>`).join(''));
+  const showOther = () => { $('industry-other-box').hidden = $('industry-select').value !== 'other'; };
+  $('industry-select').addEventListener('change', showOther);
 
   const val = (name) => (dlg.querySelector(`input[name=${name}]:checked`) || {}).value;
   const pick = (name, v) => { const r = dlg.querySelector(`input[name=${name}][value="${v}"]`); if (r) r.checked = true; };
@@ -89,7 +93,9 @@
 
   function openSetup(n) {
     pick('tool', state.tool); pick('country', state.country); pick('role', state.role);
+    $('industry-select').value = state.industry || '';
     $('industry').value = state.industryText || '';
+    showOther();
     $('task').value = state.task || '';
     $('interest').value = state.interest || '';
     checkText();
@@ -125,7 +131,8 @@
     const roleChanged = state.role !== val('role');
     Object.assign(state, {
       tool: org.tool || val('tool'), country: org.country || val('country'), role: val('role'),
-      industryText: $('industry').value.trim(), task: $('task').value.trim(), interest: $('interest').value.trim(),
+      industry: $('industry-select').value, industryText: $('industry-select').value === 'other' ? $('industry').value.trim() : '',
+      task: $('task').value.trim(), interest: $('interest').value.trim(),
     });
     if (roleChanged || !state.session) state.session = nextSession();
     save();
@@ -146,7 +153,7 @@
     $('l-where').textContent = topic.label;
     $('l-title').textContent = s.label;
     $('prompt-out').value = L.buildPrompt(spec, {
-      country: state.country, track: trackNow(), industry: state.industryText, roleLabel: role.label,
+      country: state.country, track: trackNow(), industry: industryNow().name, roleLabel: role.label,
       task: state.task, interest: state.interest,
       doneUrl: `${location.origin}/?done=${encodeURIComponent(s.file.replace(/\.md$/, ''))}`,
     });

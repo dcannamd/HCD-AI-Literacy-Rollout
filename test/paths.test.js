@@ -56,3 +56,12 @@ test('the typed industry picks the closest lesson track', () => {
   assert.strictEqual(P.trackFromIndustry('Retail'), 'general');
   assert.strictEqual(P.trackFromIndustry(''), 'general');
 });
+
+test('the industry list has 15 choices, and each maps to a lesson version and a name for the tutor', () => {
+  assert.strictEqual(P.INDUSTRY_LIST.length, 15);
+  assert.deepStrictEqual(P.industryInfo('insurance-life'), { name: 'Insurance: life and annuities', track: 'insurance-life' });
+  assert.deepStrictEqual(P.industryInfo('construction'), { name: 'Construction and trades', track: 'general' });
+  assert.deepStrictEqual(P.industryInfo('other', 'Group benefits'), { name: 'Group benefits', track: 'insurance-benefits' });
+  assert.deepStrictEqual(P.industryInfo('other', 'Mining'), { name: 'Mining', track: 'general' });
+  assert.deepStrictEqual(P.industryInfo(''), { name: '', track: 'general' });
+});

@@ -92,8 +92,12 @@
           </fieldset>
           <div id="industry-locked" class="locked" hidden></div>
           <div id="industry-pick">
-            <label class="field" for="industry">Your industry <span class="hint">Optional. For example: insurance, retail, health care.</span></label>
-            <input type="text" id="industry" maxlength="80" autocomplete="off">
+            <label class="field" for="industry-select">Your industry <span class="hint">Optional. Your lessons use examples from it.</span></label>
+            <select id="industry-select"><option value="">Choose your industry</option></select>
+            <div id="industry-other-box" hidden>
+              <label class="field" for="industry">Your industry, in your words</label>
+              <input type="text" id="industry" maxlength="80" autocomplete="off">
+            </div>
           </div>
         </div>
 
