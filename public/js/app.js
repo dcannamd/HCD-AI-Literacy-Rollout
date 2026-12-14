@@ -208,6 +208,13 @@
   });
   $('change-btn').addEventListener('click', () => openSetup(1));
 
+  // Start over: clears everything this app saved in the browser, including any company settings.
+  $('reset-btn').addEventListener('click', () => {
+    if (!window.confirm('Start over? This clears your setup, your progress and your certificate name from this browser.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+    location.replace(location.pathname);
+  });
+
   $('copy-btn').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('prompt-out').value);
