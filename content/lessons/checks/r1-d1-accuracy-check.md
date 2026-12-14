@@ -94,3 +94,15 @@ The lesson never states what any organization has said about AI and jobs; the tu
 | Flag | Why | Decision | Decided on |
 |---|---|---|---|
 | C1-C6 | Program rule with no published source | Confirm: keep as program rule | Dec. 13, 2026 |
+
+## e1 to e3: the executive path
+
+Trace run on Dec. 13, 2026, draft version 1. Built from four Microsoft AB-731 course readings provided by Dana Cannam (S14): North Star vision, AI Initiative Prioritization Matrix, sequencing guardrails, foundational readiness roadmap. Wrong options come from the readings' own lists of executive pitfalls and sequencing errors, confirmed by Dana.
+
+Every key fact in e1, e2 and e3 is a paraphrase of S14, checked against the reading's text on Dec. 13, 2026. No sentence from the readings is copied into a lesson. The readings' own examples (a wealth management firm, a professional services firm with 12 initiatives, a financial services firm's requirements) are not reused; each lesson has its own fictional company, initiatives, figures and issues.
+
+Other sources used: S4 (NAIC model bulletin, as an example regulatory signal in the insurance variant of e1), and Microsoft Learn's "Create business value" and "Evaluate and prioritize AI investments" modules as "Check the tutor" links (checked Dec. 12, 2026).
+
+| Flag | Why | Decision | Decided on |
+|---|---|---|---|
+| S14 link | The AB-731 course link is still to be added to sources.md | | |

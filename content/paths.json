@@ -109,7 +109,7 @@
       "sessions": [
         {
           "label": "Tie AI to one business outcome",
-          "file": null
+          "file": "e1-set-your-ai-north-star.md"
         }
       ],
       "designNotes": "From Microsoft AB-731 / Learn 'Create business value' (five drivers of AI value)."
@@ -119,7 +119,7 @@
       "sessions": [
         {
           "label": "Score ideas on value and feasibility",
-          "file": null
+          "file": "e2-prioritize-ai-initiatives.md"
         }
       ],
       "designNotes": "AB-731 AI Initiative Prioritization Matrix: start foundational (low value, low effort), move toward transformational."
@@ -129,7 +129,7 @@
       "sessions": [
         {
           "label": "What must be true before you start",
-          "file": null
+          "file": "e3-check-foundational-readiness.md"
         }
       ],
       "designNotes": "AB-731 foundational readiness roadmap: data, security, people, governance."

@@ -45,7 +45,8 @@ red_lines:
 
 ## Recall
 - **People manager:** ask from memory: "From your last session: what are the four parts of a clear prompt?" (Goal, context, source, expectations.) Then: "Which one is most often missing from work your team hands you?"
-- **Executive, or anyone else:** ask: "Think of one piece of work you've seen recently that AI probably helped with. What made you trust it, or not?" There's no wrong answer.
+- **Executive:** ask from memory: "From your last session: what were the three showstoppers, and who owns each?" Then: "Think of one piece of work you've seen recently that AI probably helped with. What made you trust it, or not?"
+- **Anyone else:** ask: "Think of one piece of work you've seen recently that AI probably helped with. What made you trust it, or not?" There's no wrong answer.
 
 ## Learn
 Generative AI can be confidently wrong (F1), and it can back up a wrong answer with reasons or citations that don't exist (F2). So polish isn't proof. Your team's judgment depends on yours: what you ask about AI-assisted work is what they'll learn to check.
