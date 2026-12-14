@@ -45,15 +45,18 @@ test('missing learner details fall back to safe wording', () => {
   const prompt = L.buildPrompt(spec, {});
   assert.match(prompt, /General \(any workplace\)/);
   assert.match(prompt, /A task they do \(made-up details\): not given/);
-  assert.match(prompt, /Go back to the AI Literacy app to answer one check question: the AI Literacy app/);
+  assert.match(prompt, /Mark this session complete and get your certificate here: the AI Literacy app/);
 });
 
 test('the prompt reuses the learner\'s task, uses numbered quick replies, and links back to the app', () => {
   const spec = L.parse(fs.readFileSync(path.join(dir, 'm1-s1-what-generative-ai-does.md'), 'utf8'));
-  const prompt = L.buildPrompt(spec, { task: 'Indexing data', appUrl: 'https://app.test/' });
+  const prompt = L.buildPrompt(spec, { task: 'Indexing data', doneUrl: 'https://app.test/?done=m1-s1-what-generative-ai-does' });
   assert.match(prompt, /Don't ask them for a new task/);
   assert.match(prompt, /1 · Good fit for AI/);
-  assert.match(prompt, /answer one check question: https:\/\/app\.test\//);
+  assert.match(prompt, /get your certificate here: https:\/\/app\.test\/\?done=m1-s1-what-generative-ai-does/);
+  assert.match(prompt, /Never put items, questions or options in a block quote/);
+  assert.match(prompt, /say what the learner should do before you show the item/);
+  assert.doesNotMatch(prompt, /^> /m, 'no block quotes left in the lesson');
 });
 
 test('a track-specific check question is used when it exists, the default otherwise', () => {
@@ -91,4 +94,13 @@ test('the lesson text sent to the AI never contains the check question', () => {
     const prompt = L.buildPrompt(spec, { task: 'x', appUrl: 'https://a.test/' });
     assert.ok(!prompt.includes(spec.check.situation.slice(0, 40)), f);
   }
+});
+
+test('every session file can be reached by a completion link', () => {
+  const P = require('../public/js/paths.js');
+  const paths = require('../content/paths.json');
+  const all = P.sessionFiles(paths);
+  for (const f of files) assert.ok(all.includes(f), `${f} isn't in any path`);
+  assert.deepStrictEqual(P.findSession(paths, 'exec', 'e1-set-your-ai-north-star.md'), { topic: 'north-star', file: 'e1-set-your-ai-north-star.md' });
+  assert.strictEqual(P.findSession(paths, 'frontline', 'e1-set-your-ai-north-star.md'), null);
 });

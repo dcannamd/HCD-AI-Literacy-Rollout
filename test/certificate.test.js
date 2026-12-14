@@ -9,7 +9,7 @@ const state = {
   checks: { 'm1-s1-what-generative-ai-does.md': { first: true, right: true }, 'm1-s2-why-it-sounds-right.md': { first: false, right: true } },
 };
 
-test('the certificate lists finished sessions with dates and check results', () => {
+test('the certificate lists finished sessions with their dates', () => {
   const d = C.certificateData(state, paths, { toolLabel: 'Microsoft Copilot', now: '2026-12-12T12:00:00Z' });
   assert.strictEqual(d.name, 'Alex Rivera');
   assert.strictEqual(d.org, 'North Co');
@@ -17,9 +17,8 @@ test('the certificate lists finished sessions with dates and check results', () 
   assert.strictEqual(d.completedCount, 2);
   assert.strictEqual(d.availableCount, 3);
   assert.match(d.rows[0].completed, /December 10, 2026/);
-  assert.strictEqual(d.rows[0].check, 'Correct, first try');
   assert.strictEqual(d.rows[1].completed, 'Date not recorded');
-  assert.strictEqual(d.rows[1].check, 'Correct after review');
+  assert.ok(!('check' in d.rows[0]), 'no check results on the certificate');
 });
 
 test('unfinished sessions are left off, and file names are safe', () => {

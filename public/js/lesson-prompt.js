@@ -98,6 +98,8 @@
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
     'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
+    'Always say what the learner should do before you show the item to work on.',
+    'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics.',
   ];
 
   function buildPrompt(spec, ctx) {
@@ -106,13 +108,13 @@
     const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not given';
     const role = (c.roleLabel || c.role || '').trim() || 'not given';
     const task = (c.task || '').trim() || 'not given';
-    const back = c.appUrl || 'the AI Literacy app';
+    const back = c.doneUrl || c.appUrl || 'the AI Literacy app';
     return [
       `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. End the session with exactly this line: "You're done. Go back to the AI Literacy app to answer one check question: ${back}"`,
+      `${RULES.length + 1}. End the session with exactly this line: "You're done. Mark this session complete and get your certificate here: ${back}"`,
       '',
       'LEARNER',
       `- Country: ${country}`,

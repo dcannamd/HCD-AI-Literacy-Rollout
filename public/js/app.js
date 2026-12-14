@@ -8,8 +8,7 @@
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ } };
-  let state = Object.assign({ done: {}, checks: {} }, load());
-  state.checks = state.checks || {};
+  let state = Object.assign({ done: {} }, load());
 
   // A company link sets the organization's choices and locks them.
   const fromLink = P.readOrgLink(location.search);
@@ -23,6 +22,18 @@
   const paths = await fetch('/paths.json').then((r) => r.json());
   const roleOf = (id) => paths.roles.find((r) => r.id === id);
   let spec = null;
+
+  // The tutor's last message links here with ?done=<session>, which marks that session complete.
+  const doneSlug = new URLSearchParams(location.search).get('done');
+  const doneFile = doneSlug && P.sessionFiles(paths).includes(`${doneSlug}.md`) ? `${doneSlug}.md` : null;
+  if (doneFile) {
+    if (!state.done[doneFile]) state.done[doneFile] = new Date().toISOString();
+    const at = P.findSession(paths, state.role, doneFile);
+    if (at) state.session = at;
+    save();
+    const q = new URLSearchParams(location.search); q.delete('done');
+    history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}`);
+  }
 
   // ---------- Intro ----------
   const intro = $('intro');
@@ -87,16 +98,22 @@
   $('task').addEventListener('input', checkTask);
 
   // Step 3: the chosen role's path, with each session to pick from.
+  // A role's path as rows: a status mark, the session's name, and what state it's in.
   function sessionList(roleId, current, asRadios) {
+    let n = 0;
     return P.pathFor(paths, roleId).map((t) => {
       const items = t.sessions.map((s) => {
-        const done = s.file && state.done[s.file];
-        const tag = !s.file ? '<span class="tag">Coming soon</span>' : done ? '<span class="tag ok">✓ Done</span>' : '';
-        if (!s.file) return `<li class="soon">${s.label} ${tag}</li>`;
-        const on = current && current.file === s.file && current.topic === t.id;
+        n += 1;
+        if (!s.file) return `<li class="row-s soon"><span class="mark" aria-hidden="true">${n}</span><span class="s-label">${s.label}</span><span class="s-meta">Coming soon</span></li>`;
+        const done = !!state.done[s.file];
+        const on = !!(current && current.file === s.file && current.topic === t.id);
+        const cls = `row-s${done ? ' done' : ''}${on ? ' current' : ''}`;
+        const mark = `<span class="mark" aria-hidden="true">${done ? '✓' : n}</span>`;
+        const meta = done ? 'Done' : on && !asRadios ? 'Current' : '';
+        const label = `<span class="s-label">${s.label}</span><span class="s-meta">${meta}</span>`;
         return asRadios
-          ? `<li><label><input type="radio" name="session" value="${t.id}|${s.file}"${on ? ' checked' : ''}> ${s.label}</label> ${tag}</li>`
-          : `<li${on ? ' class="current"' : ''}><button type="button" class="link" data-session="${t.id}|${s.file}"${on ? ' aria-current="true"' : ''}>${s.label}</button> ${tag}</li>`;
+          ? `<li class="${cls}"><label><input type="radio" name="session" value="${t.id}|${s.file}"${on ? ' checked' : ''}>${mark}${label}</label></li>`
+          : `<li class="${cls}"><button type="button" data-session="${t.id}|${s.file}"${on ? ' aria-current="step"' : ''}>${mark}${label}</button></li>`;
       }).join('');
       return `<div class="topic"><h3 class="topic-h">${t.label}</h3><ul>${items}</ul></div>`;
     }).join('');
@@ -104,12 +121,11 @@
 
   function renderSessionPick() {
     const roleId = val('role');
-    $('session-pick').hidden = !roleId;
     if (!roleId) return;
+    $('pick-role').textContent = `· ${roleOf(roleId).label}`;
     const keep = state.role === roleId && state.session;
     $('session-options').innerHTML = sessionList(roleId, keep || P.firstOpenSession(paths, roleId, state.done), true);
   }
-  $('role-options').addEventListener('change', renderSessionPick);
 
   $('setup-cancel').addEventListener('click', () => dlg.close());
   $('setup-back').addEventListener('click', () => show(step - 1));
@@ -121,10 +137,11 @@
     }
     if (step === 2) {
       if (!org.country && !val('country')) return err('Choose Canada or the United States.');
-      if ($('task-warning').textContent) return err('Replace the real details in your task first.');
+      if (!val('role')) return err('Choose your role.');
+      renderSessionPick();
       return show(3);
     }
-    if (!val('role')) return err('Choose your role.');
+    if ($('task-warning').textContent) return err('Replace the real details in your task first.');
     const s = val('session');
     if (!s) return err('Choose a session.');
     const [topic, file] = s.split('|');
@@ -150,12 +167,13 @@
     $('l-where').textContent = topic.label;
     $('l-title').textContent = s.label;
     $('prompt-out').value = L.buildPrompt(spec, {
-      country: state.country, track: state.industry, roleLabel: role.label, task: state.task, appUrl: `${location.origin}/`,
+      country: state.country, track: state.industry, roleLabel: role.label, task: state.task,
+      doneUrl: `${location.origin}/?done=${encodeURIComponent(s.file.replace(/\.md$/, ''))}`,
     });
     $('open-tool').href = tool.url;
     $('open-tool').textContent = `Open ${tool.label}`;
     $('copy-status').textContent = '';
-    renderCheck();
+    updateDone();
     renderPath();
     renderCert();
 
@@ -195,32 +213,11 @@
     setTimeout(() => { btn.textContent = was; btn.classList.remove('flash'); }, 1800);
   }
 
-  function renderCheck() {
-    const c = spec.check;
-    $('check-situation').textContent = c.situation;
-    const fs = $('check-options');
-    fs.querySelectorAll('label').forEach((l) => l.remove());
-    c.options.forEach((o) => {
-      const label = document.createElement('label');
-      label.className = 'choice';
-      const input = document.createElement('input');
-      input.type = 'radio'; input.name = 'check'; input.value = o.key;
-      label.append(input, ` ${o.text}`);
-      fs.append(label);
-    });
-    $('check-result').textContent = '';
-    $('check-result').className = '';
-    updateDone();
-  }
-
   function updateDone() {
-    const f = state.session.file;
-    const isDone = !!state.done[f];
-    const answered = !!state.checks[f];
-    $('done-btn').textContent = isDone ? 'Undo' : 'Mark done';
-    $('done-btn').disabled = !isDone && !answered;
-    $('done-hint').hidden = isDone || answered;
-    $('done-status').textContent = isDone ? '✓ Done' : '';
+    const isDone = !!state.done[state.session.file];
+    $('done-btn').textContent = isDone ? 'Undo' : 'Mark it done here';
+    $('done-hint').hidden = isDone;
+    $('done-status').textContent = isDone ? '✓ You finished this session.' : '';
   }
   $('done-btn').addEventListener('click', () => {
     const f = state.session.file;
@@ -249,24 +246,18 @@
     $('cert-status').textContent = 'Downloaded.';
   });
 
-  $('check-btn').addEventListener('click', () => {
-    const chosen = (document.querySelector('input[name=check]:checked') || {}).value;
-    const box = $('check-result');
-    if (!chosen) { box.className = 'feedback warn'; box.textContent = 'Choose an answer first.'; return; }
-    const right = chosen === spec.check.answer;
-    const f = state.session.file;
-    if (!state.checks[f]) state.checks[f] = { first: right, right };
-    else if (right) state.checks[f].right = true;
-    save(); updateDone();
-    const best = spec.check.options.find((o) => o.key === spec.check.answer);
-    box.className = right ? 'feedback ok' : 'feedback warn';
-    box.innerHTML = '';
-    const head = document.createElement('p'); head.className = 'summary';
-    head.textContent = right ? 'Right.' : `Not quite. The best answer: "${best.text}"`;
-    const why = document.createElement('p'); why.textContent = spec.check.feedback[chosen];
-    box.append(head, why);
-  });
-
   // Returning learners go straight to their lesson.
   if (state.tool && state.role && state.session && roleOf(state.role)) await renderLesson();
+
+  // Arriving from the tutor's completion link: say so, and point to the certificate.
+  if (doneFile) {
+    const banner = $('done-banner');
+    banner.hidden = false;
+    if (state.role && roleOf(state.role)) {
+      banner.textContent = 'Session complete. Your certificate is ready below.';
+      $('h-cert').scrollIntoView({ block: 'center' });
+    } else {
+      banner.textContent = 'Session marked complete in this browser. To see your path and certificate, open this link in the browser where you set up your lessons.';
+    }
+  }
 })();

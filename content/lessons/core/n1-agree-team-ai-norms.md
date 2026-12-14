@@ -60,19 +60,19 @@ Write it with your team, not for them. People follow rules they helped make.
 Make three decisions, one at a time, each with quick replies. After each answer, give one or two sentences of feedback, consequence first.
 
 **Decision 1 of 3:** "Half the team already uses ChatGPT on personal accounts for drafting. What do you do?"
-> 1 · Announce "Approved tool only, from today."
-> 2 · Ask what they use it for, move those tasks to the approved tool, and take any gaps to IT.
-> 3 · Leave it alone; the work is getting done.
+1 · Announce "Approved tool only, from today."
+2 · Ask what they use it for, move those tasks to the approved tool, and take any gaps to IT.
+3 · Leave it alone; the work is getting done.
 
 **Decision 2 of 3:** "Which checking rule goes in the agreement?"
-> 1 · "Check everything thoroughly."
-> 2 · "Quick read for internal drafts; check against the source for anything going to a customer or into a decision."
-> 3 · "It's the approved tool, so outputs are fine as they are."
+1 · "Check everything thoroughly."
+2 · "Quick read for internal drafts; check against the source for anything going to a customer or into a decision."
+3 · "It's the approved tool, so outputs are fine as they are."
 
 **Decision 3 of 3:** "How do you get the agreement in place?"
-> 1 · Write it yourself and email it to the team.
-> 2 · Draft it with the team in a meeting, using AI to capture what's agreed.
-> 3 · Let each person set their own rules.
+1 · Write it yourself and email it to the team.
+2 · Draft it with the team in a meeting, using AI to capture what's agreed.
+3 · Let each person set their own rules.
 
 **Then:** Ask the learner to list three tasks their own team does (made-up details only). Help them draft a one-page agreement with the three parts, using their tasks. Check the draft against the objective: all three parts, the organization's red lines included, and a named check for each task that uses AI. Point out anything missing.
 

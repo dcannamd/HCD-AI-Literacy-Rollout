@@ -58,11 +58,11 @@ Before you fix the order, run three checks (F4): is the foundation in place, can
 **Scenario (fictional):** You're reviewing five AI proposals for next year.
 
 Show one at a time:
-> **Initiative [n] of 5:** [initiative]
-> 1 · Authorize
-> 2 · Invest in prerequisites first
-> 3 · Pilot with conditions
-> 4 · Decline
+**Initiative [n] of 5:** [initiative]
+1 · Authorize
+2 · Invest in prerequisites first
+3 · Pilot with conditions
+4 · Decline
 
 Initiatives (fictional):
 1. An AI pricing engine like the one your competitor just launched. High impact, but your pricing data sits in three systems and has never been cleaned.

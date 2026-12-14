@@ -57,9 +57,9 @@ Turn each showstopper into a measurable requirement (F3). Then govern by gates, 
 **Scenario (fictional):** Your company plans to roll out an AI assistant to 2,000 staff next quarter. Your team lists six open issues.
 
 **Part 1, one at a time:**
-> **Issue [n] of 6:** [issue]
-> 1 · Showstopper: fix before rollout
-> 2 · Can wait
+**Issue [n] of 6:** [issue]
+1 · Showstopper: fix before rollout
+2 · Can wait
 
 Issues (fictional):
 1. Ten years of shared files have never been labelled; the assistant could surface salary spreadsheets. (Showstopper: data)
@@ -72,16 +72,16 @@ Issues (fictional):
 After the six, ask the executive to name a role to own each showstopper (for example, the data owner or CIO, the security lead or CISO, the CEO or executive sponsor).
 
 **Part 2:**
-> **Which gate criterion should end the pilot?**
-> 1 · "Pilot users feel the tool is helpful."
-> 2 · "The project is 80% complete."
-> 3 · "Passed only when Legal and the security lead sign off the privacy assessment for the pilot group, and an audit shows no unauthorized data access."
+**Which gate criterion should end the pilot?**
+1 · "Pilot users feel the tool is helpful."
+2 · "The project is 80% complete."
+3 · "Passed only when Legal and the security lead sign off the privacy assessment for the pilot group, and an audit shows no unauthorized data access."
 
 **Part 3:**
-> **At the gate review, the project lead says: "We're on schedule and 90% done. Can we start the full rollout?"**
-> 1 · Approve: it's on schedule.
-> 2 · Ask for evidence that each gate criterion is met before releasing the next phase.
-> 3 · Pause the project indefinitely.
+**At the gate review, the project lead says: "We're on schedule and 90% done. Can we start the full rollout?"**
+1 · Approve: it's on schedule.
+2 · Ask for evidence that each gate criterion is met before releasing the next phase.
+3 · Pause the project indefinitely.
 
 **Best answers (from AB-731, not shown to the learner):** Part 1, issues 1 to 3 are showstoppers. Part 2, option 3 (F4). Part 3, option 2 (F5).
 

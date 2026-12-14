@@ -10,19 +10,11 @@
     return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
-  function checkLabel(c) {
-    if (!c) return 'Not answered';
-    if (c.first) return 'Correct, first try';
-    if (c.right) return 'Correct after review';
-    return 'Answered, not yet correct';
-  }
-
   // Everything the certificate shows, worked out from the saved state and the role paths.
   function certificateData(state, paths, opts) {
     const o = opts || {};
     const role = paths.roles.find((r) => r.id === state.role);
     const done = state.done || {};
-    const checks = state.checks || {};
     const rows = [];
     let available = 0;
     if (role) {
@@ -36,7 +28,6 @@
             session: s.label,
             topic: t.label,
             completed: typeof done[s.file] === 'string' ? fmtDate(done[s.file]) : 'Date not recorded',
-            check: checkLabel(checks[s.file]),
           });
         });
       });
@@ -95,14 +86,14 @@
 
     // Sessions table
     y += 40;
-    const cols = [{ h: 'Session', x: M, w: 186 }, { h: 'Topic', x: M + 194, w: 104 }, { h: 'Completed', x: M + 306, w: 96 }, { h: 'Check result', x: M + 408, w: W - 2 * M - 408 }];
+    const cols = [{ h: 'Session', x: M, w: 250 }, { h: 'Topic', x: M + 260, w: 140 }, { h: 'Completed', x: M + 410, w: W - 2 * M - 410 }];
     doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...muted);
     cols.forEach((c) => doc.text(c.h.toUpperCase(), c.x, y));
     y += 8; doc.setDrawColor(220, 220, 220); doc.line(M, y, W - M, y);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...ink);
     d.rows.forEach((r) => {
       y += 16;
-      const cells = [r.session, r.topic, r.completed, r.check].map((v, i) => doc.splitTextToSize(v, cols[i].w));
+      const cells = [r.session, r.topic, r.completed].map((v, i) => doc.splitTextToSize(v, cols[i].w));
       cells.forEach((lines, i) => doc.text(lines, cols[i].x, y));
       y += (Math.max(...cells.map((l) => l.length)) - 1) * 12 + 6;
       doc.line(M, y, W - M, y);
@@ -111,12 +102,12 @@
     // Footer
     doc.setFontSize(9); doc.setTextColor(...muted);
     doc.text(`Issued ${d.issued}`, M, H - 92);
-    doc.text(doc.splitTextToSize('Completion and answers are recorded by the learner in their own browser. Lessons are delivered inside the learner\'s approved AI tool, with key facts traced to published sources.', W - 2 * M), M, H - 78);
+    doc.text(doc.splitTextToSize('Completion is recorded by the learner in their own browser. Lessons are delivered inside the learner\'s approved AI tool, with key facts traced to published sources.', W - 2 * M), M, H - 78);
     if (d.url) doc.text(d.url, M, H - 52);
     return doc;
   }
 
-  const api = { certificateData, drawCertificate, fileName, checkLabel };
+  const api = { certificateData, drawCertificate, fileName };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDCertificate = api;
 })(typeof window !== 'undefined' ? window : globalThis);

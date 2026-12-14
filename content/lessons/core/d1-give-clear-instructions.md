@@ -66,20 +66,20 @@ The source matters most. Without one, the AI fills gaps with confident guesses, 
 **Task, in three steps, one at a time:**
 
 Step 1. Ask:
-> **Which part is missing that caused the made-up date and phone number?**
-> 1 · Goal
-> 2 · Context
-> 3 · Source
-> 4 · Expectations
+**Which part is missing that caused the made-up date and phone number?**
+1 · Goal
+2 · Context
+3 · Source
+4 · Expectations
 
 Step 2. Ask the learner to rewrite the prompt using the facts above, with all four parts. Then run their prompt yourself, as the AI tool would, and show the draft it produces. Point out which part of their prompt shaped which part of the draft.
 
 Step 3. Ask the learner to write a four-part prompt for their own task (see LEARNER), with made-up details only. Run it, show the draft, then ask:
-> **Which part made the biggest difference?**
-> 1 · Goal
-> 2 · Context
-> 3 · Source
-> 4 · Expectations
+**Which part made the biggest difference?**
+1 · Goal
+2 · Context
+3 · Source
+4 · Expectations
 
 **Real mistake behind the task (not shown to the learner):** People add length or politeness ("please write a detailed email") but leave out the source, so the AI still invents the date and the number. The best answer to Step 1 is Source. Goal is present but weak; Context and Expectations help but don't stop invented facts.
 

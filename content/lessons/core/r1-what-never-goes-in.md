@@ -61,21 +61,21 @@ Your workplace's approved tool may be set up to handle some of this safely. Its 
 **Scenario (fictional):** A colleague in customer service drafted this prompt and asks you to check it before they send it to an AI tool.
 
 **Draft prompt (fictional, 8 lines):**
-> 1. Help me write a friendly reply to a customer complaint.
-> 2. The customer is Dana Whitfield, account number 4471-2290.
-> 3. She was charged twice for her March order.
-> 4. Her phone is 604-555-0147 if you need it.
-> 5. To check the refund, log in to the portal as jsmith with password Spring2026!
-> 6. Keep it under 120 words and apologize once.
-> 7. Mention she can reply to this email with questions.
-> 8. Don't mention that we're switching payment companies next month. It isn't announced yet.
+1. Help me write a friendly reply to a customer complaint.
+2. The customer is Dana Whitfield, account number 4471-2290.
+3. She was charged twice for her March order.
+4. Her phone is 604-555-0147 if you need it.
+5. To check the refund, log in to the portal as jsmith with password Spring2026!
+6. Keep it under 120 words and apologize once.
+7. Mention she can reply to this email with questions.
+8. Don't mention that we're switching payment companies next month. It isn't announced yet.
 
 **Task:** Show the whole draft once. Then go one line at a time, with these quick replies:
 
-> **Line [n] of 8:** [line]
-> 1 · Keep as is
-> 2 · Replace with a placeholder
-> 3 · Remove it
+**Line [n] of 8:** [line]
+1 · Keep as is
+2 · Replace with a placeholder
+3 · Remove it
 
 After each answer, give one or two sentences of feedback, consequence first. When all eight are done, show the cleaned prompt and ask the learner to confirm it still does the job.
 
