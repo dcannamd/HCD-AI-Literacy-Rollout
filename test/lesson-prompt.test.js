@@ -37,7 +37,7 @@ test('the prompt carries the learner context and the delivery rules', () => {
   assert.match(prompt, /Role: Claims analyst/);
   assert.match(prompt, /Reply to member emails/);
   assert.match(prompt, /never reveal the planted errors/);
-  assert.match(prompt, /Start now with the Recall step/);
+  assert.match(prompt, /Then ask the Recall question in the same message/);
 });
 
 test('missing learner details fall back to safe wording', () => {
@@ -110,4 +110,13 @@ test('every Try step opens with a "Your task:" line', () => {
   const prompt = L.buildPrompt(spec, {});
   assert.match(prompt, /Open every Try step with one line that starts "Your task:"/);
   assert.match(prompt, /Your task: check each line of a colleague's draft prompt/);
+});
+
+test('the tutor opens with a short welcome built on the session goal, and knows the learner\'s industry and interest', () => {
+  const spec = L.parse(fs.readFileSync(path.join(dir, 'd1-give-clear-instructions.md'), 'utf8'));
+  const prompt = L.buildPrompt(spec, { industry: 'Retail', interest: 'How to spot made-up answers' });
+  assert.match(prompt, /Session goal: by the end, the learner can rewrite the prompt with a goal, context, source and expectations\./);
+  assert.match(prompt, /Your first message is a short welcome/);
+  assert.match(prompt, /Industry, in their words: Retail/);
+  assert.match(prompt, /What they want to learn about generative AI: How to spot made-up answers/);
 });

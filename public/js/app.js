@@ -8,28 +8,34 @@
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ } };
-  let state = Object.assign({ done: {} }, load());
+  const state = Object.assign({ done: {} }, load());
 
-  // A company link sets the organization's choices and locks them.
+  // Company links (phase 2) can still preset the tool, country and industry.
   const fromLink = P.readOrgLink(location.search);
   if (fromLink) { state.org = fromLink; save(); }
   const org = state.org || {};
   if (org.tool) state.tool = org.tool;
   if (org.country) state.country = org.country;
-  state.industry = org.industry || 'general';
   if (org.name) $('org-name').textContent = `· ${org.name}`;
+  const trackNow = () => org.industry || P.trackFromIndustry(state.industryText);
 
   const paths = await fetch('/paths.json').then((r) => r.json());
   const roleOf = (id) => paths.roles.find((r) => r.id === id);
-  let spec = null;
+  const statesNow = () => P.sessionStates(paths, state.role, state.done);
+  // The session to open: the first unfinished one, or the last one once all are done.
+  function nextSession() {
+    const st = statesNow();
+    const files = Object.keys(st);
+    const file = files.find((f) => st[f] === 'next') || files[files.length - 1];
+    return file ? P.findSession(paths, state.role, file) : null;
+  }
 
-  // The tutor's last message links here with ?done=<session>, which marks that session complete.
+  // The tutor's last message links here with ?done=<session>, which completes that session.
   const doneSlug = new URLSearchParams(location.search).get('done');
   const doneFile = doneSlug && P.sessionFiles(paths).includes(`${doneSlug}.md`) ? `${doneSlug}.md` : null;
   if (doneFile) {
     if (!state.done[doneFile]) state.done[doneFile] = new Date().toISOString();
-    const at = P.findSession(paths, state.role, doneFile);
-    if (at) state.session = at;
+    if (state.role && roleOf(state.role)) state.session = nextSession();
     save();
     const q = new URLSearchParams(location.search); q.delete('done');
     history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}`);
@@ -67,6 +73,7 @@
   lockedLine($('country-locked'), org.country && (org.country === 'CA' ? 'Canada' : 'United States'));
   $('country-pick').hidden = !!org.country;
   lockedLine($('industry-locked'), org.industry && org.industry !== 'general' && L.TRACKS[org.industry]);
+  $('industry-pick').hidden = !!(org.industry && org.industry !== 'general');
 
   const val = (name) => (dlg.querySelector(`input[name=${name}]:checked`) || {}).value;
   const pick = (name, v) => { const r = dlg.querySelector(`input[name=${name}][value="${v}"]`); if (r) r.checked = true; };
@@ -76,56 +83,30 @@
     dlg.querySelectorAll('[data-step]').forEach((d) => { d.hidden = Number(d.dataset.step) !== n; });
     $('setup-step').textContent = `Step ${n} of 3`;
     $('setup-back').hidden = n === 1;
-    $('setup-next').textContent = n === 3 ? 'Create my lesson' : 'Next';
+    $('setup-next').textContent = n === 3 ? (state.session ? 'Save and continue' : 'Start my first lesson') : 'Next';
     $('setup-error').textContent = '';
   }
 
   function openSetup(n) {
     pick('tool', state.tool); pick('country', state.country); pick('role', state.role);
+    $('industry').value = state.industryText || '';
     $('task').value = state.task || '';
-    checkTask();
-    renderSessionPick();
+    $('interest').value = state.interest || '';
+    checkText();
     show(n);
     dlg.showModal();
   }
 
-  function checkTask() {
-    const lines = HCDRedLines.detectRedLines($('task').value, { country: val('country') || state.country || 'US' });
+  // Both free-text boxes are checked for anything that looks like real personal information.
+  function checkText() {
+    const text = `${$('task').value}\n${$('interest').value}`;
+    const lines = HCDRedLines.detectRedLines(text, { country: val('country') || state.country || 'US' });
     $('task-warning').textContent = lines.length
       ? `This looks like real information (${[...new Set(lines.map((l) => l.kind))].join(', ')}). Replace it with made-up details.`
       : '';
   }
-  $('task').addEventListener('input', checkTask);
-
-  // Step 3: the chosen role's path, with each session to pick from.
-  // A role's path as rows: a status mark, the session's name, and what state it's in.
-  function sessionList(roleId, current, asRadios) {
-    let n = 0;
-    return P.pathFor(paths, roleId).map((t) => {
-      const items = t.sessions.map((s) => {
-        n += 1;
-        if (!s.file) return `<li class="row-s soon"><span class="mark" aria-hidden="true">${n}</span><span class="s-label">${s.label}</span><span class="s-meta">Coming soon</span></li>`;
-        const done = !!state.done[s.file];
-        const on = !!(current && current.file === s.file && current.topic === t.id);
-        const cls = `row-s${done ? ' done' : ''}${on ? ' current' : ''}`;
-        const mark = `<span class="mark" aria-hidden="true">${done ? '✓' : n}</span>`;
-        const meta = done ? 'Done' : on && !asRadios ? 'Current' : '';
-        const label = `<span class="s-label">${s.label}</span><span class="s-meta">${meta}</span>`;
-        return asRadios
-          ? `<li class="${cls}"><label><input type="radio" name="session" value="${t.id}|${s.file}"${on ? ' checked' : ''}>${mark}${label}</label></li>`
-          : `<li class="${cls}"><button type="button" data-session="${t.id}|${s.file}"${on ? ' aria-current="step"' : ''}>${mark}${label}</button></li>`;
-      }).join('');
-      return `<div class="topic"><h3 class="topic-h">${t.label}</h3><ul>${items}</ul></div>`;
-    }).join('');
-  }
-
-  function renderSessionPick() {
-    const roleId = val('role');
-    if (!roleId) return;
-    $('pick-role').textContent = `· ${roleOf(roleId).label}`;
-    const keep = state.role === roleId && state.session;
-    $('session-options').innerHTML = sessionList(roleId, keep || P.firstOpenSession(paths, roleId, state.done), true);
-  }
+  $('task').addEventListener('input', checkText);
+  $('interest').addEventListener('input', checkText);
 
   $('setup-cancel').addEventListener('click', () => dlg.close());
   $('setup-back').addEventListener('click', () => show(step - 1));
@@ -133,22 +114,20 @@
     const err = (t) => { $('setup-error').textContent = t; };
     if (step === 1) {
       if (!org.tool && !val('tool')) return err('Choose your AI tool.');
+      if (!org.country && !val('country')) return err('Choose Canada or the United States.');
       return show(2);
     }
     if (step === 2) {
-      if (!org.country && !val('country')) return err('Choose Canada or the United States.');
       if (!val('role')) return err('Choose your role.');
-      renderSessionPick();
       return show(3);
     }
-    if ($('task-warning').textContent) return err('Replace the real details in your task first.');
-    const s = val('session');
-    if (!s) return err('Choose a session.');
-    const [topic, file] = s.split('|');
+    if ($('task-warning').textContent) return err('Replace the real details first.');
+    const roleChanged = state.role !== val('role');
     Object.assign(state, {
-      tool: org.tool || val('tool'), country: org.country || val('country'),
-      task: $('task').value.trim(), role: val('role'), session: { topic, file },
+      tool: org.tool || val('tool'), country: org.country || val('country'), role: val('role'),
+      industryText: $('industry').value.trim(), task: $('task').value.trim(), interest: $('interest').value.trim(),
     });
+    if (roleChanged || !state.session) state.session = nextSession();
     save();
     dlg.close();
     await renderLesson();
@@ -161,13 +140,14 @@
     const topic = paths.topics[state.session.topic];
     const s = topic.sessions.find((x) => x.file === state.session.file);
     const md = await fetch(`/lesson-specs/core/${s.file}`).then((r) => r.text());
-    spec = L.parse(md, state.industry);
+    const spec = L.parse(md, trackNow());
     const tool = L.TOOLS[state.tool];
 
     $('l-where').textContent = topic.label;
     $('l-title').textContent = s.label;
     $('prompt-out').value = L.buildPrompt(spec, {
-      country: state.country, track: state.industry, roleLabel: role.label, task: state.task,
+      country: state.country, track: trackNow(), industry: state.industryText, roleLabel: role.label,
+      task: state.task, interest: state.interest,
       doneUrl: `${location.origin}/?done=${encodeURIComponent(s.file.replace(/\.md$/, ''))}`,
     });
     $('open-tool').href = tool.url;
@@ -182,10 +162,34 @@
     $('lesson').hidden = false;
   }
 
+  function updateDone() {
+    const isDone = !!state.done[state.session.file];
+    $('done-hint').hidden = isDone;
+    $('done-status').textContent = isDone ? '✓ You finished this session.' : '';
+  }
+
+  // The path, in order. Finished sessions and the next one open; the rest stay locked.
   function renderPath() {
     const role = roleOf(state.role);
+    const st = statesNow();
+    let n = 0;
     $('path-role').textContent = `· ${role.label}`;
-    $('path-list').innerHTML = sessionList(state.role, state.session, false);
+    $('path-list').innerHTML = P.pathFor(paths, state.role).map((t) => {
+      const items = t.sessions.map((s) => {
+        n += 1;
+        const k = s.file ? st[s.file] : 'soon';
+        const on = state.session && state.session.file === s.file;
+        const cls = `row-s ${k}${on ? ' current' : ''}`;
+        const mark = `<span class="mark" aria-hidden="true">${k === 'done' ? '✓' : n}</span>`;
+        const meta = { done: 'Done', next: on ? 'Current' : 'Up next', locked: 'Locked', soon: 'Coming soon' }[k];
+        const inner = `${mark}<span class="s-label">${s.label}</span><span class="s-meta">${meta}</span>`;
+        if (k === 'locked' || k === 'soon') {
+          return `<li class="${cls}"><button type="button" disabled>${inner}<span class="visually-hidden">. Finish the session before it to unlock.</span></button></li>`;
+        }
+        return `<li class="${cls}"><button type="button" data-session="${t.id}|${s.file}"${on ? ' aria-current="step"' : ''}>${inner}</button></li>`;
+      }).join('');
+      return `<div class="topic"><h3 class="topic-h">${t.label}</h3><ul>${items}</ul></div>`;
+    }).join('');
   }
   $('path-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-session]');
@@ -213,32 +217,23 @@
     setTimeout(() => { btn.textContent = was; btn.classList.remove('flash'); }, 1800);
   }
 
-  function updateDone() {
-    const isDone = !!state.done[state.session.file];
-    $('done-btn').textContent = isDone ? 'Undo' : 'Mark it done here';
-    $('done-hint').hidden = isDone;
-    $('done-status').textContent = isDone ? '✓ You finished this session.' : '';
-  }
-  $('done-btn').addEventListener('click', () => {
-    const f = state.session.file;
-    if (state.done[f]) delete state.done[f]; else state.done[f] = new Date().toISOString();
-    save(); updateDone(); renderPath(); renderCert();
-  });
-
-  // ---------- Certificate ----------
+  // ---------- Certificate: unlocked when every session in the path is done ----------
   function certData() {
     return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin });
   }
+  const pathComplete = (d) => d.availableCount > 0 && d.completedCount === d.availableCount;
   function renderCert() {
     const d = certData();
-    $('cert-count').textContent = d.completedCount
-      ? `${d.completedCount} of ${d.availableCount} sessions done in your path. Download it any time; it lists what you've finished.`
-      : 'Finish at least one session to get your certificate.';
-    $('cert-btn').disabled = !d.completedCount;
+    const ready = pathComplete(d);
+    $('cert-count').textContent = ready
+      ? 'You finished every session in your path. Add your name and download your certificate.'
+      : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate.`;
+    $('cert-btn').disabled = !ready;
     $('cert-name').value = state.name || '';
   }
   $('cert-name').addEventListener('input', () => { state.name = $('cert-name').value; save(); });
   $('cert-btn').addEventListener('click', () => {
+    if (!pathComplete(certData())) return;
     if (!$('cert-name').value.trim()) { $('cert-status').textContent = 'Add your name first.'; $('cert-name').focus(); return; }
     if (!window.jspdf) { $('cert-status').textContent = 'The certificate couldn\'t load. Refresh the page and try again.'; return; }
     const d = certData();
@@ -249,13 +244,18 @@
   // Returning learners go straight to their lesson.
   if (state.tool && state.role && state.session && roleOf(state.role)) await renderLesson();
 
-  // Arriving from the tutor's completion link: say so, and point to the certificate.
+  // Arriving from the tutor's completion link: say what's unlocked.
   if (doneFile) {
     const banner = $('done-banner');
     banner.hidden = false;
     if (state.role && roleOf(state.role)) {
-      banner.textContent = 'Session complete. Your certificate is ready below.';
-      $('h-cert').scrollIntoView({ block: 'center' });
+      if (pathComplete(certData())) {
+        banner.textContent = 'You finished your path. Your certificate is unlocked below.';
+        $('h-cert').scrollIntoView({ block: 'center' });
+      } else {
+        const t = paths.topics[state.session.topic].sessions.find((x) => x.file === state.session.file);
+        banner.textContent = `Session complete. Next up: ${t.label}.`;
+      }
     } else {
       banner.textContent = 'Session marked complete in this browser. To see your path and certificate, open this link in the browser where you set up your lessons.';
     }

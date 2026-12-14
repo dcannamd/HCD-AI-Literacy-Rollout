@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Literacy · Learn inside your AI tool</title>
+  <title>AI Literacy Tutor</title>
   <meta name="description" content="Short AI literacy lessons that run inside the AI tool your workplace already approves.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="wrap">
     <header class="top">
-      <p class="brand">AI Literacy <span id="org-name"></span></p>
+      <p class="brand">AI Literacy Tutor <span id="org-name"></span></p>
       <button type="button" class="link" id="how-btn" aria-expanded="false" aria-controls="intro" hidden>How this works</button>
     </header>
 
     <!-- What this is and how it works -->
     <section id="intro" class="intro">
-      <h1>Learn AI inside the tool you already use.</h1>
-      <p class="lead">Short lessons, about 20 minutes each. Your workplace's AI tool becomes your tutor, using examples from your own work.</p>
+      <h1>Innovative AI strategies to support you and your team</h1>
+      <p class="lead">Short lessons, about 20 minutes each, inside the AI tool your workplace already uses. It becomes your tutor, with examples from your own work.</p>
       <ol class="how">
-        <li><span class="num">1</span><div><strong>Pick your tool</strong><p>Copilot, ChatGPT, Gemini or Claude, whichever your workplace approves.</p></div></li>
-        <li><span class="num">2</span><div><strong>Tell us about your work</strong><p>Your role, then one task you do often. Your path fits your role.</p></div></li>
-        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link to mark the session complete and get your certificate.</p></div></li>
+        <li><span class="num">1</span><div><strong>Pick your tool</strong><p>Copilot, ChatGPT, Gemini or Claude, whichever your workplace approves, and where you work.</p></div></li>
+        <li><span class="num">2</span><div><strong>Tell us about your work</strong><p>Your role and industry, one task you do often, and what you'd like to learn. Your path fits your role.</p></div></li>
+        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link that completes the session and unlocks the next one. Finish your path to get your certificate.</p></div></li>
       </ol>
       <p><button type="button" id="start-btn">Start</button></p>
       <p class="privacy">No sign-up. Your answers stay in this browser, and nothing is sent to us or to your AI tool unless you paste it there.</p>
@@ -43,7 +43,7 @@
         <textarea id="prompt-out" rows="12" readonly aria-label="Lesson prompt"></textarea>
       </details>
 
-      <p class="done-line"><span id="done-status" role="status"></span> <span id="done-hint" class="hint">When you finish, your tutor gives you a link that marks this session complete.</span> <button type="button" class="link" id="done-btn">Mark it done here</button></p>
+      <p class="done-line"><span id="done-status" role="status"></span><span id="done-hint" class="hint">When you finish, your tutor gives you a link that completes this session.</span></p>
 
       <section aria-labelledby="h-path">
         <h2 id="h-path">Your path <span class="muted" id="path-role"></span></h2>
@@ -68,17 +68,12 @@
         <p class="eyebrow" id="setup-step"></p>
 
         <div data-step="1">
-          <h2 id="setup-title">Pick your tool</h2>
+          <h2 id="setup-title">Your tool</h2>
           <div id="tool-locked" class="locked" hidden></div>
           <fieldset id="tool-pick">
-            <legend>Which AI tool does your workplace approve?</legend>
-            <div id="tool-options" class="choices"></div>
+            <legend>Which AI tool does your workplace approve? <span class="hint">Use your work account, not a personal one.</span></legend>
+            <div id="tool-options" class="choices two"></div>
           </fieldset>
-          <p class="hint">Use your work account, not a personal one.</p>
-        </div>
-
-        <div data-step="2" hidden>
-          <h2>Your role</h2>
           <div id="country-locked" class="locked" hidden></div>
           <fieldset id="country-pick">
             <legend>Where do you work?</legend>
@@ -87,25 +82,28 @@
               <label class="choice"><input type="radio" name="country" value="US"> United States</label>
             </div>
           </fieldset>
-          <div id="industry-locked" class="locked" hidden></div>
+        </div>
+
+        <div data-step="2" hidden>
+          <h2>Your role</h2>
           <fieldset>
             <legend>Which best describes your role?</legend>
             <div id="role-options" class="choices"></div>
           </fieldset>
+          <div id="industry-locked" class="locked" hidden></div>
+          <div id="industry-pick">
+            <label class="field" for="industry">Your industry <span class="hint">Optional. For example: insurance, retail, health care.</span></label>
+            <input type="text" id="industry" maxlength="80" autocomplete="off">
+          </div>
         </div>
 
         <div data-step="3" hidden>
-          <h2>Your work</h2>
+          <h2>Your learning</h2>
           <label class="field" for="task">A task you do often that you'd like help with <span class="hint">Optional. Use made-up details: no names, customer information or ID numbers.</span></label>
-          <textarea id="task" rows="3" maxlength="300" placeholder="e.g. Answering member questions about what their plan covers"></textarea>
+          <textarea id="task" rows="2" maxlength="300" placeholder="e.g. Answering customer questions by email"></textarea>
+          <label class="field" for="interest">Something about generative AI you want to learn more about <span class="hint">Optional.</span></label>
+          <textarea id="interest" rows="2" maxlength="300" placeholder="e.g. How to tell when an answer is made up"></textarea>
           <p id="task-warning" class="warn-text" role="status"></p>
-          <div id="session-pick">
-            <h3>Your path <span class="muted" id="pick-role"></span></h3>
-            <fieldset>
-              <legend class="visually-hidden">Choose a session to start</legend>
-              <div id="session-options" class="path"></div>
-            </fieldset>
-          </div>
         </div>
 
         <p id="setup-error" class="warn-text" role="alert"></p>

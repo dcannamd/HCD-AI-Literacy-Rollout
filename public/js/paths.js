@@ -57,7 +57,30 @@
     return t ? { topic: t.id, file } : null;
   }
 
-  const api = { TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
+  // The industry a learner types picks the closest lesson track. Anything else gets
+  // the general track, and the tutor adapts examples to the words they typed.
+  function trackFromIndustry(text) {
+    const t = (text || '').toLowerCase();
+    if (/\b(life insurance|annuit|life and annuit|policyowner)/.test(t)) return 'insurance-life';
+    if (/insur|benefit|claims?\b|health plan|underwrit/.test(t)) return 'insurance-benefits';
+    return 'general';
+  }
+
+  // Sessions open in order: every finished one, plus the first unfinished one.
+  function sessionStates(paths, roleId, done) {
+    const d = done || {};
+    let open = true;
+    const out = {};
+    pathFor(paths, roleId).forEach((t) => t.sessions.forEach((s) => {
+      if (!s.file) return;
+      if (d[s.file]) out[s.file] = 'done';
+      else if (open) { out[s.file] = 'next'; open = false; }
+      else out[s.file] = 'locked';
+    }));
+    return out;
+  }
+
+  const api = { trackFromIndustry, sessionStates, TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDPaths = api;
 })(typeof window !== 'undefined' ? window : globalThis);
