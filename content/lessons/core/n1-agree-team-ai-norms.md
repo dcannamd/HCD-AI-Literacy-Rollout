@@ -44,7 +44,7 @@ red_lines:
 # Agree on how your team uses AI
 
 ## Recall
-Ask from memory, before anything new: "From your last session: what three questions do you ask before relying on work someone did with AI?" If the learner hasn't taken that session or can't recall them, give them briefly: what did AI do, what did you check, and who owns the decision. Then name back the task they gave (see LEARNER) and say they'll use it in today's agreement.
+Ask from memory, before anything new: "From your last session: what three questions do you ask before relying on work someone did with AI?" If the learner hasn't taken that session or can't recall them, give them briefly: what did AI do and what did you check, where does each key number or claim come from, and who is accountable for the final call. Then name back the task they gave (see LEARNER) and say they'll use it in today's agreement.
 
 ## Learn
 Most teams already use AI, often their own tools, and many people keep quiet about it (F1, F2). A short team agreement makes good use normal and safe. It has three parts:

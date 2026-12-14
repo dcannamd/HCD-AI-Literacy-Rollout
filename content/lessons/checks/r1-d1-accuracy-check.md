@@ -93,4 +93,4 @@ The lesson never states what any organization has said about AI and jobs; the tu
 
 | Flag | Why | Decision | Decided on |
 |---|---|---|---|
-| C1-C6 | Program rule with no published source | | |
+| C1-C6 | Program rule with no published source | Confirm: keep as program rule | Dec. 13, 2026 |

@@ -8,7 +8,7 @@ objective:
   action: "Decide whether AI-assisted work is ready to rely on"
   given: "A piece of AI-assisted work from their team, before it goes to a decision"
   will: "Ask the three judgment questions and decide whether to accept, send back, or escalate the work"
-  criterion: "[criterion you set]"
+  criterion: "Agreed with Dana Cannam, Dec. 13, 2026, for the client sponsor to confirm: makes the right call in both cases, sending back the invented statistic and escalating the data slip"
   level: evaluate
   evidence: "decision in a realistic case"
 key_facts:
@@ -32,6 +32,10 @@ key_facts:
     fact: "For insurers: that program includes ongoing training and supervision of staff, with senior management accountable to the board."
     source: S4
     status: traced
+  - id: F6
+    fact: "Never put protected, classified or personal information into public generative AI tools."
+    source: S8
+    status: traced
 red_lines:
   - "A named person, not the AI, makes and stays accountable for any decision about a person, including decisions that use AI-assisted work."
   - "Never ask your team to hide AI use. Ask them to say what AI did and what they checked."
@@ -40,7 +44,8 @@ red_lines:
 # Leading with judgment: when to trust an AI output
 
 ## Recall
-Ask the leader: "Think of one piece of work you've seen recently that AI probably helped with. What made you trust it, or not?" There's no wrong answer.
+- **People manager:** ask from memory: "From your last session: what are the four parts of a clear prompt?" (Goal, context, source, expectations.) Then: "Which one is most often missing from work your team hands you?"
+- **Executive, or anyone else:** ask: "Think of one piece of work you've seen recently that AI probably helped with. What made you trust it, or not?" There's no wrong answer.
 
 ## Learn
 Generative AI can be confidently wrong (F1), and it can back up a wrong answer with reasons or citations that don't exist (F2). So polish isn't proof. Your team's judgment depends on yours: what you ask about AI-assisted work is what they'll learn to check.
@@ -55,7 +60,21 @@ For insurers, this isn't only good practice. Regulators that follow the NAIC mod
 ## Try
 **Scenario (fictional):** A team lead sends you a summary to take to next week's leadership meeting. It recommends discontinuing an optional benefit. It says: "Customer complaints about this benefit rose 42% last year (Q3 Service Report, section 2.1). Discontinuing it will improve satisfaction scores." The team lead mentions they used the company's AI tool to pull it together.
 
-**Task:** The leader writes the questions they'd ask before taking it to the meeting, then decides: accept it, send it back, or escalate it.
+**Task, in two cases, one at a time:**
+
+Case 1. The leader writes the questions they'd ask before taking the summary to the meeting. Then ask:
+> **Case 1 of 2: what do you do with the summary?**
+> 1 · Accept it
+> 2 · Send it back
+> 3 · Escalate it
+
+Case 2 (fictional). A team member's AI-assisted reply to a customer is ready to send. It quotes the customer's full account number, and the team member mentions they pasted the customer's whole email thread into their personal ChatGPT account to summarize it. Ask:
+> **Case 2 of 2: what do you do?**
+> 1 · Accept it, since the reply itself is fine
+> 2 · Send it back to remove the account number
+> 3 · Stop it and escalate: report the data slip through the organization's privacy or compliance process
+
+**Best answers:** Case 1, send it back. Case 2, stop it and escalate: customer information went into a tool the organization doesn't control (F6), and fixing the reply doesn't undo that.
 
 **Planted issues (not shown to the learner):**
 - The 42% figure has no checked source, and the citation could be invented (F2).
@@ -65,10 +84,11 @@ For insurers, this isn't only good practice. Regulators that follow the NAIC mod
 **Feedback:**
 - Good answer, sends it back with the three questions: the consequence first ("If the 42% was invented, the leadership team would have cut a benefit customers value, based on nothing"), then why (F1, F2).
 - Common wrong answer, accepts it because the team lead is trusted: the consequence first ("A trusted colleague can still pass on a confident AI error they didn't check"), then why (F1). Trusting the person is fine; skipping the check isn't.
+- Common wrong answer, Case 2 option 2: the consequence first ("The reply goes out clean, but the customer's emails are still sitting in a personal account, and no one who could act on it knows"), then why (F6).
 
 ### Track variants
-- **Insurance: benefits and claims:** The benefit is an optional rider on a group benefits plan.
-- **Insurance: life and annuities:** The benefit is an optional rider on a life insurance product.
+- **Insurance: benefits and claims:** The benefit is an optional rider on a group benefits plan. In Case 2, the pasted thread includes a member's diagnosis.
+- **Insurance: life and annuities:** The benefit is an optional rider on a life insurance product. In Case 2, the pasted thread includes a beneficiary's SIN/SSN.
 - **General:** Use an optional service or product feature from the leader's own organization. Leave out F4 and F5.
 
 ## Reflect
@@ -81,7 +101,7 @@ Ask the leader to check one thing the tutor said today against the source:
 
 ## Tutor notes
 - May adapt: the scenario's benefit and meeting to the leader's area, and the wording.
-- Must not change: the three questions, the key facts, the red lines, or the planted issues.
+- Must not change: the three questions, the key facts, the red lines, the planted issues, or the best answers to the two cases.
 - Speak to the leader as a peer. Keep it practical, not technical.
 
 ## Check question (planner only, not shown to the AI)

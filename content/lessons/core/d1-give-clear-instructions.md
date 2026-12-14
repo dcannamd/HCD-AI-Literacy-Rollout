@@ -43,7 +43,7 @@ red_lines:
 # Give clear instructions
 
 ## Recall
-This is the learner's first session on their path. Start from what they already do: name back the task they gave (see LEARNER), then ask: "Think of a prompt you've typed into an AI tool, or one you'd use for that task. Roughly what did you type, and how useful was the answer?"
+Start from what the learner already does: name back the task they gave (see LEARNER), then ask: "Think of a prompt you've typed into an AI tool, or one you'd use for that task. Roughly what did you type, and how useful was the answer?"
 
 ## Learn
 A vague prompt gets a vague answer. A clear prompt has up to four parts (F1):
