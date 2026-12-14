@@ -48,7 +48,13 @@
   function sessionFiles(paths) {
     const out = [];
     Object.values(paths.topics).forEach((t) => t.sessions.forEach((s) => { if (s.file) out.push(s.file); }));
+    (paths.extras || []).forEach((x) => out.push(x.file));
     return out;
+  }
+
+  // Extra sessions sit outside every path and the certificate. Some are hidden for tools that can't do them.
+  function extrasFor(paths, toolId) {
+    return (paths.extras || []).filter((x) => !(x.hideForTools || []).includes(toolId));
   }
 
   // Where a session sits in a role's path, as { topic, file }, or null.
@@ -108,7 +114,7 @@
     return out;
   }
 
-  const api = { INDUSTRY_LIST, industryInfo, trackFromIndustry, sessionStates, TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
+  const api = { extrasFor, INDUSTRY_LIST, industryInfo, trackFromIndustry, sessionStates, TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDPaths = api;
 })(typeof window !== 'undefined' ? window : globalThis);
