@@ -1,0 +1,172 @@
+{
+  "_about": "Learning paths by role, mapped from Devlin Peck's AI literacy role tiers (technical builders left out). Each topic lists its sessions; a session with no file shows as 'Coming soon'. Session files live in content/lessons/core. 'designNotes' and 'sources' are for the course designer and are not shown to learners.",
+  "roles": [
+    {
+      "id": "frontline",
+      "label": "Frontline",
+      "hint": "You serve customers or members directly, or do hands-on operational work.",
+      "topics": [
+        "responsible",
+        "evaluate"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge worker",
+      "hint": "You write, analyze, plan or advise, mostly at a computer.",
+      "topics": [
+        "responsible",
+        "direct",
+        "evaluate"
+      ]
+    },
+    {
+      "id": "manager",
+      "label": "People manager",
+      "hint": "You lead a team and review their work.",
+      "topics": [
+        "responsible",
+        "evaluate",
+        "direct",
+        "judge-team",
+        "norms",
+        "coach"
+      ]
+    },
+    {
+      "id": "exec",
+      "label": "Executive",
+      "hint": "You set direction and decide where the organization invests.",
+      "topics": [
+        "north-star",
+        "prioritize",
+        "readiness",
+        "judge-team"
+      ]
+    }
+  ],
+  "topics": {
+    "responsible": {
+      "label": "Use AI responsibly",
+      "sessions": [
+        {
+          "label": "What never goes into an AI tool",
+          "file": "r1-what-never-goes-in.md"
+        }
+      ]
+    },
+    "evaluate": {
+      "label": "Evaluate AI outputs",
+      "sessions": [
+        {
+          "label": "What generative AI does, and where it fits",
+          "file": "m1-s1-what-generative-ai-does.md"
+        },
+        {
+          "label": "Why it sounds right when it's wrong",
+          "file": "m1-s2-why-it-sounds-right.md"
+        }
+      ]
+    },
+    "direct": {
+      "label": "Direct AI effectively",
+      "sessions": [
+        {
+          "label": "Give clear instructions",
+          "file": "d1-give-clear-instructions.md"
+        }
+      ]
+    },
+    "judge-team": {
+      "label": "Judge AI-assisted work",
+      "sessions": [
+        {
+          "label": "Leading with judgment: when to trust an AI output",
+          "file": "m0-leading-with-judgment.md"
+        }
+      ]
+    },
+    "norms": {
+      "label": "Set team norms for AI",
+      "sessions": [
+        {
+          "label": "Agree on how your team uses AI",
+          "file": "n1-agree-team-ai-norms.md"
+        }
+      ]
+    },
+    "coach": {
+      "label": "Talk openly about AI",
+      "sessions": [
+        {
+          "label": "Talk openly about AI with your team",
+          "file": "c1-talk-openly-about-ai.md"
+        }
+      ]
+    },
+    "north-star": {
+      "label": "Set your AI north star",
+      "sessions": [
+        {
+          "label": "Tie AI to one business outcome",
+          "file": "e1-set-your-ai-north-star.md"
+        }
+      ],
+      "designNotes": "From Microsoft AB-731 / Learn 'Create business value' (five drivers of AI value)."
+    },
+    "prioritize": {
+      "label": "Prioritize AI initiatives",
+      "sessions": [
+        {
+          "label": "Score ideas on value and feasibility",
+          "file": "e2-prioritize-ai-initiatives.md"
+        }
+      ],
+      "designNotes": "AB-731 AI Initiative Prioritization Matrix: start foundational (low value, low effort), move toward transformational."
+    },
+    "readiness": {
+      "label": "Check foundational readiness",
+      "sessions": [
+        {
+          "label": "What must be true before you start",
+          "file": "e3-check-foundational-readiness.md"
+        }
+      ],
+      "designNotes": "AB-731 foundational readiness roadmap: data, security, people, governance."
+    }
+  },
+  "execSources": {
+    "copilot": [
+      {
+        "title": "Microsoft Learn: Create business value from AI (five drivers, scoring matrix)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/create-business-value/2-business-strategy"
+      },
+      {
+        "title": "Microsoft Learn: Evaluate and prioritize AI investments (prioritization quadrant)",
+        "url": "https://learn.microsoft.com/training/modules/scale-ai/2-evaluate-prioritize-ai-investments"
+      },
+      {
+        "title": "Microsoft AI Readiness Wizard",
+        "url": "https://adoption.microsoft.com/en-gb/ai-readiness-wizard/"
+      }
+    ],
+    "chatgpt": [
+      {
+        "title": "OpenAI Academy: Lead AI Adoption (priorities, ownership, governance, roadmap)",
+        "url": "https://academy.openai.com/pages/courses"
+      }
+    ],
+    "gemini": [
+      {
+        "title": "Google Cloud Generative AI Leader learning path (includes business strategy)",
+        "url": "https://www.skills.google/paths/1951"
+      }
+    ],
+    "claude": [
+      {
+        "title": "PLACEHOLDER: no executive strategy tool found. Closest is Anthropic AI Fluency: Framework & Foundations (not strategy).",
+        "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a company link · AI Literacy</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap narrow">
+    <header class="top"><p class="brand"><a href="/">AI Literacy</a></p></header>
+    <h1>Make a company link</h1>
+    <p class="lead">Set your organization's AI tool, country and industry once. Everyone who opens the link gets them preset, so they only choose their role and task.</p>
+
+    <form id="org-form" class="stack">
+      <label class="field" for="org">Organization name <span class="hint">Optional. Shown at the top of the app.</span></label>
+      <input type="text" id="org" maxlength="60" autocomplete="off">
+
+      <label class="field" for="tool">Approved AI tool</label>
+      <select id="tool">
+        <option value="">Let people choose</option>
+        <option value="copilot">Microsoft Copilot</option>
+        <option value="chatgpt">ChatGPT</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="claude">Claude</option>
+      </select>
+
+      <label class="field" for="country">Country</label>
+      <select id="country">
+        <option value="">Let people choose</option>
+        <option value="CA">Canada</option>
+        <option value="US">United States</option>
+      </select>
+
+      <label class="field" for="industry">Industry</label>
+      <select id="industry">
+        <option value="general">General (any workplace)</option>
+        <option value="insurance-benefits">Insurance: benefits and claims</option>
+        <option value="insurance-life">Insurance: life and annuities</option>
+      </select>
+    </form>
+
+    <div class="card">
+      <label class="field" for="link">Your link</label>
+      <input type="text" id="link" readonly>
+      <p class="row"><button type="button" id="copy-link">Copy link</button> <a id="try-link" class="button secondary" target="_blank" rel="noopener">Try it</a></p>
+    </div>
+    <p class="privacy">The link only carries these settings. There are no accounts and no tracking.</p>
+    <footer class="foot"><a href="/privacy">Privacy</a> · <a href="/terms">Terms of use</a></footer>
+  </main>
+  <script src="/js/paths.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
