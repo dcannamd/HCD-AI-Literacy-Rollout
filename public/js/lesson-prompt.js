@@ -98,8 +98,8 @@
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
     'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
-    'Always say what the learner should do before you show the item to work on.',
-    'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics.',
+    'Always say what the learner should do before you show the item to work on. Open every Try step with one line that starts "Your task:" and says what they will do, before the scenario or anything to read.',
+    'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics. If your app can show the options as tappable reply buttons, do that too.',
   ];
 
   function buildPrompt(spec, ctx) {

@@ -104,3 +104,10 @@ test('every session file can be reached by a completion link', () => {
   assert.deepStrictEqual(P.findSession(paths, 'exec', 'e1-set-your-ai-north-star.md'), { topic: 'north-star', file: 'e1-set-your-ai-north-star.md' });
   assert.strictEqual(P.findSession(paths, 'frontline', 'e1-set-your-ai-north-star.md'), null);
 });
+
+test('every Try step opens with a "Your task:" line', () => {
+  const spec = L.parse(fs.readFileSync(path.join(dir, 'r1-what-never-goes-in.md'), 'utf8'));
+  const prompt = L.buildPrompt(spec, {});
+  assert.match(prompt, /Open every Try step with one line that starts "Your task:"/);
+  assert.match(prompt, /Your task: check each line of a colleague's draft prompt/);
+});

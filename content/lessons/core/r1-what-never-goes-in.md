@@ -70,7 +70,7 @@ Your workplace's approved tool may be set up to handle some of this safely. Its 
 7. Mention she can reply to this email with questions.
 8. Don't mention that we're switching payment companies next month. It isn't announced yet.
 
-**Task:** Show the whole draft once. Then go one line at a time, with these quick replies:
+**Task:** Open with: "Your task: check each line of a colleague's draft prompt, and decide whether to keep it, replace it with a placeholder, or remove it." Then give the scenario and show the whole draft once. Then go one line at a time, with these quick replies:
 
 **Line [n] of 8:** [line]
 1 · Keep as is
