@@ -36,3 +36,32 @@ test('the first open session skips finished ones', () => {
   const next = P.firstOpenSession(paths, 'frontline', { [first.file]: true });
   assert.notStrictEqual(first.file, next.file);
 });
+
+test('sessions open in order: done ones, then the next one; the rest are locked', () => {
+  const first = P.firstOpenSession(paths, 'manager', {});
+  let st = P.sessionStates(paths, 'manager', {});
+  const files = Object.keys(st);
+  assert.strictEqual(st[files[0]], 'next');
+  assert.ok(files.slice(1).every((f) => st[f] === 'locked'));
+  st = P.sessionStates(paths, 'manager', { [first.file]: '2026-12-14T00:00:00Z' });
+  assert.strictEqual(st[files[0]], 'done');
+  assert.strictEqual(st[files[1]], 'next');
+  assert.strictEqual(st[files[2]], 'locked');
+});
+
+test('the typed industry picks the closest lesson track', () => {
+  assert.strictEqual(P.trackFromIndustry('Life insurance and annuities'), 'insurance-life');
+  assert.strictEqual(P.trackFromIndustry('Group benefits'), 'insurance-benefits');
+  assert.strictEqual(P.trackFromIndustry('health insurance claims'), 'insurance-benefits');
+  assert.strictEqual(P.trackFromIndustry('Retail'), 'general');
+  assert.strictEqual(P.trackFromIndustry(''), 'general');
+});
+
+test('the industry list has 15 choices, and each maps to a lesson version and a name for the tutor', () => {
+  assert.strictEqual(P.INDUSTRY_LIST.length, 15);
+  assert.deepStrictEqual(P.industryInfo('insurance-life'), { name: 'Insurance: life and annuities', track: 'insurance-life' });
+  assert.deepStrictEqual(P.industryInfo('construction'), { name: 'Construction and trades', track: 'general' });
+  assert.deepStrictEqual(P.industryInfo('other', 'Group benefits'), { name: 'Group benefits', track: 'insurance-benefits' });
+  assert.deepStrictEqual(P.industryInfo('other', 'Mining'), { name: 'Mining', track: 'general' });
+  assert.deepStrictEqual(P.industryInfo(''), { name: '', track: 'general' });
+});

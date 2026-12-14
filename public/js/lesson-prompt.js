@@ -83,6 +83,7 @@
       title: title(body),
       facts: factsBlock(front),
       lesson: lessonBody(body),
+      goal: (/^\s+will:\s*"?([^"\n]*)"?/m.exec(front) || [])[1] || '',
       check: parseCheck(body, track),
     };
   }
@@ -96,10 +97,11 @@
     'If the learner shares real names, customer or member details, or any personal information, stop and ask them to replace it with made-up details.',
     'Keep each message short and plain: no more than about 120 words, no jargon.',
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
+    'The learner also said what they want to learn about generative AI (see LEARNER). Where today\'s plan touches it, point that out in a sentence. Don\'t teach beyond the plan to cover it.',
     'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
-    'Always say what the learner should do before you show the item to work on.',
-    'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics.',
+    'Always say what the learner should do before you show the item to work on. Open every Try step with one line that starts "Your task:" and says what they will do, before the scenario or anything to read.',
+    'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics. If your app can show the options as tappable reply buttons, do that too.',
   ];
 
   function buildPrompt(spec, ctx) {
@@ -108,9 +110,12 @@
     const country = c.country === 'CA' ? 'Canada' : c.country === 'US' ? 'United States' : 'not given';
     const role = (c.roleLabel || c.role || '').trim() || 'not given';
     const task = (c.task || '').trim() || 'not given';
+    const interest = (c.interest || '').trim() || 'not given';
+    const industry = (c.industry || '').trim() || 'not given';
     const back = c.doneUrl || c.appUrl || 'the AI Literacy app';
     return [
       `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
+      ...(spec.goal ? [`Session goal: by the end, the learner can ${spec.goal.charAt(0).toLowerCase()}${spec.goal.slice(1)}.`] : []),
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
@@ -118,9 +123,11 @@
       '',
       'LEARNER',
       `- Country: ${country}`,
+      `- Industry, in their words: ${industry}`,
       `- Industry track: ${track}`,
       `- Role: ${role}`,
       `- A task they do (made-up details): ${task}`,
+      `- What they want to learn about generative AI: ${interest}`,
       '',
       'KEY FACTS AND RED LINES',
       spec.facts,
@@ -128,7 +135,7 @@
       'LESSON PLAN',
       spec.lesson,
       '',
-      'Start now with the Recall step. Greet the learner in one short sentence first.',
+      'Start now. Your first message is a short welcome, no more than four short lines: what today\'s session is about (the session goal, in plain words), that it takes about 20 minutes, what they\'ll do (a quick look back, a short explanation, a practice, a reflection, and a check of something you said), and that when there are options they can tap or type a number. Then ask the Recall question in the same message.',
     ].join('\n');
   }
 
