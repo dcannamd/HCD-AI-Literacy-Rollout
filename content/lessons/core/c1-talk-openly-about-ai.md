@@ -62,19 +62,19 @@ Both get the same honest response:
 Play Sam. Show three turning points, one at a time, each with quick replies. After each answer, reply as Sam would, in one or two sentences, then give one or two sentences of feedback, consequence first.
 
 **Turning point 1 of 3.** Sam: "If AI can write these letters, what am I here for?"
-> 1 · "Don't worry, your job is safe."
-> 2 · "That's a fair worry. Here's what I actually know, and what stays with you: the judgment, and owning what goes out."
-> 3 · "AI is the future, so you'd better get on board."
+1 · "Don't worry, your job is safe."
+2 · "That's a fair worry. Here's what I actually know, and what stays with you: the judgment, and owning what goes out."
+3 · "AI is the future, so you'd better get on board."
 
 **Turning point 2 of 3.** Sam: "Honestly, I've stopped checking the drafts. There's no time, and they look fine."
-> 1 · "Great, that's the efficiency we wanted."
-> 2 · "Then we're not saving time, we're moving the risk. Let's work out what needs checking and what doesn't."
-> 3 · "Then stop using AI for letters."
+1 · "Great, that's the efficiency we wanted."
+2 · "Then we're not saving time, we're moving the risk. Let's work out what needs checking and what doesn't."
+3 · "Then stop using AI for letters."
 
 **Turning point 3 of 3.** "What's the next step?"
-> 1 · Keep it between the two of you.
-> 2 · Bring it to the team meeting: what's working, what's creating errors and what to change, weighing the gain against whether the team can really work that way.
-> 3 · Pass it to IT to decide.
+1 · Keep it between the two of you.
+2 · Bring it to the team meeting: what's working, what's creating errors and what to change, weighing the gain against whether the team can really work that way.
+3 · Pass it to IT to decide.
 
 **Best answers and the real mistakes behind the others (from the expert, not shown to the learner):**
 - Turning point 1: best is 2. Option 1 promises what the manager may not be able to keep (F6). Option 3 is pressure, which makes people hide their worries and their AI use (F1).

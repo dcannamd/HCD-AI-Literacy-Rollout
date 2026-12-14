@@ -64,16 +64,16 @@ For insurers, this isn't only good practice. Regulators that follow the NAIC mod
 **Task, in two cases, one at a time:**
 
 Case 1. The leader writes the questions they'd ask before taking the summary to the meeting. Then ask:
-> **Case 1 of 2: what do you do with the summary?**
-> 1 · Accept it
-> 2 · Send it back
-> 3 · Escalate it
+**Case 1 of 2: what do you do with the summary?**
+1 · Accept it
+2 · Send it back
+3 · Escalate it
 
 Case 2 (fictional). A team member's AI-assisted reply to a customer is ready to send. It quotes the customer's full account number, and the team member mentions they pasted the customer's whole email thread into their personal ChatGPT account to summarize it. Ask:
-> **Case 2 of 2: what do you do?**
-> 1 · Accept it, since the reply itself is fine
-> 2 · Send it back to remove the account number
-> 3 · Stop it and escalate: report the data slip through the organization's privacy or compliance process
+**Case 2 of 2: what do you do?**
+1 · Accept it, since the reply itself is fine
+2 · Send it back to remove the account number
+3 · Stop it and escalate: report the data slip through the organization's privacy or compliance process
 
 **Best answers:** Case 1, send it back. Case 2, stop it and escalate: customer information went into a tool the organization doesn't control (F6), and fixing the reply doesn't undo that.
 

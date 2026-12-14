@@ -44,7 +44,20 @@
     return all.find((s) => !d[s.file]) || all[0] || null;
   }
 
-  const api = { TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession };
+  // Every written session file, across all roles.
+  function sessionFiles(paths) {
+    const out = [];
+    Object.values(paths.topics).forEach((t) => t.sessions.forEach((s) => { if (s.file) out.push(s.file); }));
+    return out;
+  }
+
+  // Where a session sits in a role's path, as { topic, file }, or null.
+  function findSession(paths, roleId, file) {
+    const t = pathFor(paths, roleId).find((x) => x.sessions.some((s) => s.file === file));
+    return t ? { topic: t.id, file } : null;
+  }
+
+  const api = { TOOL_IDS, COUNTRIES, INDUSTRIES, readOrgLink, makeOrgLink, pathFor, firstOpenSession, sessionFiles, findSession };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDPaths = api;
 })(typeof window !== 'undefined' ? window : globalThis);

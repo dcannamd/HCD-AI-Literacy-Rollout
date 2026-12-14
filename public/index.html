@@ -20,14 +20,16 @@
       <p class="lead">Short lessons, about 20 minutes each. Your workplace's AI tool becomes your tutor, using examples from your own work.</p>
       <ol class="how">
         <li><span class="num">1</span><div><strong>Pick your tool</strong><p>Copilot, ChatGPT, Gemini or Claude, whichever your workplace approves.</p></div></li>
-        <li><span class="num">2</span><div><strong>Tell us about your work</strong><p>Your country, your role and one task you do often. Your path fits your role.</p></div></li>
-        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. Come back here to answer one check question.</p></div></li>
+        <li><span class="num">2</span><div><strong>Tell us about your work</strong><p>Your role, then one task you do often. Your path fits your role.</p></div></li>
+        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link to mark the session complete and get your certificate.</p></div></li>
       </ol>
       <p><button type="button" id="start-btn">Start</button></p>
       <p class="privacy">No sign-up. Your answers stay in this browser, and nothing is sent to us or to your AI tool unless you paste it there.</p>
     </section>
 
     <!-- The lesson, once set up -->
+    <p id="done-banner" class="banner" role="status" hidden></p>
+
     <section id="lesson" hidden>
       <p class="eyebrow" id="l-where"></p>
       <h1 id="l-title"></h1>
@@ -41,15 +43,7 @@
         <textarea id="prompt-out" rows="12" readonly aria-label="Lesson prompt"></textarea>
       </details>
 
-      <section class="card" aria-labelledby="h-check">
-        <h2 id="h-check">When you're done: one question</h2>
-        <p id="check-situation"></p>
-        <fieldset id="check-options"><legend class="visually-hidden">Choose one answer</legend></fieldset>
-        <p class="row"><button type="button" id="check-btn">Check my answer</button></p>
-        <div id="check-result" role="status"></div>
-        <p class="row"><button type="button" id="done-btn" class="secondary">Mark done</button> <span id="done-status" role="status"></span></p>
-        <p id="done-hint" class="hint">Answer the question first, then mark the session done.</p>
-      </section>
+      <p class="done-line"><span id="done-status" role="status"></span> <span id="done-hint" class="hint">When you finish, your tutor gives you a link that marks this session complete.</span> <button type="button" class="link" id="done-btn">Mark it done here</button></p>
 
       <section aria-labelledby="h-path">
         <h2 id="h-path">Your path <span class="muted" id="path-role"></span></h2>
@@ -84,7 +78,7 @@
         </div>
 
         <div data-step="2" hidden>
-          <h2>About your work</h2>
+          <h2>Your role</h2>
           <div id="country-locked" class="locked" hidden></div>
           <fieldset id="country-pick">
             <legend>Where do you work?</legend>
@@ -94,21 +88,21 @@
             </div>
           </fieldset>
           <div id="industry-locked" class="locked" hidden></div>
-          <label class="field" for="task">A task you do often that you'd like help with <span class="hint">Optional. Use made-up details: no names, customer information or ID numbers.</span></label>
-          <textarea id="task" rows="3" maxlength="300" placeholder="e.g. Answering member questions about what their plan covers"></textarea>
-          <p id="task-warning" class="warn-text" role="status"></p>
+          <fieldset>
+            <legend>Which best describes your role?</legend>
+            <div id="role-options" class="choices"></div>
+          </fieldset>
         </div>
 
         <div data-step="3" hidden>
-          <h2>Your role</h2>
-          <fieldset>
-            <legend class="visually-hidden">Which best describes your role?</legend>
-            <div id="role-options" class="choices"></div>
-          </fieldset>
-          <div id="session-pick" hidden>
-            <h3>Your path</h3>
+          <h2>Your work</h2>
+          <label class="field" for="task">A task you do often that you'd like help with <span class="hint">Optional. Use made-up details: no names, customer information or ID numbers.</span></label>
+          <textarea id="task" rows="3" maxlength="300" placeholder="e.g. Answering member questions about what their plan covers"></textarea>
+          <p id="task-warning" class="warn-text" role="status"></p>
+          <div id="session-pick">
+            <h3>Your path <span class="muted" id="pick-role"></span></h3>
             <fieldset>
-              <legend class="visually-hidden">Choose a session</legend>
+              <legend class="visually-hidden">Choose a session to start</legend>
               <div id="session-options" class="path"></div>
             </fieldset>
           </div>

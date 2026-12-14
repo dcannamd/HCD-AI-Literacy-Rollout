@@ -67,11 +67,11 @@ A simple rule of thumb follows:
 
 Show ONE task at a time, with these quick replies, so the learner can answer with just a number:
 
-> **Task 1 of 4:** [task]
-> Should you use AI for this?
-> 1 · Good fit for AI
-> 2 · Use AI with care
-> 3 · Not a fit for AI
+**Task 1 of 4:** [task]
+Should you use AI for this?
+1 · Good fit for AI
+2 · Use AI with care
+3 · Not a fit for AI
 
 After each answer, give one or two sentences of feedback (consequence first), then show the next task. The learner can add a reason, but don't require one.
 
@@ -103,11 +103,11 @@ After each answer, give one or two sentences of feedback (consequence first), th
 ## Reflect
 First show a short recap of the sort, one line per task, so the learner doesn't have to scroll back:
 
-> **Your four tasks**
-> 1. [task]: [best category]
-> 2. [task]: [best category]
-> 3. [task]: [best category]
-> 4. [task]: [best category]
+**Your four tasks**
+1. [task]: [best category]
+2. [task]: [best category]
+3. [task]: [best category]
+4. [task]: [best category]
 
 Then ask: "Which of these would you try first this week, and what would you check before using the result?"
 

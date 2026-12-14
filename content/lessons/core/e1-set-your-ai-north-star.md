@@ -58,9 +58,9 @@ Building it takes four moves:
 **Scenario (fictional):** You lead a mid-sized services company. Your team has brought you five market signals and three draft vision statements.
 
 **Part 1, one at a time:**
-> **Signal [n] of 5:** [signal]
-> 1 · Signal: it changes our costs, customers or rules
-> 2 · Noise
+**Signal [n] of 5:** [signal]
+1 · Signal: it changes our costs, customers or rules
+2 · Noise
 
 Signals (fictional):
 1. A competitor announces an AI-themed internship program. (Noise)
@@ -70,10 +70,10 @@ Signals (fictional):
 5. AI is cutting the cost of handling routine service requests across your industry. (Signal: costs)
 
 **Part 2:**
-> **Which draft vision is ready to govern your AI spending?**
-> 1 · "We will use AI to transform customer experience and drive efficiency."
-> 2 · "We will launch an AI chatbot within 30 days to match our main competitor."
-> 3 · "By Q4 2027, Customer Service will use AI triage to resolve 40% of routine requests, cutting average wait from 10 minutes to 4. We start with email in Q1 and add phone in Q3. We will not use customer account data until access permissions are audited."
+**Which draft vision is ready to govern your AI spending?**
+1 · "We will use AI to transform customer experience and drive efficiency."
+2 · "We will launch an AI chatbot within 30 days to match our main competitor."
+3 · "By Q4 2027, Customer Service will use AI triage to resolve 40% of routine requests, cutting average wait from 10 minutes to 4. We start with email in Q1 and add phone in Q3. We will not use customer account data until access permissions are audited."
 
 **Then:** Ask the executive to write their own north star for their organization, using made-up figures if needed. Check it for the four parts and an owner, and point out what's missing.
 

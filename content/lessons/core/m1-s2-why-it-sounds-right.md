@@ -55,10 +55,10 @@ A quick way to check:
 **Scenario (fictional):** A colleague asked an AI tool to draft a short answer for the company website, using the source below. Before it's published, you check it.
 
 **Source (fictional plan excerpt):**
-> Section 3, Emergency care while travelling. Emergency medical care outside your home country is covered up to $500,000 per trip, for trips of up to 60 days. You must call the Assistance Line within 24 hours of receiving care, or as soon as reasonably possible.
+Section 3, Emergency care while travelling. Emergency medical care outside your home country is covered up to $500,000 per trip, for trips of up to 60 days. You must call the Assistance Line within 24 hours of receiving care, or as soon as reasonably possible.
 
 **AI-written draft:**
-> Good news: emergency care while you travel is always covered. Under Section 4.7 of your plan, there's no limit on emergency costs, and because it's an emergency, you never need to contact us first. Just submit your receipts when you're home.
+Good news: emergency care while you travel is always covered. Under Section 4.7 of your plan, there's no limit on emergency costs, and because it's an emergency, you never need to contact us first. Just submit your receipts when you're home.
 
 **Task:** The learner marks each claim as safe to rely on or needs checking, then rewrites the answer so every claim matches the source.
 
