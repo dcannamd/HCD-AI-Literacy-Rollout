@@ -174,7 +174,7 @@
     $('copy-status').textContent = '';
     updateDone();
     renderPath();
-    renderCert();
+    await renderCert();
 
     showIntro(false);
     $('how-btn').hidden = false;
@@ -238,7 +238,7 @@
 
   // Start over: clears everything this app saved in the browser, including any company settings.
   $('reset-btn').addEventListener('click', () => {
-    if (!window.confirm('Start over? This clears your setup, your progress and your certificate name from this browser.')) return;
+    if (!window.confirm('Start over? This clears your setup, your progress, your plan and your certificate name from this browser.')) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
     location.replace(location.pathname);
   });
@@ -260,27 +260,113 @@
   }
 
   // ---------- Certificate: unlocked when every session in the path is done ----------
+  // Each session's real-work action (from its objective) becomes a habit the learner can commit to.
+  const actions = {};
+  async function loadActions() {
+    const files = Object.keys(statesNow()).filter((f) => !actions[f]);
+    await Promise.all(files.map(async (f) => {
+      try { actions[f] = L.parse(await fetch(`/lesson-specs/core/${f}`).then((r) => r.text()), trackNow()).action; } catch (e) { /* skip */ }
+    }));
+  }
   function certData() {
-    return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin });
+    return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin, actions });
   }
   const pathComplete = (d) => d.availableCount > 0 && d.completedCount === d.availableCount;
-  function renderCert() {
+  const MAX_HABITS = 3;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  function plan() {
+    if (!state.plan) {
+      const d = new Date(); d.setDate(d.getDate() + 30);
+      state.plan = { practised: state.task || '', items: [], checkin: localDate(d) };
+    }
+    return state.plan;
+  }
+
+  async function renderCert() {
     const d = certData();
     const ready = pathComplete(d);
     $('cert-count').textContent = ready
-      ? 'You finished every session in your path. Add your name and download your certificate.'
+      ? 'You finished every session in your path. Make your plan, add your name and download your certificate.'
       : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate.`;
     $('cert-btn').disabled = !ready;
     $('cert-name').value = state.name || '';
+    $('plan').hidden = !ready;
+    if (ready) await renderPlan();
   }
+
+  async function renderPlan() {
+    await loadActions();
+    const p = plan();
+    $('plan-practised').value = p.practised;
+    $('plan-checkin').value = p.checkin;
+    const chosen = Object.fromEntries(p.items.map((it) => [it.file, it.when]));
+    const files = Object.keys(statesNow()).filter((f) => actions[f]);
+    $('plan-items').innerHTML = files.map((f, i) => {
+      const on = f in chosen;
+      return `<div class="plan-item"><label><input type="checkbox" data-file="${esc(f)}" ${on ? 'checked' : ''}> <span>${esc(actions[f])}</span></label>`
+        + `<div class="when" ${on ? '' : 'hidden'}><label for="when-${i}">When I next…</label>`
+        + `<input type="text" id="when-${i}" data-when="${esc(f)}" maxlength="160" placeholder="e.g. write a client summary" value="${esc(chosen[f] || '')}"></div></div>`;
+    }).join('');
+    limitHabits();
+    checkPlan();
+  }
+
+  // At most three habits: the rest are disabled once three are picked.
+  function limitHabits() {
+    const boxes = [...$('plan-items').querySelectorAll('input[type=checkbox]')];
+    const n = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => { b.disabled = !b.checked && n >= MAX_HABITS; });
+  }
+
+  function savePlan() {
+    const p = plan();
+    p.practised = $('plan-practised').value;
+    p.checkin = $('plan-checkin').value;
+    p.items = [...$('plan-items').querySelectorAll('input[type=checkbox]:checked')].map((b) => ({
+      file: b.dataset.file,
+      when: $('plan-items').querySelector(`input[data-when="${CSS.escape(b.dataset.file)}"]`).value,
+    }));
+    save();
+  }
+
+  // The plan goes on a PDF the manager sees, so it gets the same check as the setup boxes.
+  function checkPlan() {
+    const p = plan();
+    const text = [p.practised, ...p.items.map((it) => it.when)].join('\n');
+    const lines = HCDRedLines.detectRedLines(text, { country: state.country || 'US' });
+    $('plan-warning').textContent = lines.length
+      ? `This looks like real information (${[...new Set(lines.map((l) => l.kind))].join(', ')}). Replace it with made-up details.`
+      : '';
+  }
+
+  $('plan-items').addEventListener('change', (e) => {
+    const b = e.target.closest('input[type=checkbox]');
+    if (!b) return;
+    const when = b.closest('.plan-item').querySelector('.when');
+    when.hidden = !b.checked;
+    if (b.checked) when.querySelector('input').focus();
+    limitHabits(); savePlan(); checkPlan();
+  });
+  $('plan-items').addEventListener('input', () => { savePlan(); checkPlan(); });
+  $('plan-practised').addEventListener('input', () => { savePlan(); checkPlan(); });
+  $('plan-checkin').addEventListener('change', savePlan);
+
   $('cert-name').addEventListener('input', () => { state.name = $('cert-name').value; save(); });
   $('cert-btn').addEventListener('click', () => {
+    const status = (t, el) => { $('cert-status').textContent = t; if (el) el.focus(); };
     if (!pathComplete(certData())) return;
-    if (!$('cert-name').value.trim()) { $('cert-status').textContent = 'Add your name first.'; $('cert-name').focus(); return; }
-    if (!window.jspdf) { $('cert-status').textContent = 'The certificate couldn\'t load. Refresh the page and try again.'; return; }
+    const p = plan();
+    if (!p.items.length) return status('Pick at least one thing you\'ll do at work.', $('plan-items').querySelector('input'));
+    const blank = p.items.find((it) => !it.when.trim());
+    if (blank) return status('Say when you\'ll next do each one.', $('plan-items').querySelector(`input[data-when="${CSS.escape(blank.file)}"]`));
+    if ($('plan-warning').textContent) return status('Replace the real details in your plan first.', $('plan-practised'));
+    if (!$('cert-name').value.trim()) return status('Add your name first.', $('cert-name'));
+    if (!window.jspdf) return status('The certificate couldn\'t load. Refresh the page and try again.');
     const d = certData();
     HCDCertificate.drawCertificate(window.jspdf.jsPDF, d).save(HCDCertificate.fileName(d.name));
-    $('cert-status').textContent = 'Downloaded.';
+    status('Downloaded. Share it with your manager and book your check-in.');
   });
 
   // Returning learners go straight to their lesson.

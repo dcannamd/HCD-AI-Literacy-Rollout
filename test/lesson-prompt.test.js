@@ -120,3 +120,11 @@ test('the tutor opens with a short welcome built on the session goal, and knows 
   assert.match(prompt, /Industry, in their words: Retail/);
   assert.match(prompt, /What they want to learn about generative AI: How to spot made-up answers/);
 });
+
+test('specs give their real-work action, and the tutor asks when the learner will next use it', () => {
+  const fs = require('node:fs');
+  const Lp = require('../public/js/lesson-prompt.js');
+  const spec = Lp.parse(fs.readFileSync(require('node:path').join(__dirname, '../content/lessons/core/r1-what-never-goes-in.md'), 'utf8'), 'general');
+  assert.strictEqual(spec.action, 'Clean a prompt before sending it to an AI tool');
+  assert.match(Lp.buildPrompt(spec, {}), /When will you next do this at work\?/);
+});

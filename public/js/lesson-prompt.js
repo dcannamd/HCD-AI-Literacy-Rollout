@@ -83,6 +83,7 @@
       title: title(body),
       facts: factsBlock(front),
       lesson: lessonBody(body),
+      action: (/^\s+action:\s*"?([^"\n]*)"?/m.exec(front) || [])[1] || '',
       goal: (/^\s+will:\s*"?([^"\n]*)"?/m.exec(front) || [])[1] || '',
       check: parseCheck(body, track),
     };
@@ -102,6 +103,7 @@
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
     'Always say what the learner should do before you show the item to work on. Open every Try step with one line that starts "Your task:" and says what they will do, before the scenario or anything to read.',
     'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics. If your app can show the options as tappable reply buttons, do that too.',
+    'In the Reflect step, after the plan\'s reflection question, ask one more: "When will you next do this at work?" Help them name a specific moment in their own work, such as the next time they do their task. Don\'t answer it for them.',
   ];
 
   function buildPrompt(spec, ctx) {

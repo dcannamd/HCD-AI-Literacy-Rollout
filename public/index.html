@@ -55,6 +55,19 @@
       <section class="card" aria-labelledby="h-cert">
         <h2 id="h-cert">Your certificate</h2>
         <p class="hint" id="cert-count"></p>
+        <div id="plan" hidden>
+          <h3 class="plan-h">Your plan to use this at work</h3>
+          <p class="hint">Your certificate includes this plan, and a check-in page for your manager to see what stuck.</p>
+          <label class="field" for="plan-practised">What you practised on <span class="hint">Use made-up details. Your manager will see this.</span></label>
+          <textarea id="plan-practised" rows="2" maxlength="300"></textarea>
+          <fieldset>
+            <legend>Pick 1 to 3 things you'll do at work <span class="hint">For each one, say when you'll next do it.</span></legend>
+            <div id="plan-items"></div>
+          </fieldset>
+          <label class="field" for="plan-checkin">Check-in with your manager <span class="hint">About 30 days from now works well. Change it if you like.</span></label>
+          <input type="date" id="plan-checkin">
+          <p id="plan-warning" class="warn-text" role="status"></p>
+        </div>
         <label class="field" for="cert-name">Your name, as it should appear <span class="hint">Saved only in this browser.</span></label>
         <input type="text" id="cert-name" maxlength="80" autocomplete="name">
         <p class="row"><button type="button" id="cert-btn">Download certificate (PDF)</button> <span id="cert-status" role="status"></span></p>
