@@ -143,3 +143,6 @@ dialog#setup .choice { padding: 10px 12px; }
 dialog#setup .choice.role .hint { font-size: 0.85rem; }
 dialog#setup .field { margin-top: 12px; }
 dialog#setup legend .hint { margin-top: 2px; }
+
+.extras { margin-top: 24px; }
+.extras .topic-h .hint { display: inline; font-weight: 400; margin-left: 6px; }

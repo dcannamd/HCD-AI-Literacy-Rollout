@@ -36,6 +36,7 @@
   const doneFile = doneSlug && P.sessionFiles(paths).includes(`${doneSlug}.md`) ? `${doneSlug}.md` : null;
   if (doneFile) {
     if (!state.done[doneFile]) state.done[doneFile] = new Date().toISOString();
+    const isExtra = (paths.extras || []).some((x) => x.file === doneFile);
     if (state.role && roleOf(state.role)) state.session = nextSession();
     save();
     const q = new URLSearchParams(location.search); q.delete('done');
@@ -142,10 +143,21 @@
   });
 
   // ---------- The lesson ----------
+  // Where a session sits: a topic in the path, or an extra session outside it.
+  function sessionMeta(sess) {
+    if (sess.topic === 'extra') {
+      const x = P.extrasFor(paths, state.tool).find((e) => e.file === sess.file);
+      return x ? { topic: { label: 'Extra session' }, s: x } : null;
+    }
+    const topic = paths.topics[sess.topic];
+    const s = topic && topic.sessions.find((x) => x.file === sess.file);
+    return s ? { topic, s } : null;
+  }
+
   async function renderLesson() {
     const role = roleOf(state.role);
-    const topic = paths.topics[state.session.topic];
-    const s = topic.sessions.find((x) => x.file === state.session.file);
+    if (!sessionMeta(state.session)) { state.session = nextSession(); save(); }
+    const { topic, s } = sessionMeta(state.session);
     const md = await fetch(`/lesson-specs/core/${s.file}`).then((r) => r.text());
     const spec = L.parse(md, trackNow());
     const tool = L.TOOLS[state.tool];
@@ -197,7 +209,23 @@
       }).join('');
       return `<div class="topic"><h3 class="topic-h">${t.label}</h3><ul>${items}</ul></div>`;
     }).join('');
+
+    // Extra sessions: open any time, not part of the path or the certificate.
+    const extras = P.extrasFor(paths, state.tool);
+    $('extras').hidden = !extras.length;
+    $('extras').innerHTML = extras.length ? `<h3 class="topic-h">Extra sessions <span class="hint">Open any time. Not part of your certificate.</span></h3><ul>${extras.map((x) => {
+      const done = !!state.done[x.file];
+      const on = state.session && state.session.file === x.file;
+      return `<li class="row-s${done ? ' done' : ''}${on ? ' current' : ''}"><button type="button" data-session="extra|${x.file}"${on ? ' aria-current="step"' : ''}><span class="mark" aria-hidden="true">${done ? '✓' : '+'}</span><span class="s-label">${x.label}</span><span class="s-meta">${done ? 'Done' : on ? 'Current' : 'Optional'}</span></button></li>`;
+    }).join('')}</ul>` : '';
   }
+  $('extras').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-session]');
+    if (!b) return;
+    state.session = { topic: 'extra', file: b.dataset.session.split('|')[1] }; save();
+    await renderLesson();
+    $('lesson').scrollIntoView({ block: 'start' });
+  });
   $('path-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-session]');
     if (!b) return;
@@ -207,6 +235,13 @@
     $('lesson').scrollIntoView({ block: 'start' });
   });
   $('change-btn').addEventListener('click', () => openSetup(1));
+
+  // Start over: clears everything this app saved in the browser, including any company settings.
+  $('reset-btn').addEventListener('click', () => {
+    if (!window.confirm('Start over? This clears your setup, your progress and your certificate name from this browser.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+    location.replace(location.pathname);
+  });
 
   $('copy-btn').addEventListener('click', async () => {
     try {
@@ -255,13 +290,15 @@
   if (doneFile) {
     const banner = $('done-banner');
     banner.hidden = false;
-    if (state.role && roleOf(state.role)) {
+    const isExtra = (paths.extras || []).some((x) => x.file === doneFile);
+    if (state.role && roleOf(state.role) && isExtra) {
+      banner.textContent = `Extra session complete. Back to your path: ${sessionMeta(state.session).s.label}.`;
+    } else if (state.role && roleOf(state.role)) {
       if (pathComplete(certData())) {
         banner.textContent = 'You finished your path. Your certificate is unlocked below.';
         $('h-cert').scrollIntoView({ block: 'center' });
       } else {
-        const t = paths.topics[state.session.topic].sessions.find((x) => x.file === state.session.file);
-        banner.textContent = `Session complete. Next up: ${t.label}.`;
+        banner.textContent = `Session complete. Next up: ${sessionMeta(state.session).s.label}.`;
       }
     } else {
       banner.textContent = 'Session marked complete in this browser. To see your path and certificate, open this link in the browser where you set up your lessons.';

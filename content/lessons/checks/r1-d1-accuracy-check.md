@@ -106,3 +106,23 @@ Other sources used: S4 (NAIC model bulletin, as an example regulatory signal in 
 | Flag | Why | Decision | Decided on |
 |---|---|---|---|
 | S14 link | The AB-731 course link is still to be added to sources.md | | |
+
+## x1: Create images responsibly (extra session)
+
+Trace run on Dec. 14, 2026, draft version 1. Session scope agreed with Dana Cannam the same day: an extra outside the paths, hidden for Claude (which doesn't create images).
+
+| Claim | Fact | Source and place | Quote or paraphrase | Status |
+|---|---|---|---|---|
+| X1-C1 | F1 | S1, FASTER principles | "Transparent: identify content that has been produced using generative AI" | Traced |
+| X1-C2 | F2 | S2 | Information integrity and intellectual property risks | Traced (paraphrased): confirm wording against the PDF |
+| X1-C3 | F3 | S17 | "Users must ensure they have the appropriate rights and permissions to use any uploaded images, including permission from all individuals depicted." | Traced |
+| X1-C4 | F4 | S15 | Images include C2PA metadata and SynthID watermarks; Content Credentials "can be lost through everyday actions, such as taking a screenshot"; signals are "not a guarantee that content is accurate, unedited, legally owned" | Traced |
+| X1-C5 | F5 | S16 | All Gemini media includes an invisible SynthID watermark; the visible watermark is a setting | Traced |
+| X1-C6 | F6 | None | No real likeness, others' brands or named artists; nothing that could pass as real | Program rule: flag |
+
+Fictional: every request, person, product and event in the lesson.
+
+| Flag | Why | Decision | Decided on |
+|---|---|---|---|
+| X1-C2 | NIST wording paraphrased from a summary; confirm against the PDF | | |
+| X1-C6 | Program rule built on F2, no single source | | |
