@@ -4,6 +4,7 @@ module: "Talk openly about AI"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Talk openly with the team about AI, including worries about jobs"
 objective:
   action: "Respond to a team member's worries about AI, about their job and about the work"
   given: "A worried team member in a realistic conversation with three turning points, and whatever the company has said about AI and jobs"

@@ -4,6 +4,7 @@ module: "Set team norms for AI"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Keep the team's AI agreement in use, and update it when tools or rules change"
 objective:
   action: "Set team norms for AI use"
   given: "Their team's common tasks, the organization's AI rules and the norms template"

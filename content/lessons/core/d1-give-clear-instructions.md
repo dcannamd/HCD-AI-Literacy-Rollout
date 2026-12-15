@@ -4,6 +4,7 @@ module: "Direct AI effectively"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Give AI a goal, context, source and expectations when asking for a draft"
 objective:
   action: "Ask an AI tool for a usable first draft"
   given: "Their own task, a vague prompt and the AI tool their workplace approves"

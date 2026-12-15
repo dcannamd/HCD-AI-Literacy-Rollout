@@ -4,6 +4,7 @@ module: "Prioritize AI initiatives"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Weigh value and feasibility before funding an AI initiative"
 objective:
   action: "Choose which AI initiatives to fund, and in what order"
   given: "Five fictional AI initiatives with notes on business impact, technical feasibility, dependencies and team capacity"

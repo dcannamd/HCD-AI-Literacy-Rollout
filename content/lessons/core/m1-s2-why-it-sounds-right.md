@@ -4,6 +4,7 @@ module: "1. What generative AI is, and isn't"
 session: "2 of 2"
 minutes: 20
 status: draft, for expert review
+habit: "Check AI drafts against the source before anyone relies on them"
 objective:
   action: "Check an AI-written draft before anyone relies on it"
   given: "An AI-written answer and the source document it should match"

@@ -4,6 +4,7 @@ module: "Use AI responsibly"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Swap private details for made-up placeholders before pasting into AI"
 objective:
   action: "Clean a prompt before sending it to an AI tool"
   given: "A fictional draft prompt built from workplace text, and the rule to use only the AI tool the workplace approves"

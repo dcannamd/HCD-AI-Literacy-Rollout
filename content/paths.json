@@ -168,5 +168,15 @@
         "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
       }
     ]
-  }
+  },
+  "extras": [
+    {
+      "label": "Create images responsibly",
+      "file": "x1-create-images-responsibly.md",
+      "hideForTools": [
+        "claude"
+      ],
+      "blurb": "Extra session: open any time, not part of your certificate."
+    }
+  ]
 }

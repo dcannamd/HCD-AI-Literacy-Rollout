@@ -4,6 +4,7 @@ module: "Set your AI north star"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Tie each AI investment to one measured business outcome"
 objective:
   action: "Set direction for AI investment"
   given: "The organization's strategic priorities and the market signals around it"

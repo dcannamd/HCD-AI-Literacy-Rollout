@@ -36,6 +36,7 @@
   const doneFile = doneSlug && P.sessionFiles(paths).includes(`${doneSlug}.md`) ? `${doneSlug}.md` : null;
   if (doneFile) {
     if (!state.done[doneFile]) state.done[doneFile] = new Date().toISOString();
+    const isExtra = (paths.extras || []).some((x) => x.file === doneFile);
     if (state.role && roleOf(state.role)) state.session = nextSession();
     save();
     const q = new URLSearchParams(location.search); q.delete('done');
@@ -142,10 +143,21 @@
   });
 
   // ---------- The lesson ----------
+  // Where a session sits: a topic in the path, or an extra session outside it.
+  function sessionMeta(sess) {
+    if (sess.topic === 'extra') {
+      const x = P.extrasFor(paths, state.tool).find((e) => e.file === sess.file);
+      return x ? { topic: { label: 'Extra session' }, s: x } : null;
+    }
+    const topic = paths.topics[sess.topic];
+    const s = topic && topic.sessions.find((x) => x.file === sess.file);
+    return s ? { topic, s } : null;
+  }
+
   async function renderLesson() {
     const role = roleOf(state.role);
-    const topic = paths.topics[state.session.topic];
-    const s = topic.sessions.find((x) => x.file === state.session.file);
+    if (!sessionMeta(state.session)) { state.session = nextSession(); save(); }
+    const { topic, s } = sessionMeta(state.session);
     const md = await fetch(`/lesson-specs/core/${s.file}`).then((r) => r.text());
     const spec = L.parse(md, trackNow());
     const tool = L.TOOLS[state.tool];
@@ -162,7 +174,7 @@
     $('copy-status').textContent = '';
     updateDone();
     renderPath();
-    renderCert();
+    await renderCert();
 
     showIntro(false);
     $('how-btn').hidden = false;
@@ -197,7 +209,23 @@
       }).join('');
       return `<div class="topic"><h3 class="topic-h">${t.label}</h3><ul>${items}</ul></div>`;
     }).join('');
+
+    // Extra sessions: open any time, not part of the path or the certificate.
+    const extras = P.extrasFor(paths, state.tool);
+    $('extras').hidden = !extras.length;
+    $('extras').innerHTML = extras.length ? `<h3 class="topic-h">Extra sessions <span class="hint">Open any time. Not part of your certificate.</span></h3><ul>${extras.map((x) => {
+      const done = !!state.done[x.file];
+      const on = state.session && state.session.file === x.file;
+      return `<li class="row-s${done ? ' done' : ''}${on ? ' current' : ''}"><button type="button" data-session="extra|${x.file}"${on ? ' aria-current="step"' : ''}><span class="mark" aria-hidden="true">${done ? '✓' : '+'}</span><span class="s-label">${x.label}</span><span class="s-meta">${done ? 'Done' : on ? 'Current' : 'Optional'}</span></button></li>`;
+    }).join('')}</ul>` : '';
   }
+  $('extras').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-session]');
+    if (!b) return;
+    state.session = { topic: 'extra', file: b.dataset.session.split('|')[1] }; save();
+    await renderLesson();
+    $('lesson').scrollIntoView({ block: 'start' });
+  });
   $('path-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-session]');
     if (!b) return;
@@ -207,6 +235,13 @@
     $('lesson').scrollIntoView({ block: 'start' });
   });
   $('change-btn').addEventListener('click', () => openSetup(1));
+
+  // Start over: clears everything this app saved in the browser, including any company settings.
+  $('reset-btn').addEventListener('click', () => {
+    if (!window.confirm('Start over? This clears your setup, your progress, your plan and your certificate name from this browser.')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+    location.replace(location.pathname);
+  });
 
   $('copy-btn').addEventListener('click', async () => {
     try {
@@ -225,27 +260,116 @@
   }
 
   // ---------- Certificate: unlocked when every session in the path is done ----------
+  // Each session's habit (or its objective's real-work action) becomes something the learner can commit to.
+  const actions = {};
+  async function loadActions() {
+    const files = Object.keys(statesNow()).filter((f) => !actions[f]);
+    await Promise.all(files.map(async (f) => {
+      try {
+        const spec = L.parse(await fetch(`/lesson-specs/core/${f}`).then((r) => r.text()), trackNow());
+        actions[f] = spec.habit || spec.action;
+      } catch (e) { /* skip */ }
+    }));
+  }
   function certData() {
-    return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin });
+    return HCDCertificate.certificateData(state, paths, { toolLabel: L.TOOLS[state.tool].label, url: location.origin, actions });
   }
   const pathComplete = (d) => d.availableCount > 0 && d.completedCount === d.availableCount;
-  function renderCert() {
+  const MAX_HABITS = 3;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const localDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  function plan() {
+    if (!state.plan) {
+      const d = new Date(); d.setDate(d.getDate() + 30);
+      state.plan = { practised: state.task || '', items: [], checkin: localDate(d) };
+    }
+    return state.plan;
+  }
+
+  async function renderCert() {
     const d = certData();
     const ready = pathComplete(d);
     $('cert-count').textContent = ready
-      ? 'You finished every session in your path. Add your name and download your certificate.'
+      ? 'You finished every session in your path. Make your plan, add your name and download your certificate.'
       : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate.`;
     $('cert-btn').disabled = !ready;
     $('cert-name').value = state.name || '';
+    $('plan').hidden = !ready;
+    if (ready) await renderPlan();
   }
+
+  async function renderPlan() {
+    await loadActions();
+    const p = plan();
+    $('plan-practised').value = p.practised;
+    $('plan-checkin').value = p.checkin;
+    const chosen = Object.fromEntries(p.items.map((it) => [it.file, it.when]));
+    const files = Object.keys(statesNow()).filter((f) => actions[f]);
+    $('plan-items').innerHTML = files.map((f, i) => {
+      const on = f in chosen;
+      return `<div class="plan-item"><label><input type="checkbox" data-file="${esc(f)}" ${on ? 'checked' : ''}> <span>${esc(actions[f])}</span></label>`
+        + `<div class="when" ${on ? '' : 'hidden'}><label for="when-${i}">When I next…</label>`
+        + `<input type="text" id="when-${i}" data-when="${esc(f)}" maxlength="160" placeholder="e.g. write a client summary" value="${esc(chosen[f] || '')}"></div></div>`;
+    }).join('');
+    limitHabits();
+    checkPlan();
+  }
+
+  // At most three habits: the rest are disabled once three are picked.
+  function limitHabits() {
+    const boxes = [...$('plan-items').querySelectorAll('input[type=checkbox]')];
+    const n = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b) => { b.disabled = !b.checked && n >= MAX_HABITS; });
+  }
+
+  function savePlan() {
+    const p = plan();
+    p.practised = $('plan-practised').value;
+    p.checkin = $('plan-checkin').value;
+    p.items = [...$('plan-items').querySelectorAll('input[type=checkbox]:checked')].map((b) => ({
+      file: b.dataset.file,
+      when: $('plan-items').querySelector(`input[data-when="${CSS.escape(b.dataset.file)}"]`).value,
+    }));
+    save();
+  }
+
+  // The plan goes on a PDF the manager sees, so it gets the same check as the setup boxes.
+  function checkPlan() {
+    const p = plan();
+    const text = [p.practised, ...p.items.map((it) => it.when)].join('\n');
+    const lines = HCDRedLines.detectRedLines(text, { country: state.country || 'US' });
+    $('plan-warning').textContent = lines.length
+      ? `This looks like real information (${[...new Set(lines.map((l) => l.kind))].join(', ')}). Replace it with made-up details.`
+      : '';
+  }
+
+  $('plan-items').addEventListener('change', (e) => {
+    const b = e.target.closest('input[type=checkbox]');
+    if (!b) return;
+    const when = b.closest('.plan-item').querySelector('.when');
+    when.hidden = !b.checked;
+    if (b.checked) when.querySelector('input').focus();
+    limitHabits(); savePlan(); checkPlan();
+  });
+  $('plan-items').addEventListener('input', () => { savePlan(); checkPlan(); });
+  $('plan-practised').addEventListener('input', () => { savePlan(); checkPlan(); });
+  $('plan-checkin').addEventListener('change', savePlan);
+
   $('cert-name').addEventListener('input', () => { state.name = $('cert-name').value; save(); });
   $('cert-btn').addEventListener('click', () => {
+    const status = (t, el) => { $('cert-status').textContent = t; if (el) el.focus(); };
     if (!pathComplete(certData())) return;
-    if (!$('cert-name').value.trim()) { $('cert-status').textContent = 'Add your name first.'; $('cert-name').focus(); return; }
-    if (!window.jspdf) { $('cert-status').textContent = 'The certificate couldn\'t load. Refresh the page and try again.'; return; }
+    const p = plan();
+    if (!p.items.length) return status('Pick at least one thing you\'ll do at work.', $('plan-items').querySelector('input'));
+    const blank = p.items.find((it) => !it.when.trim());
+    if (blank) return status('Say when you\'ll next do each one.', $('plan-items').querySelector(`input[data-when="${CSS.escape(blank.file)}"]`));
+    if ($('plan-warning').textContent) return status('Replace the real details in your plan first.', $('plan-practised'));
+    if (!$('cert-name').value.trim()) return status('Add your name first.', $('cert-name'));
+    if (!window.jspdf) return status('The certificate couldn\'t load. Refresh the page and try again.');
     const d = certData();
     HCDCertificate.drawCertificate(window.jspdf.jsPDF, d).save(HCDCertificate.fileName(d.name));
-    $('cert-status').textContent = 'Downloaded.';
+    status('Downloaded. Share it with your manager and book your check-in.');
   });
 
   // Returning learners go straight to their lesson.
@@ -255,13 +379,15 @@
   if (doneFile) {
     const banner = $('done-banner');
     banner.hidden = false;
-    if (state.role && roleOf(state.role)) {
+    const isExtra = (paths.extras || []).some((x) => x.file === doneFile);
+    if (state.role && roleOf(state.role) && isExtra) {
+      banner.textContent = `Extra session complete. Back to your path: ${sessionMeta(state.session).s.label}.`;
+    } else if (state.role && roleOf(state.role)) {
       if (pathComplete(certData())) {
         banner.textContent = 'You finished your path. Your certificate is unlocked below.';
         $('h-cert').scrollIntoView({ block: 'center' });
       } else {
-        const t = paths.topics[state.session.topic].sessions.find((x) => x.file === state.session.file);
-        banner.textContent = `Session complete. Next up: ${t.label}.`;
+        banner.textContent = `Session complete. Next up: ${sessionMeta(state.session).s.label}.`;
       }
     } else {
       banner.textContent = 'Session marked complete in this browser. To see your path and certificate, open this link in the browser where you set up your lessons.';

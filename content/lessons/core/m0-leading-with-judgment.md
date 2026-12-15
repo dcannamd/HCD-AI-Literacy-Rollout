@@ -4,6 +4,7 @@ module: "0. For leaders"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Check AI-assisted work before it goes to a decision, and send it back or escalate when needed"
 objective:
   action: "Decide whether AI-assisted work is ready to rely on"
   given: "A piece of AI-assisted work from their team, before it goes to a decision"
