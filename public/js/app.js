@@ -260,12 +260,15 @@
   }
 
   // ---------- Certificate: unlocked when every session in the path is done ----------
-  // Each session's real-work action (from its objective) becomes a habit the learner can commit to.
+  // Each session's habit (or its objective's real-work action) becomes something the learner can commit to.
   const actions = {};
   async function loadActions() {
     const files = Object.keys(statesNow()).filter((f) => !actions[f]);
     await Promise.all(files.map(async (f) => {
-      try { actions[f] = L.parse(await fetch(`/lesson-specs/core/${f}`).then((r) => r.text()), trackNow()).action; } catch (e) { /* skip */ }
+      try {
+        const spec = L.parse(await fetch(`/lesson-specs/core/${f}`).then((r) => r.text()), trackNow());
+        actions[f] = spec.habit || spec.action;
+      } catch (e) { /* skip */ }
     }));
   }
   function certData() {

@@ -4,6 +4,7 @@ module: "1. What generative AI is, and isn't"
 session: "1 of 2"
 minutes: 20
 status: draft, for expert review
+habit: "Use AI on tasks that suit it, and keep it off tasks that don't"
 objective:
   action: "Decide which work tasks to try with generative AI"
   given: "A short list of real tasks from the learner's own job"

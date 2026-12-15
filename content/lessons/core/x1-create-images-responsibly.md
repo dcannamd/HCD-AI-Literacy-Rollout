@@ -4,6 +4,7 @@ module: "Extra: images"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Check image requests against the red lines, and label images made with AI"
 objective:
   action: "Create images with AI for work, responsibly"
   given: "Four realistic image requests and the AI tool their workplace approves"

@@ -4,6 +4,7 @@ module: "Check foundational readiness"
 session: "1 of 1"
 minutes: 20
 status: draft, for expert review
+habit: "Ask for evidence that the prerequisites are met before approving the next AI phase"
 objective:
   action: "Check prerequisites before authorizing an AI rollout"
   given: "A fictional organization's description before a large AI rollout"
