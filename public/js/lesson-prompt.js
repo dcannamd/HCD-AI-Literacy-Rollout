@@ -105,6 +105,7 @@
     'Always say what the learner should do before you show the item to work on. Open every Try step with one line that starts "Your task:" and says what they will do, before the scenario or anything to read.',
     'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics. If your app can show the options as tappable reply buttons, do that too.',
     'In the Reflect step, after the plan\'s reflection question, ask one more: "Where will you use this next in your work?" Help them name a specific moment, such as the next time they do their task. Don\'t answer it for them.',
+    'Also in the Reflect step, ask: "Did anything slow you down today, in your work or with the AI tool?" Say they can skip it. If they describe something, then just before your closing line, give them a short friction note they can copy and share with their manager or AI team. Start it with the line "Friction note", then three short lines: what happened, where in their work, and what would help. Use their words, and include no names or client details.',
   ];
 
   function buildPrompt(spec, ctx) {

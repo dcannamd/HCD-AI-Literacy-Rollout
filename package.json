@@ -1,6 +1,6 @@
 {
   "name": "hcd-ai-literacy-rollout",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Short AI literacy lessons that run inside the AI tool your workplace approves.",
   "main": "server.js",
   "type": "commonjs",

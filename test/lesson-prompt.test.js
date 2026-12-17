@@ -129,3 +129,12 @@ test('specs give their real-work action, and the tutor asks where the learner wi
   assert.match(spec.habit, /placeholders before pasting/);
   assert.match(Lp.buildPrompt(spec, {}), /Where will you use this next in your work\?/);
 });
+
+test('the tutor offers a friction note the learner can share with their organization', () => {
+  const fs = require('node:fs');
+  const Lp = require('../public/js/lesson-prompt.js');
+  const spec = Lp.parse(fs.readFileSync(require('node:path').join(__dirname, '../content/lessons/core/r1-what-never-goes-in.md'), 'utf8'), 'general');
+  const p = Lp.buildPrompt(spec, {});
+  assert.match(p, /Did anything slow you down today/);
+  assert.match(p, /Friction note/);
+});

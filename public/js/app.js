@@ -372,6 +372,53 @@
     status('Downloaded. Share it with your manager and book your check-in.');
   });
 
+  // ---------- Feedback to the course designer ----------
+  // Sent through this app's server to the designer's form; nothing is kept here or there by the app.
+  const fb = $('feedback');
+  const fbStatus = (t, ok) => { $('fb-status').textContent = t; $('fb-status').classList.toggle('ok', !!ok); };
+  const fbCat = () => (fb.querySelector('input[name=fb-cat]:checked') || {}).value || '';
+  function fbContext() {
+    return { session: (state.session && state.session.file || '').replace(/\.md$/, ''), tool: state.tool || '', role: state.role || '', country: state.country || 'US' };
+  }
+  function mailFallback(body) {
+    const c = fbContext();
+    const text = `${body.comment}\n\n(Session: ${c.session || 'none'} · Tool: ${c.tool || 'none'} · Role: ${c.role || 'none'})`;
+    return `mailto:info@danacannamdesign.com?subject=${encodeURIComponent('AI Literacy Tutor feedback: ' + (fb.querySelector('input[name=fb-cat]:checked').parentElement.textContent.trim()))}&body=${encodeURIComponent(text)}`;
+  }
+  document.querySelectorAll('[data-feedback]').forEach((b) => b.addEventListener('click', () => {
+    $('fb-form').reset(); fbStatus('');
+    const pre = fb.querySelector(`input[name=fb-cat][value="${b.dataset.feedback}"]`);
+    if (pre) pre.checked = true;
+    fb.showModal();
+    (pre ? $('fb-comment') : fb.querySelector('input[name=fb-cat]')).focus();
+  }));
+  $('fb-cancel').addEventListener('click', () => fb.close());
+  $('fb-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.assign({ category: fbCat(), comment: $('fb-comment').value.trim(), email: $('fb-email').value.trim() }, fbContext());
+    if (!body.category) return fbStatus('Choose what your feedback is about.');
+    if (body.comment.length < 3) { fbStatus('Add a short comment.'); return $('fb-comment').focus(); }
+    const lines = HCDRedLines.detectRedLines(body.comment, { country: body.country });
+    if (lines.length) {
+      fbStatus(`This looks like real information (${[...new Set(lines.map((l) => l.kind))].join(', ')}). Remove it before sending.`);
+      return $('fb-comment').focus();
+    }
+    $('fb-send').disabled = true; fbStatus('Sending…', true);
+    try {
+      const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { fbStatus('Thank you. Your feedback was sent.', true); setTimeout(() => fb.open && fb.close(), 1800); return; }
+      if (r.status === 400 || r.status === 429) return fbStatus(j.error || 'That didn\'t send. Try again.');
+      // Not set up, or the form couldn't be reached: offer email instead.
+      fbStatus('');
+      $('fb-status').innerHTML = `We couldn't send it from here. <a href="${mailFallback(body)}">Send it by email instead</a>.`;
+    } catch (err) {
+      $('fb-status').innerHTML = `We couldn't send it from here. <a href="${mailFallback(body)}">Send it by email instead</a>.`;
+    } finally {
+      $('fb-send').disabled = false;
+    }
+  });
+
   // Returning learners go straight to their lesson.
   if (state.tool && state.role && state.session && roleOf(state.role)) await renderLesson();
 

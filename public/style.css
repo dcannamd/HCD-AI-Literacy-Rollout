@@ -58,7 +58,7 @@ button.flash { background: var(--ok); border-color: var(--ok); color: #fff; }
 fieldset { border: 0; padding: 0; margin: 0 0 16px; }
 legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
 .field { display: block; font-weight: 600; margin: 16px 0 6px; }
-input[type=text], textarea, select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #bdbdbd; border-radius: 8px; background: #fff; }
+input[type=text], input[type=email], textarea, select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #bdbdbd; border-radius: 8px; background: #fff; }
 input[type=radio] { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: none; }
 .choices { display: grid; gap: 8px; }
 .choices.two { grid-template-columns: 1fr 1fr; }
@@ -70,10 +70,10 @@ input[type=radio] { accent-color: var(--accent); width: 18px; height: 18px; marg
 .locked { background: var(--soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px; }
 
 /* Dialog */
-dialog#setup { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); border: 0; border-radius: 16px; padding: 24px;
+dialog#setup, dialog#feedback { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); border: 0; border-radius: 16px; padding: 24px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
-dialog#setup::backdrop { background: rgba(20, 20, 30, 0.45); }
-dialog#setup h2 { margin-top: 0; }
+dialog#setup::backdrop, dialog#feedback::backdrop { background: rgba(20, 20, 30, 0.45); }
+dialog#setup h2, dialog#feedback h2 { margin-top: 0; }
 .dialog-actions { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 .dialog-actions .spacer { flex: 1; }
 
@@ -165,3 +165,12 @@ input[type=date] { font: inherit; padding: 10px 12px; border: 1px solid #bdbdbd;
 .offer { margin: 24px 0 32px; border-color: var(--accent); }
 .offer h3 { margin: 2px 0 8px; font-size: 1.1rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin: 0; }
+
+/* Feedback */
+.fb-line { margin-top: 4px; }
+.fb-line button.link, .foot button.link { font-weight: 500; font-size: inherit; }
+.foot button.link { color: inherit; }
+.fb-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 520px) { .fb-cats { grid-template-columns: 1fr; } }
+dialog#feedback .field { margin-top: 14px; }
+#fb-status.ok { color: var(--ok); }
