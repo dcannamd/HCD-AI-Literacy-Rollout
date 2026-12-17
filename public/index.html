@@ -24,7 +24,7 @@
         <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link that completes the session and unlocks the next one. Finish your path to get your certificate.</p></div></li>
       </ol>
       <p><button type="button" id="start-btn">Start</button></p>
-      <p class="privacy">No sign-up. Your answers stay in this browser, and nothing is sent to us or to your AI tool unless you paste it there.</p>
+      <p class="privacy">No sign-up. Your answers stay in this browser, and nothing is sent to us or to your AI tool unless you paste it there or send us feedback.</p>
     </section>
 
     <!-- The lesson, once set up -->
@@ -44,6 +44,7 @@
       </details>
 
       <p class="done-line"><span id="done-status" role="status"></span><span id="done-hint" class="hint">When you finish, your tutor gives you a link that completes this session.</span></p>
+      <p class="hint fb-line">Did the tutor get something wrong, or was something confusing? <button type="button" class="link" data-feedback="tutor">Tell the course designer</button></p>
 
       <section aria-labelledby="h-path">
         <h2 id="h-path">Your path <span class="muted" id="path-role"></span></h2>
@@ -74,7 +75,34 @@
       </section>
     </section>
 
-    <footer class="foot"><a href="/privacy">Privacy</a> · <a href="/terms">Terms of use</a></footer>
+    <footer class="foot"><button type="button" class="link" data-feedback="">Send feedback</button> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of use</a></footer>
+
+    <!-- Feedback to the course designer -->
+    <dialog id="feedback" aria-labelledby="fb-title">
+      <form id="fb-form" novalidate>
+        <h2 id="fb-title">Send feedback</h2>
+        <p class="hint">This goes to the course designer, to improve the lessons and the app. For problems with your work or your organization's AI tool, ask your tutor for a friction note at the end of a session and share it with your manager or AI team.</p>
+        <fieldset>
+          <legend>What's it about?</legend>
+          <div class="fb-cats">
+            <label class="choice"><input type="radio" name="fb-cat" value="tutor"> The tutor got something wrong</label>
+            <label class="choice"><input type="radio" name="fb-cat" value="confusing"> Something was confusing</label>
+            <label class="choice"><input type="radio" name="fb-cat" value="bug"> Something didn't work</label>
+            <label class="choice"><input type="radio" name="fb-cat" value="idea"> An idea</label>
+          </div>
+        </fieldset>
+        <label class="field" for="fb-comment">Tell us more <span class="hint">What happened, and in which step. Don't include names or client details.</span></label>
+        <textarea id="fb-comment" rows="4" maxlength="1000"></textarea>
+        <label class="field" for="fb-email">Your email, if you'd like a reply <span class="hint">Optional.</span></label>
+        <input type="email" id="fb-email" maxlength="200" autocomplete="email">
+        <p class="hint">We add your session, AI tool and role so we can find the problem. Not your name, and not your setup answers.</p>
+        <p id="fb-status" class="warn-text" role="status"></p>
+        <div class="dialog-actions">
+          <button type="button" class="link" id="fb-cancel">Cancel</button><span class="spacer"></span>
+          <button type="submit" id="fb-send">Send</button>
+        </div>
+      </form>
+    </dialog>
 
     <!-- Setup: three steps -->
     <dialog id="setup" aria-labelledby="setup-title">
