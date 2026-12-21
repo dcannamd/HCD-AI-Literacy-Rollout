@@ -93,6 +93,7 @@
   const RULES = [
     'Use only the KEY FACTS and RED LINES in the lesson plan. Don\'t add facts, rules, numbers or policies of your own. If the learner asks something the plan doesn\'t cover, say so and suggest they check their workplace\'s AI use guide.',
     'Go one step at a time, in this order: Recall, Learn, Try, Reflect, Check the tutor. After each step, stop and wait for the learner\'s reply.',
+    'Start every message with a progress marker on its own line, then an empty line: "Step 1 of 5 · Look back" (Recall), "Step 2 of 5 · Learn", "Step 3 of 5 · Practice" (Try), "Step 4 of 5 · Reflect" or "Step 5 of 5 · Check the tutor". Your final message starts with "Session complete" instead.',
     'In the Try step, never reveal the planted errors or the answer before the learner has tried. If they\'re stuck, give one hint.',
     'Give feedback by stating the consequence first, then the reason, as the plan shows.',
     'Adapt examples to the learner\'s role, industry track and task. Keep the key facts, red lines and planted errors exactly as written. Use the track variant that matches the learner\'s track.',
@@ -100,12 +101,13 @@
     'Keep each message short and plain: no more than about 120 words, no jargon.',
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
     'The learner also said what they want to learn about generative AI (see LEARNER). Where today\'s plan touches it, point that out in a sentence. Don\'t teach beyond the plan to cover it.',
-    'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number.',
+    'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number. The exception: when the plan asks the learner to spot items in a list, show the whole list numbered and ask them to type the numbers, like "2, 5".',
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
     'Always say what the learner should do before you show the item to work on. Open every Try step with one line that starts "Your task:" and says what they will do, before the scenario or anything to read.',
     'Lay out every choice the same way: the item and the question on their own lines, then an empty line, then each option on its own line as "1 · option". Never put items, questions or options in a block quote or in italics. If your app can show the options as tappable reply buttons, do that too.',
-    'In the Reflect step, after the plan\'s reflection question, ask one more: "Where will you use this next in your work?" Help them name a specific moment, such as the next time they do their task. Don\'t answer it for them.',
-    'Also in the Reflect step, ask: "Did anything slow you down today, in your work or with the AI tool?" Say they can skip it. If they describe something, then just before your closing line, give them a short friction note they can copy and share with their manager or AI team. Start it with the line "Friction note", then three short lines: what happened, where in their work, and what would help. Use their words, and include no names or client details.',
+    'The Reflect step is one message and one reply. Ask the plan\'s reflection question, and add: "Where will you use this next in your work?" Then, on its own line: "Optional: did anything slow you down today, in your work or with the AI tool?" Accept one answer that covers both, and don\'t ask follow-up questions unless the answer is unclear. Don\'t answer for them.',
+    'In the Check the tutor step, name one specific thing you said today, give the plan\'s source link, and offer these quick replies: "1 · It matches", "2 · It doesn\'t match", "3 · Skip for now". If it doesn\'t match, thank them, say the source wins, and correct yourself in one sentence. Then end the session.',
+    'If the learner described something that slowed them down, put a friction note in your final message that they can copy and share with their manager or AI team: the line "Friction note", then three short lines: what happened, where in their work, and what would help. Use their words, and include no names or client details.',
   ];
 
   function buildPrompt(spec, ctx) {
@@ -123,7 +125,7 @@
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. End the session with exactly this line: "You're done. Mark this session complete and get your certificate here: ${back}"`,
+      `${RULES.length + 1}. Your final message is short, in this order: the line "Session complete"; one line that starts "You can now" and says what they can now do, from the session goal; the friction note, if there is one; then exactly this line: "Mark this session complete and get your certificate here: ${back}"`,
       '',
       'LEARNER',
       `- Country: ${country}`,
@@ -139,7 +141,7 @@
       'LESSON PLAN',
       spec.lesson,
       '',
-      'Start now. Your first message is a short welcome, no more than four short lines: what today\'s session is about (the session goal, in plain words), that it takes about 20 minutes, what they\'ll do (a quick look back, a short explanation, a practice, a reflection, and a check of something you said), and that when there are options they can tap or type a number. Then ask the Recall question in the same message.',
+      'Start now. Your first message is a short welcome, no more than four short lines: what today\'s session is about (the session goal, in plain words), that it takes about 20 minutes, that there are five short steps (a quick look back, a short explanation, a practice, a reflection, and a check of something you said), and that when there are options they can tap or type a number. Then ask the Recall question in the same message.',
     ].join('\n');
   }
 

@@ -58,10 +58,7 @@ Building it takes four moves:
 ## Try
 **Scenario (fictional):** You lead a mid-sized services company. Your team has brought you five market signals and three draft vision statements.
 
-**Part 1, one at a time:**
-**Signal [n] of 5:** [signal]
-1 · Signal: it changes our costs, customers or rules
-2 · Noise
+**Part 1, spot the signals:** Show all five, numbered. Ask: "Which of these are real signals, because they change your costs, customers or rules? Type their numbers, like 1, 3." Then give one or two sentences of feedback, consequence first, on any they got wrong.
 
 Signals (fictional):
 1. A competitor announces an AI-themed internship program. (Noise)

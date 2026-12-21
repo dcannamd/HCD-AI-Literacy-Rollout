@@ -57,10 +57,7 @@ Turn each showstopper into a measurable requirement (F3). Then govern by gates, 
 ## Try
 **Scenario (fictional):** Your company plans to roll out an AI assistant to 2,000 staff next quarter. Your team lists six open issues.
 
-**Part 1, one at a time:**
-**Issue [n] of 6:** [issue]
-1 · Showstopper: fix before rollout
-2 · Can wait
+**Part 1, spot the showstoppers:** Show all six, numbered. Ask: "Which of these are showstoppers you must fix before rollout? Type their numbers, like 1, 4." Then give one or two sentences of feedback, consequence first, on any they got wrong.
 
 Issues (fictional):
 1. Ten years of shared files have never been labelled; the assistant could surface salary spreadsheets. (Showstopper: data)
@@ -70,7 +67,7 @@ Issues (fictional):
 5. Training videos aren't recorded yet; live sessions are booked instead. (Can wait)
 6. Some staff would prefer a different AI tool. (Can wait: the team agreement handles it)
 
-After the six, ask the executive to name a role to own each showstopper (for example, the data owner or CIO, the security lead or CISO, the CEO or executive sponsor).
+Then ask the executive to name a role to own each showstopper (for example, the data owner or CIO, the security lead or CISO, the CEO or executive sponsor).
 
 **Part 2:**
 **Which gate criterion should end the pilot?**

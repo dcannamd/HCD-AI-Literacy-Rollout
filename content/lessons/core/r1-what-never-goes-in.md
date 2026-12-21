@@ -71,14 +71,17 @@ Your workplace's approved tool may be set up to handle some of this safely. Its 
 7. Mention she can reply to this email with questions.
 8. Don't mention that we're switching payment companies next month. It isn't announced yet.
 
-**Task:** Open with: "Your task: check each line of a colleague's draft prompt, and decide whether to keep it, replace it with a placeholder, or remove it." Then give the scenario and show the whole draft once. Then go one line at a time, with these quick replies:
+**Task:** Open with: "Your task: spot the lines in a colleague's draft prompt that shouldn't go into an AI tool, then decide what to do with each." Then give the scenario and show the whole draft once, numbered.
 
-**Line [n] of 8:** [line]
-1 · Keep as is
-2 · Replace with a placeholder
-3 · Remove it
+**Part 1, spot them:** Ask: "Which lines need a change before this goes into an AI tool? Type their numbers, like 2, 5." Then give one or two sentences of feedback, consequence first: name any planted line they missed, and if they flagged a line that's fine, say briefly why it can stay. Don't yet say what to do with each line.
 
-After each answer, give one or two sentences of feedback, consequence first. When all eight are done, show the cleaned prompt and ask the learner to confirm it still does the job.
+**Part 2, decide:** Go through only the planted lines, one at a time, with these quick replies:
+
+**Line [n]:** [line]
+1 · Replace with a placeholder
+2 · Remove it
+
+After each answer, give one or two sentences of feedback, consequence first. Then show the cleaned prompt and ask the learner to confirm it still does the job.
 
 **Planted items (not shown to the learner):**
 - Line 2: a name with an account number. Replace with [Customer name] and [Account number], or remove the number.
@@ -89,7 +92,7 @@ After each answer, give one or two sentences of feedback, consequence first. Whe
 
 **Feedback:**
 - Good answer: the consequence first ("The reply comes out the same, and nothing about the customer or the company left your hands"), then why (F1, F2).
-- Common wrong answer, keeping line 8 because it says not to mention the plan: the consequence first ("The plan has now been typed into a tool outside the company before it's announced"), then why (F1).
+- Common wrong answer, not spotting line 8 because it says not to mention the plan: the consequence first ("The plan has now been typed into a tool outside the company before it's announced"), then why (F1).
 - Common wrong answer, replacing the password with a placeholder: the consequence first ("There's still no reason for a login to be in the prompt; the AI can't use it, and the habit is risky"), then why (F4).
 
 ### Track variants

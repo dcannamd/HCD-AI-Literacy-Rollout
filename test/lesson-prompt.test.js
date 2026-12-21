@@ -109,7 +109,7 @@ test('every Try step opens with a "Your task:" line', () => {
   const spec = L.parse(fs.readFileSync(path.join(dir, 'r1-what-never-goes-in.md'), 'utf8'));
   const prompt = L.buildPrompt(spec, {});
   assert.match(prompt, /Open every Try step with one line that starts "Your task:"/);
-  assert.match(prompt, /Your task: check each line of a colleague's draft prompt/);
+  assert.match(prompt, /Your task: spot the lines in a colleague's draft prompt/);
 });
 
 test('the tutor opens with a short welcome built on the session goal, and knows the learner\'s industry and interest', () => {
@@ -135,6 +135,16 @@ test('the tutor offers a friction note the learner can share with their organiza
   const Lp = require('../public/js/lesson-prompt.js');
   const spec = Lp.parse(fs.readFileSync(require('node:path').join(__dirname, '../content/lessons/core/r1-what-never-goes-in.md'), 'utf8'), 'general');
   const p = Lp.buildPrompt(spec, {});
-  assert.match(p, /Did anything slow you down today/);
+  assert.match(p, /did anything slow you down today/i);
   assert.match(p, /Friction note/);
+});
+
+test('sessions show progress, keep reflection to one reply, and end clearly', () => {
+  const p = L.buildPrompt(L.parse(fs.readFileSync(path.join(dir, 'r1-what-never-goes-in.md'), 'utf8')), { doneUrl: 'https://example.org/?done=r1' });
+  assert.match(p, /Step 3 of 5 · Practice/);
+  assert.match(p, /The Reflect step is one message and one reply/);
+  assert.match(p, /1 · It matches/);
+  assert.match(p, /"Session complete"; one line that starts "You can now"/);
+  assert.match(p, /Mark this session complete and get your certificate here: https:\/\/example\.org\/\?done=r1/);
+  assert.match(p, /Type their numbers, like 2, 5/, 'the first lesson spots risky lines first');
 });
