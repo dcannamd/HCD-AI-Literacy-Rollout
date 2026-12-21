@@ -2,7 +2,7 @@
 id: core-d1
 module: "Direct AI effectively"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Give AI a goal, context, source and expectations when asking for a draft"
 objective:

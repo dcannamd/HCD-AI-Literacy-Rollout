@@ -2,7 +2,7 @@
 id: core-m0-leaders
 module: "0. For leaders"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Check AI-assisted work before it goes to a decision, and send it back or escalate when needed"
 objective:

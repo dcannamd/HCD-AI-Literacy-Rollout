@@ -1,6 +1,6 @@
 # Lesson specs
 
-Each file in this folder is one 20-minute session, written once by the course designer and delivered by the learner's own approved generative AI tool (Claude, ChatGPT, Microsoft Copilot or Google Gemini).
+Each file in this folder is one 15-minute session, written once by the course designer and delivered by the learner's own approved generative AI tool (Claude, ChatGPT, Microsoft Copilot or Google Gemini).
 
 **The rule that holds everything together:** the designer writes the lesson; the AI only delivers it. The AI may adapt examples to the learner's role and task, coach, and give feedback. It may not add facts, rules, numbers or red lines that are not in the spec.
 

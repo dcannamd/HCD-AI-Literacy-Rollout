@@ -2,7 +2,7 @@
 id: core-c1
 module: "Talk openly about AI"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Talk openly with the team about AI, including worries about jobs"
 objective:

@@ -2,7 +2,7 @@
 id: core-e2
 module: "Prioritize AI initiatives"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Weigh value and feasibility before funding an AI initiative"
 objective:

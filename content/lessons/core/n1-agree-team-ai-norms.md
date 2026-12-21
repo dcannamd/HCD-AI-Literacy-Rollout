@@ -2,7 +2,7 @@
 id: core-n1
 module: "Set team norms for AI"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Keep the team's AI agreement in use, and update it when tools or rules change"
 objective:

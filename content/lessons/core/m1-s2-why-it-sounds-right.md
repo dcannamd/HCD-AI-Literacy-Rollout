@@ -2,7 +2,7 @@
 id: core-m1-s2
 module: "1. What generative AI is, and isn't"
 session: "2 of 2"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Check AI drafts against the source before anyone relies on them"
 objective:
