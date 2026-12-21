@@ -2,7 +2,7 @@
 id: core-e1
 module: "Set your AI north star"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Tie each AI investment to one measured business outcome"
 objective:

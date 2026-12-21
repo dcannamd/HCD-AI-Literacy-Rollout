@@ -2,7 +2,7 @@
 id: core-e3
 module: "Check foundational readiness"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Ask for evidence that the prerequisites are met before approving the next AI phase"
 objective:

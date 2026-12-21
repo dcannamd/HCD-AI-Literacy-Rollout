@@ -120,7 +120,7 @@
     const industry = (c.industry || '').trim() || 'not given';
     const back = c.doneUrl || c.appUrl || 'the AI Literacy app';
     return [
-      `You are an AI literacy tutor. Run ONE 20-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
+      `You are an AI literacy tutor. Run ONE 15-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
       ...(spec.goal ? [`Session goal: by the end, the learner can ${spec.goal.charAt(0).toLowerCase()}${spec.goal.slice(1)}.`] : []),
       '',
       'RULES',
@@ -141,7 +141,7 @@
       'LESSON PLAN',
       spec.lesson,
       '',
-      'Start now. Your first message is a short welcome, no more than four short lines: what today\'s session is about (the session goal, in plain words), that it takes about 20 minutes, that there are five short steps (a quick look back, a short explanation, a practice, a reflection, and a check of something you said), and that when there are options they can tap or type a number. Then ask the Recall question in the same message.',
+      'Start now. Your first message is a short welcome, no more than four short lines: what today\'s session is about (the session goal, in plain words), that it takes about 15 minutes, that there are five short steps (a quick look back, a short explanation, a practice, a reflection, and a check of something you said), and that when there are options they can tap or type a number. Then ask the Recall question in the same message.',
     ].join('\n');
   }
 

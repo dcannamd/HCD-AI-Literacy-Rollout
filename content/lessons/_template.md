@@ -2,7 +2,7 @@
 id: core-00
 module: "0. Module name"
 session: "1 of 2"
-minutes: 20
+minutes: 15
 status: draft
 objective:
   action: "The job action this session serves"

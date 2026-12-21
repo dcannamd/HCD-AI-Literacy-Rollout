@@ -2,7 +2,7 @@
 id: core-x1
 module: "Extra: images"
 session: "1 of 1"
-minutes: 20
+minutes: 15
 status: draft, for expert review
 habit: "Check image requests against the red lines, and label images made with AI"
 objective:
