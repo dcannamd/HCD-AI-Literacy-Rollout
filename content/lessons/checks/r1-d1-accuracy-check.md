@@ -126,3 +126,26 @@ Fictional: every request, person, product and event in the lesson.
 |---|---|---|---|
 | X1-C2 | NIST wording paraphrased from a summary; confirm against the PDF | | |
 | X1-C6 | Program rule built on F2, no single source | | |
+
+## x2: Oversee AI agents
+
+Trace run on Dec. 23, 2026, draft version 1.
+
+| Claim | Fact | Source and place | Quote | Status |
+|---|---|---|---|---|
+| X2-C1 | F1 | S18, section 2, "What is agentic AI?" | "systems composed of one or multiple coordinated AI agents" that break down tasks and use external tools | Traced (paraphrased) |
+| X2-C2 | F2 | S18, section 5, "Build in resourced human checkpoints"; S19, prevention | "a review/confirmation step in the design" (S18); "fails to independently verify and approve high-impact actions" (S19, a cause) | Traced |
+| X2-C3 | F3 | S18, section 4, bounded autonomy, and 5(b); S19, prevention | "tight, explicit parameters that limit data, tools, permissions and scope"; "read-only by default" (S18) | Traced |
+| X2-C4 | F4 | S18, section 4 and 5(f) | "Accountability always ultimately rests with the designated human owner" | Traced |
+| X2-C5 | F5 | S18, 5(c) and 5(j) | "how issues are escalated and to whom"; "pause and disable mechanism" | Traced |
+| X2-C6 | F6 | S18, 5(g); S19, prevention | "Keep logs of tools used, actions taken, approvals given" (S18); logging and monitoring "will not prevent Excessive Agency, but can limit the level of damage caused" (S19) | Traced |
+| X2-C7 | F7 | S19, root causes | "excessive functionality"; "excessive permissions"; "excessive autonomy" | Traced (paraphrased in plain words) |
+| X2-C8 | Learn: "On its own: reading, summarizing and drafting" | S18, S19 | Read-only by default and approval for actions that change state imply that low-impact, reversible actions can run alone | Traced in principle: flag |
+
+Fictional: the team, the agent, the clients, the refund, the members, the policy and the beneficiary request.
+
+### Flags for the expert
+| Flag | Question | Decision | Date |
+|---|---|---|---|
+| X2-C8 | The "on its own" group is the program's reading of the sources: confirm it fits your clients | | |
+| X2 criterion | Proposed criterion (5 of 6, both high-impact actions, an escalation named) | | |

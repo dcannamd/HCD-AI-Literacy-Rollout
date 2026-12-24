@@ -21,6 +21,8 @@ Only these sources count when tracing a fact in a lesson. What an AI tool says, 
 | S15 | Provenance signals (Content Credentials, SynthID) in OpenAI-generated content | OpenAI Help Center | Current web version, read Dec. 14, 2026 | https://help.openai.com/en/articles/8912793 |
 | S16 | Verify AI-generated images, videos, and audio; Manage watermark settings in Gemini Apps | Google Gemini Help | Current web versions, read Dec. 14, 2026 | https://support.google.com/gemini/answer/16722517 ; https://support.google.com/gemini/answer/17405358 |
 | S17 | Frequently asked questions about Create in the Microsoft 365 Copilot app | Microsoft Support | Current web version, read Dec. 14, 2026 | https://support.microsoft.com/en-us/microsoft-365-copilot/frequently-asked-questions-about-create-in-the-microsoft-365-copilot-app |
+| S18 | Guide on the Use of Agentic Artificial Intelligence | Treasury Board of Canada Secretariat | Issued May 22, 2026, modified Sept. 15, 2026; read Dec. 23, 2026 | https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-agentic-artificial-antelligence.html |
+| S19 | LLM06:2025 Excessive Agency (OWASP Top 10 for LLM Applications) | OWASP Gen AI Security Project | 2025 edition; read Dec. 23, 2026 | https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ |
 
 S1 is written for federal public servants, and S3 for organizations in Canada. S5 to S7 are US sources, used only on the US insurance tracks. Lessons use them for how generative AI behaves and for good practice, not as the law that applies to a client. Each client's own rules come from their one-page AI use guide.
 
