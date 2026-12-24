@@ -68,7 +68,7 @@ test('the industry list has 15 choices, and each maps to a lesson version and a 
 
 test('extra sessions sit outside the paths: hidden for tools that cannot do them, and not on the certificate', () => {
   assert.ok(P.sessionFiles(paths).includes('x1-create-images-responsibly.md'));
-  assert.strictEqual(P.extrasFor(paths, 'claude').length, 0);
-  assert.strictEqual(P.extrasFor(paths, 'gemini').length, 1);
+  assert.strictEqual(P.extrasFor(paths, 'claude').length, 1, 'only the agents extra shows for Claude');
+  assert.strictEqual(P.extrasFor(paths, 'gemini').length, 2);
   paths.roles.forEach((r) => assert.ok(!Object.keys(P.sessionStates(paths, r.id, {})).includes('x1-create-images-responsibly.md'), `${r.id} path includes the extra`));
 });

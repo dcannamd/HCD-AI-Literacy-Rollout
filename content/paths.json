@@ -177,6 +177,11 @@
         "claude"
       ],
       "blurb": "Extra session: open any time, not part of your certificate."
+    },
+    {
+      "label": "Oversee AI agents",
+      "file": "x2-oversee-ai-agents.md",
+      "blurb": "Extra session: open any time, not part of your certificate."
     }
   ]
 }
