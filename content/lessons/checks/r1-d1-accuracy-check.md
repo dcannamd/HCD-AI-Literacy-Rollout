@@ -140,12 +140,12 @@ Trace run on Dec. 23, 2026, draft version 1.
 | X2-C5 | F5 | S18, 5(c) and 5(j) | "how issues are escalated and to whom"; "pause and disable mechanism" | Traced |
 | X2-C6 | F6 | S18, 5(g); S19, prevention | "Keep logs of tools used, actions taken, approvals given" (S18); logging and monitoring "will not prevent Excessive Agency, but can limit the level of damage caused" (S19) | Traced |
 | X2-C7 | F7 | S19, root causes | "excessive functionality"; "excessive permissions"; "excessive autonomy" | Traced (paraphrased in plain words) |
-| X2-C8 | Learn: "On its own: reading, summarizing and drafting" | S18, S19 | Read-only by default and approval for actions that change state imply that low-impact, reversible actions can run alone | Traced in principle: flag |
+| X2-C8 | Learn: "On its own: reading, summarizing and drafting" | S18, S19 | Read-only by default and approval for actions that change state imply that low-impact, reversible actions can run alone | Traced in principle; confirmed by the expert |
 
 Fictional: the team, the agent, the clients, the refund, the members, the policy and the beneficiary request.
 
 ### Flags for the expert
 | Flag | Question | Decision | Date |
 |---|---|---|---|
-| X2-C8 | The "on its own" group is the program's reading of the sources: confirm it fits your clients | | |
-| X2 criterion | Proposed criterion (5 of 6, both high-impact actions, an escalation named) | | |
+| X2-C8 | The "on its own" group is the program's reading of the sources: confirm it fits your clients | Confirmed by Dana: keep | Dec. 23, 2026 |
+| X2 criterion | Proposed criterion (5 of 6, both high-impact actions, an escalation named) | Agreed by Dana; still marked for each client sponsor to agree | Dec. 23, 2026 |
