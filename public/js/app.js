@@ -374,12 +374,28 @@
   });
 
   // ---------- Prompt kit (unlocks with the certificate) ----------
-  function renderKit(ready) {
+  // Team prompts, when the company link names a team the course designer set up.
+  let team = null;
+  async function loadTeam() {
+    if (team !== null || !org.team) return team;
+    try {
+      const r = await fetch(`/clients/${encodeURIComponent(org.team)}.json`);
+      team = r.ok ? await r.json() : {};
+    } catch (e) { team = {}; }
+    return team;
+  }
+  async function renderKit(ready) {
+    await loadTeam();
     const preview = ready ? HCDKit.kitRows(state, paths) : HCDKit.kitRows(Object.assign({}, state, { done: Object.fromEntries(Object.keys(statesNow()).map((f) => [f, true])) }), paths);
+    const mine = HCDKit.teamRows(team);
+    const n = preview.length + mine.length;
+    const from = mine.length ? 'your sessions and your team' : 'your sessions';
     $('kit-lead').textContent = ready
-      ? `Your ${preview.length} starter prompts, filled in with your task, plus space to save your own and next steps for going further.`
-      : `Finish your path to unlock ${preview.length} ready-to-use prompts from your sessions, filled in with your task, plus space to save your own and next steps for going further.`;
-    $('kit-list').innerHTML = preview.map((r) => `<li><strong>${esc(r.name)}</strong> <span class="hint">${esc(r.purpose)}</span></li>`).join('');
+      ? `Your ${n} prompts from ${from}, plus space to save your own and next steps for going further.`
+      : `Finish your path to unlock ${n} ready-to-use prompts from ${from}, plus space to save your own and next steps for going further.`;
+    const li = (r) => `<li><strong>${esc(r.name)}</strong> <span class="hint">${esc(r.purpose)}</span></li>`;
+    $('kit-list').innerHTML = preview.map(li).join('')
+      + (mine.length ? `<li class="kit-group">From your team${org.name ? ` at ${esc(org.name)}` : ''}</li>${mine.map(li).join('')}` : '');
     $('kit-list').classList.toggle('locked', !ready);
     $('kit-csv-btn').disabled = !ready;
     $('kit-md-btn').disabled = !ready;
@@ -391,15 +407,16 @@
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  const kitOpts = () => ({ toolLabel: L.TOOLS[state.tool].label, actions });
-  $('kit-csv-btn').addEventListener('click', () => {
+  const kitOpts = () => ({ toolLabel: L.TOOLS[state.tool].label, actions, team, orgName: org.name });
+  $('kit-csv-btn').addEventListener('click', async () => {
     if (!pathComplete(certData())) return;
+    await loadTeam();
     download(HCDKit.buildCsv(state, paths, kitOpts()), 'ai-prompt-kit.csv', 'text/csv;charset=utf-8');
     $('kit-status').textContent = 'Downloaded your prompt table.';
   });
   $('kit-md-btn').addEventListener('click', async () => {
     if (!pathComplete(certData())) return;
-    await loadActions();
+    await Promise.all([loadActions(), loadTeam()]);
     download(HCDKit.buildGuide(state, paths, kitOpts()), 'ai-prompt-kit-guide.md', 'text/markdown;charset=utf-8');
     $('kit-status').textContent = 'Downloaded your next-steps guide.';
   });

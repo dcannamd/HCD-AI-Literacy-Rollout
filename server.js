@@ -36,6 +36,8 @@ app.use(express.static(PUBLIC_DIR));
 app.get('/vendor/jspdf.umd.min.js', (req, res) => res.sendFile(require.resolve('jspdf/dist/jspdf.umd.min.js')));
 // Lesson specs and role paths are read-only content, written by the course designer.
 app.use('/lesson-specs', express.static(path.join(__dirname, 'content', 'lessons')));
+// Team prompts for each client, reviewed by the course designer (content/clients/<team>.json).
+app.use('/clients', express.static(path.join(__dirname, 'content', 'clients'), { extensions: false, index: false }));
 app.get('/paths.json', (req, res) => res.sendFile(path.join(__dirname, 'content', 'paths.json')));
 
 // Admins make a company link here.

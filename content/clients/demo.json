@@ -1,0 +1,21 @@
+{
+  "name": "Demo Insurance Co",
+  "reviewed": "2026-12-27",
+  "prompts": [
+    {
+      "name": "Plain-language claim update",
+      "purpose": "Explain where a claim stands to a plan member, without jargon",
+      "prompt": "Rewrite this claim update for a plan member in plain language, at about a grade 8 reading level. Keep every date, amount and next step exactly as written, and don't add anything. Use placeholders for names. Update: [paste update with placeholders]"
+    },
+    {
+      "name": "Summarize a policy change for the team",
+      "purpose": "Turn a policy or process change into a short team briefing",
+      "prompt": "Summarize this policy change for our team in five bullet points: what changed, who it affects, when it starts, what we do differently, and who to ask. Use only the text below, and say if something isn't covered. Change: [paste the approved policy text]"
+    },
+    {
+      "name": "Check a broker email before sending",
+      "purpose": "Catch missing details and unclear wording before an email goes out",
+      "prompt": "Review this draft email to a broker. List anything unclear, any question it doesn't answer, and any promise we shouldn't make. Don't rewrite it; just list the issues. Draft: [paste draft with placeholders]"
+    }
+  ]
+}

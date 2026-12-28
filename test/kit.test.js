@@ -43,3 +43,30 @@ test('the guide lists starter prompts, the plan, and next steps', () => {
   assert.match(md, /Check-in with your manager: 2027-01-26/);
   ['Keep your prompts easy to find', 'A small challenge each week', 'Before you set up a simple agent', 'Before you connect documents to AI'].forEach((h) => assert.match(md, new RegExp(`## ${h}`)));
 });
+
+test('team prompts from a company link join the kit, tagged team', () => {
+  const team = { prompts: [{ name: 'Team prompt', purpose: 'Do a team thing', prompt: 'Help with [X]' }, { name: 'No prompt' }] };
+  const state = { role: 'frontline', done: { 'r1-what-never-goes-in.md': true } };
+  const csv = K.buildCsv(state, paths, { toolLabel: 'ChatGPT', team });
+  assert.match(csv, /Team prompt,Do a team thing,Help with \[X\],From your team,ChatGPT,team/);
+  assert.ok(!csv.includes('No prompt'), 'incomplete team prompts are skipped');
+  const md = K.buildGuide(state, paths, { team, orgName: 'North Co' });
+  assert.match(md, /## From your team at North Co/);
+  assert.match(md, /with 2 prompts from your sessions and your team/);
+});
+
+test('every client prompt file is complete and has no real personal details', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const { detectRedLines } = require('../public/js/redlines.js');
+  const dir = path.join(__dirname, '..', 'content', 'clients');
+  fs.readdirSync(dir).filter((f) => f.endsWith('.json')).forEach((f) => {
+    assert.match(f, /^[a-z0-9-]{1,40}\.json$/, `${f}: team codes are lowercase letters, numbers and dashes`);
+    const c = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    assert.ok(c.prompts.length, `${f}: no prompts`);
+    c.prompts.forEach((p) => {
+      assert.ok(p.name && p.purpose && p.prompt, `${f}: incomplete prompt`);
+      assert.deepStrictEqual(detectRedLines(`${p.name} ${p.purpose} ${p.prompt}`), [], `${f}: ${p.name} has real details`);
+    });
+  });
+});

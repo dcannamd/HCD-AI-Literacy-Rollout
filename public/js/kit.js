@@ -20,6 +20,12 @@
     return out;
   }
 
+  // The team's prompts, from the client file the company link names.
+  function teamRows(team) {
+    return ((team && team.prompts) || []).filter((k) => k && k.name && k.prompt)
+      .map((k) => ({ name: k.name, purpose: k.purpose || '', prompt: k.prompt, session: 'From your team', team: true }));
+  }
+
   // The starter prompts for the sessions the learner finished, with their task filled in.
   function kitRows(state, paths) {
     const task = (state.task || '').trim() || '[your task]';
@@ -42,8 +48,8 @@
   function buildCsv(state, paths, opts) {
     const tool = (opts && opts.toolLabel) || '';
     const lines = [COLUMNS.map(cell).join(',')];
-    kitRows(state, paths).forEach((r) => {
-      lines.push([r.name, r.purpose, r.prompt, r.session, tool, 'starter', '', '', ''].map(cell).join(','));
+    kitRows(state, paths).concat(teamRows(opts && opts.team)).forEach((r) => {
+      lines.push([r.name, r.purpose, r.prompt, r.session, tool, r.team ? 'team' : 'starter', '', '', ''].map(cell).join(','));
     });
     for (let i = 0; i < BLANK_ROWS; i += 1) lines.push(['', '', '', '', tool, '', '', '', ''].map(cell).join(','));
     // A byte-order mark so Excel reads accents and dashes correctly.
@@ -55,6 +61,8 @@
     const tool = o.toolLabel || 'your AI tool';
     const name = (state.name || '').trim();
     const rows = kitRows(state, paths);
+    const team = teamRows(o.team);
+    const all = rows.length + team.length;
     const items = (state.plan && state.plan.items) || [];
     const actions = o.actions || {};
     const habits = items.filter((it) => actions[it.file] && (it.when || '').trim());
@@ -65,7 +73,7 @@
     L.push('');
     L.push('## What\'s in your kit');
     L.push('');
-    L.push(`- **ai-prompt-kit.csv**: your prompt table, with ${rows.length} starter prompt${rows.length === 1 ? '' : 's'} from your sessions and empty rows for your own. Open it in Excel or Google Sheets, or import it into Notion as a database.`);
+    L.push(`- **ai-prompt-kit.csv**: your prompt table, with ${all} prompt${all === 1 ? '' : 's'} from your sessions${team.length ? ' and your team' : ''} and empty rows for your own. Open it in Excel or Google Sheets, or import it into Notion as a database.`);
     L.push('- **This guide**: how to keep your prompts organized, small weekly challenges, and checklists for agents and connected documents. It opens in Notion, or any text editor, and you can paste it into Word.');
     L.push('');
     L.push('Before you use a starter prompt, replace anything in [square brackets] with made-up or approved details.');
@@ -75,6 +83,14 @@
     rows.forEach((r) => { L.push(`- **${r.name}** (${r.session}): ${r.purpose}.`); });
     if (!rows.length) L.push('- Your starter prompts appear here once you finish your sessions.');
     L.push('');
+    if (team.length) {
+      L.push(`## From your team${o.orgName ? ` at ${o.orgName}` : ''}`);
+      L.push('');
+      L.push('Prompts your team uses and has approved. They\'re in your table, tagged "team".');
+      L.push('');
+      team.forEach((r) => { L.push(`- **${r.name}**${r.purpose ? `: ${r.purpose}.` : ''}`); });
+      L.push('');
+    }
     if (habits.length) {
       L.push('## Your plan');
       L.push('');
@@ -129,7 +145,7 @@
     return L.join('\n');
   }
 
-  const api = { COLUMNS, finishedSessions, kitRows, buildCsv, buildGuide, cell };
+  const api = { COLUMNS, finishedSessions, kitRows, teamRows, buildCsv, buildGuide, cell };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDKit = api;
 })(typeof window !== 'undefined' ? window : this);
