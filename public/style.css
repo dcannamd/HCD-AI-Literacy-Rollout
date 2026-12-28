@@ -174,3 +174,10 @@ input[type=date] { font: inherit; padding: 10px 12px; border: 1px solid #bdbdbd;
 @media (max-width: 520px) { .fb-cats { grid-template-columns: 1fr; } }
 dialog#feedback .field { margin-top: 14px; }
 #fb-status.ok { color: var(--ok); }
+
+/* Prompt kit */
+.kit { border-top: 1px solid #e0e0e0; margin-top: 20px; padding-top: 4px; }
+.kit-list { list-style: none; padding: 0; margin: 8px 0 12px; }
+.kit-list li { padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.kit-list li .hint { display: block; }
+.kit-list.locked li strong::before { content: "\1F512\00A0"; font-weight: normal; }
