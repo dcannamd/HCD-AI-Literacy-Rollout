@@ -37,16 +37,16 @@ test('the first open session skips finished ones', () => {
   assert.notStrictEqual(first.file, next.file);
 });
 
-test('sessions open in order: done ones, then the next one; the rest are locked', () => {
+test('every session is open; the first unfinished one is suggested', () => {
   const first = P.firstOpenSession(paths, 'manager', {});
   let st = P.sessionStates(paths, 'manager', {});
   const files = Object.keys(st);
   assert.strictEqual(st[files[0]], 'next');
-  assert.ok(files.slice(1).every((f) => st[f] === 'locked'));
+  assert.ok(files.slice(1).every((f) => st[f] === 'open'), 'nothing is locked');
   st = P.sessionStates(paths, 'manager', { [first.file]: '2026-12-14T00:00:00Z' });
   assert.strictEqual(st[files[0]], 'done');
   assert.strictEqual(st[files[1]], 'next');
-  assert.strictEqual(st[files[2]], 'locked');
+  assert.strictEqual(st[files[2]], 'open');
 });
 
 test('the typed industry picks the closest lesson track', () => {
@@ -78,4 +78,14 @@ test('company links carry a team code, and ignore unsafe ones', () => {
   assert.strictEqual(P.readOrgLink('?team=acme-claims').team, 'acme-claims');
   assert.strictEqual(P.readOrgLink('?team=../secret'), null);
   assert.match(P.makeOrgLink('https://x/', { team: 'acme', name: 'Acme' }), /team=acme&org=Acme/);
+});
+
+test('sessions can be finished out of order, and the path still needs every one', () => {
+  const P = require('../public/js/paths.js');
+  const files = Object.keys(P.sessionStates(paths, 'manager', {}));
+  const last = files[files.length - 1];
+  const st = P.sessionStates(paths, 'manager', { [last]: true });
+  assert.strictEqual(st[last], 'done');
+  assert.strictEqual(st[files[0]], 'next', 'the first unfinished one is still suggested');
+  assert.ok(Object.values(st).filter((v) => v === 'done').length < files.length, 'one done is not the whole path');
 });

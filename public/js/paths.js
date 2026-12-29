@@ -111,7 +111,7 @@
       if (!s.file) return;
       if (d[s.file]) out[s.file] = 'done';
       else if (open) { out[s.file] = 'next'; open = false; }
-      else out[s.file] = 'locked';
+      else out[s.file] = 'open';
     }));
     return out;
   }

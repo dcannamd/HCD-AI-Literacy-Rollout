@@ -19,9 +19,9 @@
       <h1>Innovative AI strategies to support you and your team</h1>
       <p class="lead">Short lessons, about 15 minutes each, inside the AI tool your workplace already uses. It becomes your tutor, with examples from your own work.</p>
       <ol class="how">
-        <li><span class="num">1</span><div><strong>Pick your tool</strong><p>Copilot, ChatGPT, Gemini or Claude, whichever your workplace approves, and where you work.</p></div></li>
+        <li><span class="num">1</span><div><strong>Pick your tool</strong><p>Copilot, ChatGPT, Gemini or Claude, whichever your workplace approves. Say how much you use AI now, so your tutor matches your pace.</p></div></li>
         <li><span class="num">2</span><div><strong>Tell us about your work</strong><p>Your role and industry, one task you do often, and what you'd like to learn. Your path fits your role.</p></div></li>
-        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link that completes the session and unlocks the next one. Finish your path to get your certificate and your prompt kit: ready-to-use prompts from every session, to keep and build on.</p></div></li>
+        <li><span class="num">3</span><div><strong>Learn inside your AI tool</strong><p>Copy the lesson, paste it into a new chat, and your tool tutors you step by step. At the end, it gives you a link that marks the session complete. Take your sessions in any order; finish them all to get your certificate and your prompt kit: ready-to-use prompts from every session, to keep and build on.</p></div></li>
       </ol>
       <p><button type="button" id="start-btn">Start</button></p>
       <p class="privacy">No sign-up. Your answers stay in this browser, and nothing is sent to us or to your AI tool unless you paste it there or send us feedback.</p>
@@ -48,6 +48,7 @@
 
       <section aria-labelledby="h-path">
         <h2 id="h-path">Your path <span class="muted" id="path-role"></span></h2>
+        <p class="hint">Take your sessions in any order. Finish them all to unlock your certificate and prompt kit.</p>
         <div id="path-list" class="path"></div>
         <div id="extras" class="path extras"></div>
         <p class="row"><button type="button" class="link" id="change-btn">Change your setup</button> <button type="button" class="link" id="reset-btn">Start over</button></p>
@@ -118,11 +119,19 @@
         <p class="eyebrow" id="setup-step"></p>
 
         <div data-step="1">
-          <h2 id="setup-title">Your tool</h2>
+          <h2 id="setup-title">You and AI</h2>
           <div id="tool-locked" class="locked" hidden></div>
           <fieldset id="tool-pick">
             <legend>Which AI tool does your workplace approve? <span class="hint">Use your work account, not a personal one.</span></legend>
             <div id="tool-options" class="choices two"></div>
+          </fieldset>
+          <fieldset id="experience-pick">
+            <legend>How much do you use AI tools now? <span class="hint">Your tutor matches its pace to you. Everyone covers the same content.</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="experience" value="new"> New to it <span class="hint">I rarely or never use them</span></label>
+              <label class="choice"><input type="radio" name="experience" value="some"> Sometimes <span class="hint">I've tried them for a few tasks</span></label>
+              <label class="choice"><input type="radio" name="experience" value="daily"> Most days <span class="hint">They're part of my work</span></label>
+            </div>
           </fieldset>
           <div id="country-locked" class="locked" hidden></div>
           <fieldset id="country-pick">
