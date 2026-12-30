@@ -5,6 +5,7 @@
     const link = HCDPaths.makeOrgLink(`${location.origin}/`, {
       tool: $('tool').value, country: $('country').value,
       industry: $('industry').value === 'general' ? '' : $('industry').value, name: $('org').value,
+      team: $('team').value.trim().toLowerCase(),
     });
     $('link').value = link; $('try-link').href = link;
   }

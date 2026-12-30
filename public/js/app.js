@@ -213,7 +213,7 @@
     // Extra sessions: open any time, not part of the path or the certificate.
     const extras = P.extrasFor(paths, state.tool);
     $('extras').hidden = !extras.length;
-    $('extras').innerHTML = extras.length ? `<h3 class="topic-h">Extra sessions <span class="hint">Open any time. Not part of your certificate.</span></h3><ul>${extras.map((x) => {
+    $('extras').innerHTML = extras.length ? `<h3 class="topic-h">Extra sessions <span class="hint">Open any time. Not needed for your certificate. Each one you finish adds prompts to your kit.</span></h3><ul>${extras.map((x) => {
       const done = !!state.done[x.file];
       const on = state.session && state.session.file === x.file;
       return `<li class="row-s${done ? ' done' : ''}${on ? ' current' : ''}"><button type="button" data-session="extra|${x.file}"${on ? ' aria-current="step"' : ''}><span class="mark" aria-hidden="true">${done ? '✓' : '+'}</span><span class="s-label">${x.label}</span><span class="s-meta">${done ? 'Done' : on ? 'Current' : 'Optional'}</span></button></li>`;
@@ -238,7 +238,7 @@
 
   // Start over: clears everything this app saved in the browser, including any company settings.
   $('reset-btn').addEventListener('click', () => {
-    if (!window.confirm('Start over? This clears your setup, your progress, your plan and your certificate name from this browser.')) return;
+    if (!window.confirm('Start over? This clears your setup, your progress, your plan, your certificate name and your prompt kit from this browser.')) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
     location.replace(location.pathname);
   });
@@ -291,12 +291,13 @@
     const d = certData();
     const ready = pathComplete(d);
     $('cert-count').textContent = ready
-      ? 'You finished every session in your path. Make your plan, add your name and download your certificate.'
-      : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate.`;
+      ? 'You finished every session in your path. Make your plan, add your name and download your certificate, then download your prompt kit.'
+      : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate and prompt kit.`;
     $('cert-btn').disabled = !ready;
     $('cert-name').value = state.name || '';
     $('plan').hidden = !ready;
     if (ready) await renderPlan();
+    renderKit(ready);
   }
 
   async function renderPlan() {
@@ -372,6 +373,54 @@
     status('Downloaded. Share it with your manager and book your check-in.');
   });
 
+  // ---------- Prompt kit (unlocks with the certificate) ----------
+  // Team prompts, when the company link names a team the course designer set up.
+  let team = null;
+  async function loadTeam() {
+    if (team !== null || !org.team) return team;
+    try {
+      const r = await fetch(`/clients/${encodeURIComponent(org.team)}.json`);
+      team = r.ok ? await r.json() : {};
+    } catch (e) { team = {}; }
+    return team;
+  }
+  async function renderKit(ready) {
+    await loadTeam();
+    const preview = ready ? HCDKit.kitRows(state, paths) : HCDKit.kitRows(Object.assign({}, state, { done: Object.fromEntries(Object.keys(statesNow()).map((f) => [f, true])) }), paths);
+    const mine = HCDKit.teamRows(team);
+    const n = preview.length + mine.length;
+    const from = mine.length ? 'your sessions and your team' : 'your sessions';
+    $('kit-lead').textContent = ready
+      ? `Your ${n} prompts from ${from}, plus space to save your own and next steps for going further.`
+      : `Finish your path to unlock ${n} ready-to-use prompts from ${from}, plus space to save your own and next steps for going further.`;
+    const li = (r) => `<li><strong>${esc(r.name)}</strong> <span class="hint">${esc(r.purpose)}</span></li>`;
+    $('kit-list').innerHTML = preview.map(li).join('')
+      + (mine.length ? `<li class="kit-group">From your team${org.name ? ` at ${esc(org.name)}` : ''}</li>${mine.map(li).join('')}` : '');
+    $('kit-list').classList.toggle('locked', !ready);
+    $('kit-csv-btn').disabled = !ready;
+    $('kit-md-btn').disabled = !ready;
+    $('kit-how').hidden = !ready;
+  }
+  function download(text, name, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const kitOpts = () => ({ toolLabel: L.TOOLS[state.tool].label, actions, team, orgName: org.name });
+  $('kit-csv-btn').addEventListener('click', async () => {
+    if (!pathComplete(certData())) return;
+    await loadTeam();
+    download(HCDKit.buildCsv(state, paths, kitOpts()), 'ai-prompt-kit.csv', 'text/csv;charset=utf-8');
+    $('kit-status').textContent = 'Downloaded your prompt table.';
+  });
+  $('kit-md-btn').addEventListener('click', async () => {
+    if (!pathComplete(certData())) return;
+    await Promise.all([loadActions(), loadTeam()]);
+    download(HCDKit.buildGuide(state, paths, kitOpts()), 'ai-prompt-kit-guide.md', 'text/markdown;charset=utf-8');
+    $('kit-status').textContent = 'Downloaded your next-steps guide.';
+  });
+
   // ---------- Feedback to the course designer ----------
   // Sent through this app's server to the designer's form; nothing is kept here or there by the app.
   const fb = $('feedback');
@@ -431,7 +480,7 @@
       banner.textContent = `Extra session complete. Back to your path: ${sessionMeta(state.session).s.label}.`;
     } else if (state.role && roleOf(state.role)) {
       if (pathComplete(certData())) {
-        banner.textContent = 'You finished your path. Your certificate is unlocked below.';
+        banner.textContent = 'You finished your path. Your certificate and prompt kit are unlocked below.';
         $('h-cert').scrollIntoView({ block: 'center' });
       } else {
         banner.textContent = `Session complete. Next up: ${sessionMeta(state.session).s.label}.`;

@@ -45,7 +45,7 @@ test('missing learner details fall back to safe wording', () => {
   const prompt = L.buildPrompt(spec, {});
   assert.match(prompt, /General \(any workplace\)/);
   assert.match(prompt, /A task they do \(made-up details\): not given/);
-  assert.match(prompt, /Mark this session complete and get your certificate here: the AI Literacy app/);
+  assert.match(prompt, /Mark this session complete here: the AI Literacy app/);
 });
 
 test('the prompt reuses the learner\'s task, uses numbered quick replies, and links back to the app', () => {
@@ -53,7 +53,7 @@ test('the prompt reuses the learner\'s task, uses numbered quick replies, and li
   const prompt = L.buildPrompt(spec, { task: 'Indexing data', doneUrl: 'https://app.test/?done=m1-s1-what-generative-ai-does' });
   assert.match(prompt, /Don't ask them for a new task/);
   assert.match(prompt, /1 · Good fit for AI/);
-  assert.match(prompt, /get your certificate here: https:\/\/app\.test\/\?done=m1-s1-what-generative-ai-does/);
+  assert.match(prompt, /Mark this session complete here: https:\/\/app\.test\/\?done=m1-s1-what-generative-ai-does/);
   assert.match(prompt, /Never put items, questions or options in a block quote/);
   assert.match(prompt, /say what the learner should do before you show the item/);
   assert.doesNotMatch(prompt, /^> /m, 'no block quotes left in the lesson');
@@ -145,6 +145,7 @@ test('sessions show progress, keep reflection to one reply, and end clearly', ()
   assert.match(p, /The Reflect step is one message and one reply/);
   assert.match(p, /1 · It matches/);
   assert.match(p, /"Session complete"; one line that starts "You can now"/);
-  assert.match(p, /Mark this session complete and get your certificate here: https:\/\/example\.org\/\?done=r1/);
+  assert.match(p, /Mark this session complete here: https:\/\/example\.org\/\?done=r1/);
+  assert.match(p, /unlock your certificate and your prompt kit/);
   assert.match(p, /Type their numbers, like 2, 5/, 'the first lesson spots risky lines first');
 });

@@ -125,7 +125,7 @@
       '',
       'RULES',
       ...RULES.map((r, i) => `${i + 1}. ${r}`),
-      `${RULES.length + 1}. Your final message is short, in this order: the line "Session complete"; one line that starts "You can now" and says what they can now do, from the session goal; the friction note, if there is one; then exactly this line: "Mark this session complete and get your certificate here: ${back}"`,
+      `${RULES.length + 1}. Your final message is short, in this order: the line "Session complete"; one line that starts "You can now" and says what they can now do, from the session goal; the friction note, if there is one; then exactly this line: "Mark this session complete here: ${back}" and, on its own line, "Finish every session in your path to unlock your certificate and your prompt kit."`,
       '',
       'LEARNER',
       `- Country: ${country}`,

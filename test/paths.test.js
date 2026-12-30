@@ -72,3 +72,10 @@ test('extra sessions sit outside the paths: hidden for tools that cannot do them
   assert.strictEqual(P.extrasFor(paths, 'gemini').length, 2);
   paths.roles.forEach((r) => assert.ok(!Object.keys(P.sessionStates(paths, r.id, {})).includes('x1-create-images-responsibly.md'), `${r.id} path includes the extra`));
 });
+
+test('company links carry a team code, and ignore unsafe ones', () => {
+  const P = require('../public/js/paths.js');
+  assert.strictEqual(P.readOrgLink('?team=acme-claims').team, 'acme-claims');
+  assert.strictEqual(P.readOrgLink('?team=../secret'), null);
+  assert.match(P.makeOrgLink('https://x/', { team: 'acme', name: 'Acme' }), /team=acme&org=Acme/);
+});

@@ -6,7 +6,7 @@
   const INDUSTRIES = ['general', 'insurance-benefits', 'insurance-life'];
 
   // A company link presets the tool, country and industry, for example
-  // /?tool=copilot&country=US&industry=insurance-benefits&org=Acme
+  // /?tool=copilot&country=US&industry=insurance-benefits&team=acme&org=Acme
   // Anything not recognized is ignored.
   function readOrgLink(search) {
     const p = new URLSearchParams(search || '');
@@ -14,6 +14,8 @@
     if (TOOL_IDS.includes(p.get('tool'))) org.tool = p.get('tool');
     if (COUNTRIES.includes(p.get('country'))) org.country = p.get('country');
     if (INDUSTRIES.includes(p.get('industry'))) org.industry = p.get('industry');
+    // A team code loads prompts the course designer reviewed for that client.
+    if (/^[a-z0-9-]{1,40}$/.test(p.get('team') || '')) org.team = p.get('team');
     const name = (p.get('org') || '').trim().slice(0, 60);
     if (name) org.name = name;
     return Object.keys(org).length ? org : null;
@@ -21,7 +23,7 @@
 
   function makeOrgLink(base, org) {
     const p = new URLSearchParams();
-    ['tool', 'country', 'industry', 'org'].forEach((k) => {
+    ['tool', 'country', 'industry', 'team', 'org'].forEach((k) => {
       const v = k === 'org' ? (org.name || '').trim() : org[k];
       if (v) p.set(k, v);
     });

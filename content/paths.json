@@ -183,5 +183,91 @@
       "file": "x2-oversee-ai-agents.md",
       "blurb": "Extra session: open any time, not part of your certificate."
     }
-  ]
+  ],
+  "kit": {
+    "r1-what-never-goes-in.md": [
+      {
+        "name": "Prompt with placeholders",
+        "purpose": "Ask for help without sharing real names, numbers or confidential plans",
+        "prompt": "I'm working on this task: {task}. I've replaced private details with placeholders like [CLIENT], [ACCOUNT] and [AMOUNT]. Keep the placeholders exactly as they are in your answer. Here is my draft: [paste your draft with placeholders]"
+      }
+    ],
+    "d1-give-clear-instructions.md": [
+      {
+        "name": "Four-part request",
+        "purpose": "Get a useful first draft by giving a goal, context, source and expectations",
+        "prompt": "Goal: help me with this task: {task}.\nContext: [who it's for and why it matters].\nSource: use only the text I paste below, and say if something isn't in it.\nExpectations: [length, tone and format].\n\nSource: [paste source]"
+      }
+    ],
+    "m1-s1-what-generative-ai-does.md": [
+      {
+        "name": "Is this a good fit for AI?",
+        "purpose": "Decide which tasks to try with AI and which to keep",
+        "prompt": "Here are tasks from my week: [list tasks]. For each one, say whether generative AI is a good fit, needs care, or isn't a fit, and give one sentence on why. Point out any task that involves personal or confidential information."
+      }
+    ],
+    "m1-s2-why-it-sounds-right.md": [
+      {
+        "name": "Check a draft against its source",
+        "purpose": "Find claims in an AI draft that the source doesn't support",
+        "prompt": "Compare the draft with the source below. List every factual claim in the draft, and mark each one as supported by the source, contradicted by it, or not in it. Don't add new information.\n\nSource: [paste source]\n\nDraft: [paste draft]"
+      }
+    ],
+    "m0-leading-with-judgment.md": [
+      {
+        "name": "Review AI-assisted work before a decision",
+        "purpose": "Spot what needs evidence before work goes to a decision",
+        "prompt": "I'm reviewing an AI-assisted report before it goes to a decision. List the claims, figures and recommendations that need evidence, and for each, say what evidence would confirm it. Report: [paste report, with private details removed]"
+      }
+    ],
+    "n1-agree-team-ai-norms.md": [
+      {
+        "name": "Draft our team AI agreement",
+        "purpose": "Turn team discussion notes into a one-page agreement",
+        "prompt": "Turn these notes from our team discussion into a one-page team AI agreement with three parts: what we use AI for, what never goes into it, and how we check its work. Keep our wording where you can. Notes: [paste notes]"
+      }
+    ],
+    "c1-talk-openly-about-ai.md": [
+      {
+        "name": "Prepare an open conversation about AI",
+        "purpose": "Plan a team conversation about AI, workload and jobs",
+        "prompt": "Help me prepare a 15-minute team conversation about how we use AI. Suggest three open questions, likely worries people may raise, including about their jobs, and honest ways I can respond. Our context: [describe your team, without names]"
+      }
+    ],
+    "e1-set-your-ai-north-star.md": [
+      {
+        "name": "Tie an AI idea to one outcome",
+        "purpose": "Connect an AI investment to a measurable business result",
+        "prompt": "Here's an AI idea: [describe it]. Help me tie it to one measurable business outcome. Suggest the outcome, how to measure it, a realistic baseline to collect first, and what would tell us to stop."
+      }
+    ],
+    "e2-prioritize-ai-initiatives.md": [
+      {
+        "name": "Weigh AI initiatives",
+        "purpose": "Compare AI ideas on value and feasibility before funding",
+        "prompt": "Here are AI initiatives we're considering: [list]. Make a table that rates each on business value and feasibility (data, skills, risk, cost) as high, medium or low, with one line of reasoning each. Then say which to fund first and why."
+      }
+    ],
+    "e3-check-foundational-readiness.md": [
+      {
+        "name": "Readiness check before the next phase",
+        "purpose": "List the prerequisites to confirm before approving an AI phase",
+        "prompt": "We're about to approve the next phase of [AI project]. List the prerequisites to confirm first, covering data, security and privacy, skills, ownership and support, and for each, the evidence I should ask to see."
+      }
+    ],
+    "x1-create-images-responsibly.md": [
+      {
+        "name": "Image request check",
+        "purpose": "Write an image request that avoids real people, logos and copyrighted styles",
+        "prompt": "I need an image for this task: {task}. Before you create it, check my request against these rules: no real people, no logos or trademarks, and no copying a named artist's style. Suggest a safe rewording if needed. My request: [describe the image]"
+      }
+    ],
+    "x2-oversee-ai-agents.md": [
+      {
+        "name": "Agent permissions plan",
+        "purpose": "Decide what an agent may do alone, what needs approval, and who it escalates to",
+        "prompt": "We want an AI agent to help with [workflow]. List the actions it could take, and sort them into: it can do on its own, a person approves first, and never allowed. Then suggest who should own the agent and when it should stop and ask a person."
+      }
+    ]
+  }
 }
