@@ -36,7 +36,7 @@ test('the PDF draws without errors', () => {
   assert.ok(pdf.includes('Alex Rivera'));
 });
 
-test('the plan lists 1 to 3 habits from finished sessions, with when the learner will next do them', () => {
+test('the plan lists 1 to 3 AI goals from finished sessions, with when the learner will next do them', () => {
   const actions = { 'm1-s1-what-generative-ai-does.md': 'Decide which work tasks to try with generative AI', 'r1-what-never-goes-in.md': 'Clean a prompt before sending it to an AI tool' };
   const s = Object.assign({}, state, {
     plan: {
