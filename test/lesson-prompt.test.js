@@ -149,3 +149,14 @@ test('sessions show progress, keep reflection to one reply, and end clearly', ()
   assert.match(p, /unlock your certificate and your prompt kit/);
   assert.match(p, /Type their numbers, like 2, 5/, 'the first lesson spots risky lines first');
 });
+
+test('the tutor matches the learner\'s AI experience without skipping content', () => {
+  const L = require('../public/js/lesson-prompt.js');
+  const fs = require('fs');
+  const spec = L.parse(fs.readFileSync(require('path').join(__dirname, '..', 'content', 'lessons', 'core', 'r1-what-never-goes-in.md'), 'utf8'), 'general');
+  const daily = L.buildPrompt(spec, { experience: 'daily' });
+  assert.match(daily, /- AI experience: Uses it most days/);
+  assert.match(daily, /Never skip a step, a planted error or the check/);
+  assert.match(L.buildPrompt(spec, {}), /- AI experience: not given/);
+  assert.match(L.buildPrompt(spec, { experience: 'bogus' }), /- AI experience: not given/);
+});

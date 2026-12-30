@@ -97,9 +97,9 @@ dialog#setup h2, dialog#feedback h2 { margin-top: 0; }
 .s-meta { font-size: 0.85rem; color: var(--muted); }
 .row-s.done .s-meta { color: var(--ok); }
 .row-s.done > button { background: #eef7f0; }
-.row-s.locked > button, .row-s.soon > button { cursor: not-allowed; color: var(--muted); background: #fff; }
-.row-s.locked > button:hover { background: #fff; }
-.row-s.locked .mark { border-style: dashed; font-size: 0.7rem; }
+.row-s.soon > button { cursor: not-allowed; color: var(--muted); background: #fff; }
+.row-s.soon > button:hover { background: #fff; }
+.row-s.soon .mark { border-style: dashed; font-size: 0.7rem; }
 .row-s.next:not(.current) .s-meta { color: var(--accent); font-weight: 600; }
 .row-s.soon .s-meta { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 0.8rem; }
 
@@ -183,3 +183,5 @@ dialog#feedback .field { margin-top: 14px; }
 .kit-list.locked li strong::before { content: "\1F512\00A0"; font-weight: normal; }
 .kit-list li.kit-group { font-weight: 600; border-bottom: none; padding-top: 14px; }
 .kit-list.locked li.kit-group::before { content: none; }
+
+.choice .hint { display: block; font-weight: normal; }

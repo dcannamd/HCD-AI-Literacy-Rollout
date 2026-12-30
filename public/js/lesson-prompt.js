@@ -100,6 +100,7 @@
     'If the learner shares real names, customer or member details, or any personal information, stop and ask them to replace it with made-up details.',
     'Keep each message short and plain: no more than about 120 words, no jargon.',
     'The learner already told you one task they do often (see LEARNER). Use it as their example. Don\'t ask them for a new task unless it says "not given".',
+    'Match the learner\'s AI experience (see LEARNER). New to it: explain terms in plain words and give an extra hint when they\'re stuck. Uses it sometimes: keep the pace as planned. Uses it most days: skip basics they likely know, keep explanations brief, and make the practice examples harder. Never skip a step, a planted error or the check, whatever their experience.',
     'The learner also said what they want to learn about generative AI (see LEARNER). Where today\'s plan touches it, point that out in a sentence. Don\'t teach beyond the plan to cover it.',
     'Whenever the learner has to choose, show one item at a time with numbered quick replies (1, 2, 3), so they can answer with just a number. The exception: when the plan asks the learner to spot items in a list, show the whole list numbered and ask them to type the numbers, like "2, 5".',
     'Never refer to something the learner can\'t see. If a question mentions earlier items (a list, their answers, a scenario), repeat them briefly in the same message.',
@@ -110,6 +111,13 @@
     'If the learner described something that slowed them down, put a friction note in your final message that they can copy and share with their manager or AI team: the line "Friction note", then three short lines: what happened, where in their work, and what would help. Use their words, and include no names or client details.',
   ];
 
+  // How much the learner uses AI already, from setup. The tutor adjusts its pace, never the content.
+  const EXPERIENCE = {
+    new: 'New to it (rarely or never uses AI tools)',
+    some: 'Uses it sometimes',
+    daily: 'Uses it most days',
+  };
+
   function buildPrompt(spec, ctx) {
     const c = ctx || {};
     const track = TRACKS[c.track] || TRACKS.general;
@@ -118,6 +126,7 @@
     const task = (c.task || '').trim() || 'not given';
     const interest = (c.interest || '').trim() || 'not given';
     const industry = (c.industry || '').trim() || 'not given';
+    const experience = EXPERIENCE[c.experience] || 'not given';
     const back = c.doneUrl || c.appUrl || 'the AI Literacy app';
     return [
       `You are an AI literacy tutor. Run ONE 15-minute session, "${spec.title}" (${spec.module}, session ${spec.session}), using only the lesson plan below. The plan was written by a course designer; your job is to deliver it, not to change it.`,
@@ -132,6 +141,7 @@
       `- Industry, in their words: ${industry}`,
       `- Industry track: ${track}`,
       `- Role: ${role}`,
+      `- AI experience: ${experience}`,
       `- A task they do (made-up details): ${task}`,
       `- What they want to learn about generative AI: ${interest}`,
       '',
@@ -145,7 +155,7 @@
     ].join('\n');
   }
 
-  const api = { TOOLS, TRACKS, parse, buildPrompt, splitSpec };
+  const api = { TOOLS, TRACKS, EXPERIENCE, parse, buildPrompt, splitSpec };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HCDLessonPrompt = api;
 })(typeof window !== 'undefined' ? window : globalThis);

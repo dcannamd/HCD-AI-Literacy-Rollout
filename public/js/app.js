@@ -93,7 +93,7 @@
   }
 
   function openSetup(n) {
-    pick('tool', state.tool); pick('country', state.country); pick('role', state.role);
+    pick('tool', state.tool); pick('country', state.country); pick('role', state.role); pick('experience', state.experience);
     $('industry-select').value = state.industry || '';
     $('industry').value = state.industryText || '';
     showOther();
@@ -121,6 +121,7 @@
     const err = (t) => { $('setup-error').textContent = t; };
     if (step === 1) {
       if (!org.tool && !val('tool')) return err('Choose your AI tool.');
+      if (!val('experience')) return err('Choose how much you use AI tools now.');
       if (!org.country && !val('country')) return err('Choose Canada or the United States.');
       return show(2);
     }
@@ -131,7 +132,7 @@
     if ($('task-warning').textContent) return err('Replace the real details first.');
     const roleChanged = state.role !== val('role');
     Object.assign(state, {
-      tool: org.tool || val('tool'), country: org.country || val('country'), role: val('role'),
+      tool: org.tool || val('tool'), country: org.country || val('country'), role: val('role'), experience: val('experience'),
       industry: $('industry-select').value, industryText: $('industry-select').value === 'other' ? $('industry').value.trim() : '',
       task: $('task').value.trim(), interest: $('interest').value.trim(),
     });
@@ -166,7 +167,7 @@
     $('l-title').textContent = s.label;
     $('prompt-out').value = L.buildPrompt(spec, {
       country: state.country, track: trackNow(), industry: industryNow().name, roleLabel: role.label,
-      task: state.task, interest: state.interest,
+      task: state.task, interest: state.interest, experience: state.experience,
       doneUrl: `${location.origin}/?done=${encodeURIComponent(s.file.replace(/\.md$/, ''))}`,
     });
     $('open-tool').href = tool.url;
@@ -187,7 +188,7 @@
     $('done-status').textContent = isDone ? '✓ You finished this session.' : '';
   }
 
-  // The path, in order. Finished sessions and the next one open; the rest stay locked.
+  // The path, in order. Every session is open, in any order; the first unfinished one is suggested.
   function renderPath() {
     const role = roleOf(state.role);
     const st = statesNow();
@@ -200,10 +201,10 @@
         const on = state.session && state.session.file === s.file;
         const cls = `row-s ${k}${on ? ' current' : ''}`;
         const mark = `<span class="mark" aria-hidden="true">${k === 'done' ? '✓' : n}</span>`;
-        const meta = { done: 'Done', next: on ? 'Current' : 'Up next', locked: 'Locked', soon: 'Coming soon' }[k];
+        const meta = { done: 'Done', next: on ? 'Current' : 'Suggested next', open: on ? 'Current' : 'Not started', soon: 'Coming soon' }[k];
         const inner = `${mark}<span class="s-label">${s.label}</span><span class="s-meta">${meta}</span>`;
-        if (k === 'locked' || k === 'soon') {
-          return `<li class="${cls}"><button type="button" disabled>${inner}<span class="visually-hidden">. Finish the session before it to unlock.</span></button></li>`;
+        if (k === 'soon') {
+          return `<li class="${cls}"><button type="button" disabled>${inner}</button></li>`;
         }
         return `<li class="${cls}"><button type="button" data-session="${t.id}|${s.file}"${on ? ' aria-current="step"' : ''}>${inner}</button></li>`;
       }).join('');
