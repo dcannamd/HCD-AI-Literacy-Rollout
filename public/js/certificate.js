@@ -140,10 +140,10 @@
     doc.text('PUTTING IT INTO PRACTICE', M, y);
     y += 26;
     doc.setFontSize(20); doc.setTextColor(...ink);
-    doc.text(`${d.name || 'Learner'}'s plan`, M, y);
+    doc.text(`${d.name || 'Learner'}'s AI goals`, M, y);
     y += 20;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...muted);
-    const intro = doc.splitTextToSize(`The learner chose ${d.commitments.length === 1 ? 'this habit' : 'these habits'} to use in their real work. At the check-in, the manager looks for each one in the learner's recent work and marks what they see.`, W - 2 * M);
+    const intro = doc.splitTextToSize(`The learner chose ${d.commitments.length === 1 ? 'this AI goal' : 'these AI goals'} for their real work. At the check-in, the manager looks for each one in the learner's recent work and marks what they see.`, W - 2 * M);
     doc.text(intro, M, y);
     y += intro.length * 13 + 6;
     if (d.checkin) {
@@ -189,7 +189,7 @@
     doc.line(M, y, M + 220, y); doc.line(W - M - 140, y, W - M, y);
     doc.text('Manager', M, y + 13); doc.text('Date', W - M - 140, y + 13);
     doc.setFontSize(9);
-    doc.text(doc.splitTextToSize('This plan is the learner\'s own. The certificate shows the sessions were completed; whether the habits stuck is shown by the manager\'s check-in, not by the course.', W - 2 * M), M, H - 78);
+    doc.text(doc.splitTextToSize('This plan is the learner\'s own. The certificate shows the sessions were completed; whether the AI goals are in practice is shown by the manager\'s check-in, not by the course.', W - 2 * M), M, H - 78);
     return doc;
   }
 

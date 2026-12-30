@@ -17,7 +17,7 @@
   });
   update();
 
-  // The on-the-job behaviours for each role path, read from the session files.
+  // The AI goals for each role path, read from the session files.
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   (async function showHabits() {
     try {
@@ -41,7 +41,7 @@
         ? `<h3>Extra sessions <span class="hint">Optional. Not part of the plan or certificate.</span></h3><ul>${rows(paths.extras)}</ul>` : '';
       $('habits').innerHTML = roles + extras;
     } catch (e) {
-      $('habits').innerHTML = '<p class="warn-text">The behaviours couldn\'t load. Refresh the page to try again.</p>';
+      $('habits').innerHTML = '<p class="warn-text">The AI goals couldn\'t load. Refresh the page to try again.</p>';
     }
   })();
 })();

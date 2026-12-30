@@ -239,7 +239,7 @@
 
   // Start over: clears everything this app saved in the browser, including any company settings.
   $('reset-btn').addEventListener('click', () => {
-    if (!window.confirm('Start over? This clears your setup, your progress, your plan, your certificate name and your prompt kit from this browser.')) return;
+    if (!window.confirm('Start over? This clears your setup, your progress, your AI goals, your certificate name and your prompt kit from this browser.')) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
     location.replace(location.pathname);
   });
@@ -261,7 +261,7 @@
   }
 
   // ---------- Certificate: unlocked when every session in the path is done ----------
-  // Each session's habit (or its objective's real-work action) becomes something the learner can commit to.
+  // Each session's AI goal (its habit line, or its objective's real-work action) is something the learner can choose.
   const actions = {};
   async function loadActions() {
     const files = Object.keys(statesNow()).filter((f) => !actions[f]);
@@ -292,7 +292,7 @@
     const d = certData();
     const ready = pathComplete(d);
     $('cert-count').textContent = ready
-      ? 'You finished every session in your path. Make your plan, add your name and download your certificate, then download your prompt kit.'
+      ? 'You finished every session in your path. Choose your AI goals, add your name and download your certificate, then download your prompt kit.'
       : `${d.completedCount} of ${d.availableCount} sessions done. Finish your path to unlock your certificate and prompt kit.`;
     $('cert-btn').disabled = !ready;
     $('cert-name').value = state.name || '';
@@ -363,7 +363,7 @@
     const status = (t, el) => { $('cert-status').textContent = t; if (el) el.focus(); };
     if (!pathComplete(certData())) return;
     const p = plan();
-    if (!p.items.length) return status('Pick at least one thing you\'ll do at work.', $('plan-items').querySelector('input'));
+    if (!p.items.length) return status('Pick at least one AI goal.', $('plan-items').querySelector('input'));
     const blank = p.items.find((it) => !it.when.trim());
     if (blank) return status('Say when you\'ll next do each one.', $('plan-items').querySelector(`input[data-when="${CSS.escape(blank.file)}"]`));
     if ($('plan-warning').textContent) return status('Replace the real details in your plan first.', $('plan-practised'));

@@ -92,7 +92,7 @@
       L.push('');
     }
     if (habits.length) {
-      L.push('## Your plan');
+      L.push('## Your AI goals');
       L.push('');
       habits.forEach((it) => { L.push(`- ${actions[it.file]}. When I next ${it.when.trim().replace(/\.$/, '')}.`); });
       if (state.plan.checkin) L.push(`- Check-in with your manager: ${state.plan.checkin}.`);
